@@ -83,9 +83,7 @@ export default async function AdminAuditPage({
   const targetType = (query.targetType ?? "").trim().slice(0, 120) || undefined;
   const cursor = query.cursor?.trim() || undefined;
   const requestedLimit = Number(query.limit ?? 50);
-  const limit = Number.isInteger(requestedLimit)
-    ? Math.min(100, Math.max(1, requestedLimit))
-    : 50;
+  const limit = Number.isInteger(requestedLimit) ? Math.min(100, Math.max(1, requestedLimit)) : 50;
 
   const t = await getTranslations({ locale, namespace: "admin.audit" });
   const common = await getTranslations({ locale, namespace: "admin.common" });
@@ -300,9 +298,7 @@ export default async function AdminAuditPage({
                         </p>
                       </td>
                       <td className="px-4 py-4">
-                        <p className="text-ink-900">
-                          {entry.targetType ?? common("notAvailable")}
-                        </p>
+                        <p className="text-ink-900">{entry.targetType ?? common("notAvailable")}</p>
                         <p className="mt-0.5 break-all font-mono text-xs text-ink-500">
                           {entry.targetId ?? common("notAvailable")}
                         </p>
@@ -362,10 +358,5 @@ export default async function AdminAuditPage({
 function OutcomeBadge({ outcome }: { outcome: AuditOutcome }) {
   const tone = outcome === "SUCCESS" ? "success" : outcome === "DENIED" ? "warning" : "danger";
 
-  return (
-    <StatusBadge
-      label={outcome.charAt(0) + outcome.slice(1).toLowerCase()}
-      tone={tone}
-    />
-  );
+  return <StatusBadge label={outcome.charAt(0) + outcome.slice(1).toLowerCase()} tone={tone} />;
 }

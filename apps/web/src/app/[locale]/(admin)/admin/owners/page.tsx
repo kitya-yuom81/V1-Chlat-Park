@@ -59,9 +59,7 @@ export default async function AdminOwnersPage({
     query.status === "active" || query.status === "suspended" ? query.status : undefined;
   const cursor = query.cursor?.trim() || undefined;
   const requestedLimit = Number(query.limit ?? 20);
-  const limit = Number.isInteger(requestedLimit)
-    ? Math.min(100, Math.max(1, requestedLimit))
-    : 20;
+  const limit = Number.isInteger(requestedLimit) ? Math.min(100, Math.max(1, requestedLimit)) : 20;
 
   const t = await getTranslations({ locale, namespace: "admin.owners" });
   const common = await getTranslations({ locale, namespace: "admin.common" });

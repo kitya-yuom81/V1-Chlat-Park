@@ -33,9 +33,7 @@ export function MetricCard({
   return (
     <article
       className={
-        emphasis
-          ? "surface rounded-lg border-ink-300 p-5 shadow-sm"
-          : "surface rounded-lg p-5"
+        emphasis ? "surface rounded-lg border-ink-300 p-5 shadow-sm" : "surface rounded-lg p-5"
       }
     >
       <p className="text-sm font-medium text-ink-600">{label}</p>

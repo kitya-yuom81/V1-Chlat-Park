@@ -58,9 +58,7 @@ export default async function AdminSitesPage({
   const ownerId = (query.ownerId ?? "").trim().slice(0, 100) || undefined;
   const cursor = query.cursor?.trim() || undefined;
   const requestedLimit = Number(query.limit ?? 20);
-  const limit = Number.isInteger(requestedLimit)
-    ? Math.min(100, Math.max(1, requestedLimit))
-    : 20;
+  const limit = Number.isInteger(requestedLimit) ? Math.min(100, Math.max(1, requestedLimit)) : 20;
 
   const t = await getTranslations({ locale, namespace: "admin.sites" });
   const common = await getTranslations({ locale, namespace: "admin.common" });
@@ -316,10 +314,7 @@ function SiteRow({
         <p className="text-xs text-ink-500">{site.owner.email || labels.notAvailable}</p>
       </td>
       <td className="px-4 py-4">
-        <StatusBadge
-          label={statusLabel}
-          tone={site.status === "active" ? "success" : "neutral"}
-        />
+        <StatusBadge label={statusLabel} tone={site.status === "active" ? "success" : "neutral"} />
       </td>
       <td className="px-4 py-4">
         <p className="text-ink-900">{site.currency}</p>

@@ -12,7 +12,9 @@ import { failureFromError } from "./errors";
  */
 describe("failureFromError", () => {
   it("maps the authorization codes", () => {
-    expect(failureFromError(new ApiError("AUTHZ_PERMISSION_DENIED", "x", 403)).key).toBe("forbidden");
+    expect(failureFromError(new ApiError("AUTHZ_PERMISSION_DENIED", "x", 403)).key).toBe(
+      "forbidden",
+    );
     expect(failureFromError(new ApiError("AUTHZ_SCOPE_DENIED", "x", 403)).key).toBe("forbidden");
   });
 

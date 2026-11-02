@@ -32,8 +32,7 @@ export interface ResolvedRange {
 
 /** The result of resolving a user-supplied range. */
 export type RangeResolution =
-  | { ok: true; range: ResolvedRange }
-  | { ok: false; error: "invalidRange" | "tooLong" };
+  { ok: true; range: ResolvedRange } | { ok: false; error: "invalidRange" | "tooLong" };
 
 /** Format a `Date` as a `YYYY-MM-DD` UTC calendar day. */
 export function toDateInput(date: Date): DateInput {
@@ -46,7 +45,10 @@ export function todayInput(now: Date = new Date()): DateInput {
 }
 
 /** The default range: the last 30 days, inclusive of today. */
-export function defaultRange(now: Date = new Date(), days = 30): { from: DateInput; to: DateInput } {
+export function defaultRange(
+  now: Date = new Date(),
+  days = 30,
+): { from: DateInput; to: DateInput } {
   const end = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
   const start = end - (days - 1) * DAY_MS;
 

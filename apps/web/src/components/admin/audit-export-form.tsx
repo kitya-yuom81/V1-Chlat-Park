@@ -41,7 +41,7 @@ export function AuditExportForm({ from, to, max }: { from: string; to: string; m
     setRangeError(null);
   }
 
-  const params = state.status === "success" ? state.params ?? {} : {};
+  const params = state.status === "success" ? (state.params ?? {}) : {};
 
   return (
     <form action={formAction} onSubmit={handleSubmit} className="mt-4 grid gap-3">

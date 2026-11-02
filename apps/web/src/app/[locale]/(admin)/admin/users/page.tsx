@@ -72,9 +72,7 @@ export default async function AdminUsersPage({
       : undefined;
   const cursor = query.cursor?.trim() || undefined;
   const requestedLimit = Number(query.limit ?? 20);
-  const limit = Number.isInteger(requestedLimit)
-    ? Math.min(100, Math.max(1, requestedLimit))
-    : 20;
+  const limit = Number.isInteger(requestedLimit) ? Math.min(100, Math.max(1, requestedLimit)) : 20;
 
   const t = await getTranslations({ locale, namespace: "admin.users" });
   const common = await getTranslations({ locale, namespace: "admin.common" });

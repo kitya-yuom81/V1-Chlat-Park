@@ -307,7 +307,9 @@ async function AdoptionPanel({ data, locale }: { data: AdoptionResponse; locale:
                   <div className="mt-1 h-2 w-full rounded bg-ink-100" aria-hidden="true">
                     <div
                       className="h-2 rounded bg-ink-500"
-                      style={{ width: `${Math.max(Math.round((row.sessions / maxSessions) * 100), 1)}%` }}
+                      style={{
+                        width: `${Math.max(Math.round((row.sessions / maxSessions) * 100), 1)}%`,
+                      }}
                     />
                   </div>
                 </div>
