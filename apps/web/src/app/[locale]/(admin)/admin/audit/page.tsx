@@ -1,350 +1,362 @@
-    import { setRequestLocale } from "next-intl/server";
+import type { ReactNode } from "react";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
-    type AuditOutcome = "SUCCESS" | "FAILURE" | "DENIED";
-    type OutcomeFilter = "all" | AuditOutcome;
+import { AuditExportForm } from "@/components/admin/audit-export-form";
+import { PageHeader } from "@/components/admin/page-header";
+import { Pagination } from "@/components/admin/pagination";
+import { EmptyState, ErrorState } from "@/components/admin/states";
+import { StatusBadge } from "@/components/admin/status-badge";
+import { failureFromError, type AdminFailure } from "@/lib/admin/errors";
+import { defaultRange, formatDateTime, resolveDateRange, todayInput } from "@/lib/admin/format";
+import { fetchAudit } from "@/lib/admin/queries";
+import {
+  AUDIT_ACTIONS,
+  AUDIT_OUTCOMES,
+  type AuditOutcome,
+  type AuditResponse,
+} from "@/lib/admin/types";
+import { getAccessToken } from "@/lib/auth/session";
+import { Link } from "@/lib/i18n/navigation";
 
-    interface AuditEntry {
-    id: string;
-    action: string;
-    outcome: AuditOutcome;
-    actorUserId: string;
-    actorRole: string;
-    siteId: string | null;
-    targetType: string;
-    targetId: string;
-    scopeKind: string;
-    requestId: string;
-    createdAt: string;
-    }
+const INPUT_CLASS =
+  "h-10 w-full rounded-md border border-ink-200 bg-white px-3 text-sm text-ink-900 outline-none placeholder:text-ink-500 focus:border-ink-500 focus:ring-2 focus:ring-ink-100";
 
-    interface AuditPageProps {
-    params: Promise<{ locale: string }>;
-    searchParams: Promise<{
-        from?: string;
-        to?: string;
-        action?: string;
-        outcome?: string;
-        actorUserId?: string;
-        siteId?: string;
-        targetType?: string;
-    }>;
-    }
+const PAGE_SIZES = [10, 20, 50, 100] as const;
 
-    // Fictional preview data only. Replace with GET /api/v1/admin/audit when the
-    // backend endpoint is ready. Never include plate data or tokens in audit rows.
-    const PREVIEW_ENTRIES: AuditEntry[] = [
-    {
-        id: "preview-audit-1",
-        action: "site.deactivated",
-        outcome: "SUCCESS",
-        actorUserId: "preview-admin-1",
-        actorRole: "super_admin",
-        siteId: "preview-site-2",
-        targetType: "parking_site",
-        targetId: "preview-site-2",
-        scopeKind: "platform",
-        requestId: "preview-request-0001",
-        createdAt: "2026-10-20T14:22:11.000Z",
-    },
-    {
-        id: "preview-audit-2",
-        action: "site.created",
-        outcome: "SUCCESS",
-        actorUserId: "preview-admin-2",
-        actorRole: "super_admin",
-        siteId: "preview-site-3",
-        targetType: "parking_site",
-        targetId: "preview-site-3",
-        scopeKind: "platform",
-        requestId: "preview-request-0002",
-        createdAt: "2026-10-19T09:10:00.000Z",
-    },
-    {
-        id: "preview-audit-3",
-        action: "owner.suspend",
-        outcome: "DENIED",
-        actorUserId: "preview-admin-1",
-        actorRole: "super_admin",
-        siteId: null,
-        targetType: "owner",
-        targetId: "preview-owner-2",
-        scopeKind: "platform",
-        requestId: "preview-request-0003",
-        createdAt: "2026-10-18T16:45:32.000Z",
-    },
-    {
-        id: "preview-audit-4",
-        action: "auth.login",
-        outcome: "FAILURE",
-        actorUserId: "preview-user-3",
-        actorRole: "owner",
-        siteId: null,
-        targetType: "user",
-        targetId: "preview-user-3",
-        scopeKind: "owned",
-        requestId: "preview-request-0004",
-        createdAt: "2026-10-17T07:35:00.000Z",
-    },
-    ];
+interface AuditSearchParams {
+  from?: string;
+  to?: string;
+  action?: string;
+  outcome?: string;
+  actorUserId?: string;
+  siteId?: string;
+  targetType?: string;
+  cursor?: string;
+  limit?: string;
+}
 
-    function startOfDate(value: string): number | null {
-    if (!value) return null;
-    const timestamp = Date.parse(`${value}T00:00:00.000Z`);
-    return Number.isNaN(timestamp) ? null : timestamp;
-    }
+/** A table header cell. */
+function Th({ children }: { children: ReactNode }) {
+  return (
+    <th scope="col" className="whitespace-nowrap px-4 py-3 text-left font-medium text-ink-600">
+      {children}
+    </th>
+  );
+}
 
-    function endOfDateExclusive(value: string): number | null {
-    const start = startOfDate(value);
-    if (start === null) return null;
-    return start + 24 * 60 * 60 * 1000;
-    }
+/**
+ * The platform audit viewer — ADMIN-013.
+ *
+ * The viewer reads; the export is a separate action with its own permission
+ * pair (`platform.audit.read` **and** `platform.audit.export`) and its own rate
+ * limit and size bound. Both are the API's to enforce — the console renders the
+ * filter, the table and the short-lived download link, and never fetches the
+ * file itself.
+ *
+ * No ticket token, claim token or raw plate appears in an audit row, and this
+ * page never asks for one.
+ */
+export default async function AdminAuditPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<AuditSearchParams>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
 
-    function formatDateTime(value: string, locale: string): string {
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return "—";
-    return new Intl.DateTimeFormat(locale, {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-    }).format(date);
-    }
+  const query = await searchParams;
+  const defaults = defaultRange(new Date(), 7);
+  const fromInput = query.from ?? defaults.from;
+  const toInput = query.to ?? defaults.to;
+  const range = resolveDateRange(fromInput, toInput);
 
-    function SummaryCard({
-    label,
-    value,
-    tone = "neutral",
-    }: {
-    label: string;
-    value: number;
-    tone?: "neutral" | "success" | "failure" | "denied";
-    }) {
-    const valueClass =
-        tone === "success"
-        ? "text-green-700"
-        : tone === "failure"
-            ? "text-red-700"
-            : tone === "denied"
-            ? "text-amber-700"
-            : "text-ink-950";
+  const action = AUDIT_ACTIONS.includes(query.action as (typeof AUDIT_ACTIONS)[number])
+    ? (query.action as (typeof AUDIT_ACTIONS)[number])
+    : undefined;
+  const outcome = AUDIT_OUTCOMES.includes(query.outcome as AuditOutcome)
+    ? (query.outcome as AuditOutcome)
+    : undefined;
+  const actorUserId = (query.actorUserId ?? "").trim().slice(0, 64) || undefined;
+  const siteId = (query.siteId ?? "").trim().slice(0, 64) || undefined;
+  const targetType = (query.targetType ?? "").trim().slice(0, 120) || undefined;
+  const cursor = query.cursor?.trim() || undefined;
+  const requestedLimit = Number(query.limit ?? 50);
+  const limit = Number.isInteger(requestedLimit) ? Math.min(100, Math.max(1, requestedLimit)) : 50;
 
-    return (
-        <article className="surface rounded-lg p-5">
-        <p className="text-sm font-medium text-ink-600">{label}</p>
-        <p className={`mt-3 text-3xl font-semibold ${valueClass}`}>{value}</p>
-        <p className="mt-2 text-xs text-ink-500">Currently displayed preview records</p>
-        </article>
-    );
-    }
+  const t = await getTranslations({ locale, namespace: "admin.audit" });
+  const common = await getTranslations({ locale, namespace: "admin.common" });
+  const errors = await getTranslations({ locale, namespace: "admin.errors" });
 
-    function OutcomeBadge({ outcome }: { outcome: AuditOutcome }) {
-    const classes =
-        outcome === "SUCCESS"
-        ? "bg-green-50 text-green-700"
-        : outcome === "FAILURE"
-            ? "bg-red-50 text-red-700"
-            : "bg-amber-50 text-amber-800";
-    const label = outcome.charAt(0) + outcome.slice(1).toLowerCase();
+  let data: AuditResponse | null = null;
+  let failure: AdminFailure | null = null;
 
-    return (
-        <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ${classes}`}>
-        {label}
-        </span>
-    );
-    }
+  if (!range.ok) {
+    failure = { key: "validation" };
+  } else {
+    const token = await getAccessToken();
 
-    export default async function AdminAuditPage({
-    params,
-    searchParams,
-    }: AuditPageProps) {
-    const { locale } = await params;
-    setRequestLocale(locale);
-
-    const query = await searchParams;
-    const from = query.from ?? "";
-    const to = query.to ?? "";
-    const action = (query.action ?? "").trim().slice(0, 120);
-    const actorUserId = (query.actorUserId ?? "").trim().slice(0, 100);
-    const siteId = (query.siteId ?? "").trim().slice(0, 100);
-    const targetType = (query.targetType ?? "").trim().slice(0, 100);
-    const outcome: OutcomeFilter =
-        query.outcome === "SUCCESS" ||
-        query.outcome === "FAILURE" ||
-        query.outcome === "DENIED"
-        ? query.outcome
-        : "all";
-
-    const fromTimestamp = startOfDate(from);
-    const toTimestamp = endOfDateExclusive(to);
-    const entries = PREVIEW_ENTRIES.filter((entry) => {
-        const entryTime = new Date(entry.createdAt).getTime();
-        const matchesFrom = fromTimestamp === null || entryTime >= fromTimestamp;
-        const matchesTo = toTimestamp === null || entryTime < toTimestamp;
-        const matchesAction =
-        !action || entry.action.toLowerCase().includes(action.toLowerCase());
-        const matchesOutcome = outcome === "all" || entry.outcome === outcome;
-        const matchesActor = !actorUserId || entry.actorUserId.includes(actorUserId);
-        const matchesSite = !siteId || (entry.siteId ?? "").includes(siteId);
-        const matchesTarget =
-        !targetType || entry.targetType.toLowerCase().includes(targetType.toLowerCase());
-
-        return (
-        matchesFrom &&
-        matchesTo &&
-        matchesAction &&
-        matchesOutcome &&
-        matchesActor &&
-        matchesSite &&
-        matchesTarget
+    if (!token) {
+      failure = { key: "sessionRequired" };
+    } else {
+      try {
+        data = await fetchAudit(
+          {
+            from: range.range.from,
+            to: range.range.to,
+            action,
+            outcome,
+            actorUserId,
+            siteId,
+            targetType,
+            cursor,
+            limit,
+          },
+          token,
         );
-    });
+      } catch (error) {
+        failure = failureFromError(error);
+      }
+    }
+  }
 
-    const successCount = entries.filter((entry) => entry.outcome === "SUCCESS").length;
-    const failureCount = entries.filter((entry) => entry.outcome === "FAILURE").length;
-    const deniedCount = entries.filter((entry) => entry.outcome === "DENIED").length;
-    const resetHref = `/${locale}/admin/audit`;
+  const rangeMessage = !range.ok
+    ? common(range.error === "tooLong" ? "dateRangeTooLong" : "dateRangeInvalid")
+    : null;
 
-    return (
-        <main className="mx-auto max-w-6xl px-4 py-10">
-        <header>
-            <h1 className="text-2xl font-bold tracking-tight text-ink-950">Audit Logs</h1>
-            <p className="mt-1 text-ink-600">
-            Review privileged actions and security-relevant events across the platform.
-            </p>
-        </header>
+  return (
+    <main className="mx-auto max-w-6xl px-4 py-10">
+      <PageHeader title={t("title")} subtitle={t("subtitle")} />
 
-        <div className="mt-6 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
-            <p className="font-semibold">Preview mode</p>
-            <p className="mt-1">
-            Live API data is not connected yet. The audit records shown below are
-            fictional examples for frontend development only.
-            </p>
+      <section className="surface mt-6 rounded-lg p-5">
+        <h2 className="text-lg font-semibold text-ink-900">{t("filtersTitle")}</h2>
+        <p className="mt-1 text-sm text-ink-600">{t("rangeHelp")}</p>
+
+        <form method="get" className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <label className="flex flex-col gap-1 text-sm text-ink-700">
+            {common("from")}
+            <input
+              type="date"
+              name="from"
+              defaultValue={fromInput}
+              max={toInput || todayInput()}
+              className={INPUT_CLASS}
+            />
+          </label>
+
+          <label className="flex flex-col gap-1 text-sm text-ink-700">
+            {common("to")}
+            <input
+              type="date"
+              name="to"
+              defaultValue={toInput}
+              min={fromInput || undefined}
+              max={todayInput()}
+              className={INPUT_CLASS}
+            />
+          </label>
+
+          <label className="flex flex-col gap-1 text-sm text-ink-700">
+            {t("action")}
+            <select name="action" defaultValue={action ?? ""} className={INPUT_CLASS}>
+              <option value="">{t("allActions")}</option>
+              {AUDIT_ACTIONS.map((value) => (
+                <option key={value} value={value}>
+                  {value}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="flex flex-col gap-1 text-sm text-ink-700">
+            {t("outcome")}
+            <select name="outcome" defaultValue={outcome ?? ""} className={INPUT_CLASS}>
+              <option value="">{t("allOutcomes")}</option>
+              {AUDIT_OUTCOMES.map((value) => (
+                <option key={value} value={value}>
+                  {value.charAt(0) + value.slice(1).toLowerCase()}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="flex flex-col gap-1 text-sm text-ink-700">
+            {t("actorUserId")}
+            <input
+              type="text"
+              name="actorUserId"
+              defaultValue={actorUserId ?? ""}
+              maxLength={64}
+              placeholder={t("actorPlaceholder")}
+              className={INPUT_CLASS}
+            />
+          </label>
+
+          <label className="flex flex-col gap-1 text-sm text-ink-700">
+            {t("siteId")}
+            <input
+              type="text"
+              name="siteId"
+              defaultValue={siteId ?? ""}
+              maxLength={64}
+              placeholder={t("sitePlaceholder")}
+              className={INPUT_CLASS}
+            />
+          </label>
+
+          <label className="flex flex-col gap-1 text-sm text-ink-700">
+            {t("targetType")}
+            <input
+              type="text"
+              name="targetType"
+              defaultValue={targetType ?? ""}
+              maxLength={120}
+              placeholder={t("targetTypePlaceholder")}
+              className={INPUT_CLASS}
+            />
+          </label>
+
+          <label className="flex flex-col gap-1 text-sm text-ink-700">
+            {common("pageSize")}
+            <select name="limit" defaultValue={String(limit)} className={INPUT_CLASS}>
+              {PAGE_SIZES.map((size) => (
+                <option key={size} value={size}>
+                  {size}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-4">
+            <button type="submit" className="btn btn-primary h-10">
+              {common("apply")}
+            </button>
+            <Link href="/admin/audit" className="btn btn-secondary h-10 text-sm">
+              {common("reset")}
+            </Link>
+          </div>
+        </form>
+      </section>
+
+      <section className="surface mt-6 overflow-hidden rounded-lg">
+        <div className="border-b border-ink-100 px-5 py-4">
+          <h2 className="text-lg font-semibold text-ink-900">{t("directory")}</h2>
         </div>
 
-        <section className="mt-8">
-            <h2 className="text-lg font-semibold text-ink-900">Audit overview</h2>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <SummaryCard label="Displayed events" value={entries.length} />
-            <SummaryCard label="Successful" value={successCount} tone="success" />
-            <SummaryCard label="Failed" value={failureCount} tone="failure" />
-            <SummaryCard label="Denied" value={deniedCount} tone="denied" />
-            </div>
-        </section>
-
-        <section className="mt-8 surface rounded-lg p-5">
-            <h2 className="text-lg font-semibold text-ink-900">Filter audit records</h2>
-            <p className="mt-1 text-sm text-ink-600">
-            Dates are inclusive in the form: selecting an end date includes that
-            whole calendar day. The live API defaults to the last seven days when
-            no date range is provided.
-            </p>
-
-            <form method="GET" className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div>
-                <label htmlFor="from" className="mb-1.5 block text-sm font-medium text-ink-700">From date</label>
-                <input id="from" name="from" type="date" defaultValue={from} className="h-10 w-full rounded-md border border-ink-200 bg-white px-3 text-sm text-ink-900 outline-none focus:border-ink-500 focus:ring-2 focus:ring-ink-100" />
-            </div>
-            <div>
-                <label htmlFor="to" className="mb-1.5 block text-sm font-medium text-ink-700">To date</label>
-                <input id="to" name="to" type="date" defaultValue={to} min={from || undefined} className="h-10 w-full rounded-md border border-ink-200 bg-white px-3 text-sm text-ink-900 outline-none focus:border-ink-500 focus:ring-2 focus:ring-ink-100" />
-            </div>
-            <div>
-                <label htmlFor="action" className="mb-1.5 block text-sm font-medium text-ink-700">Action</label>
-                <input id="action" name="action" maxLength={120} defaultValue={action} placeholder="e.g. site.deactivated" className="h-10 w-full rounded-md border border-ink-200 bg-white px-3 text-sm text-ink-900 outline-none placeholder:text-ink-500 focus:border-ink-500 focus:ring-2 focus:ring-ink-100" />
-            </div>
-            <div>
-                <label htmlFor="outcome" className="mb-1.5 block text-sm font-medium text-ink-700">Outcome</label>
-                <select id="outcome" name="outcome" defaultValue={outcome} className="h-10 w-full rounded-md border border-ink-200 bg-white px-3 text-sm text-ink-900 outline-none focus:border-ink-500 focus:ring-2 focus:ring-ink-100">
-                <option value="all">All outcomes</option>
-                <option value="SUCCESS">Success</option>
-                <option value="FAILURE">Failure</option>
-                <option value="DENIED">Denied</option>
-                </select>
-            </div>
-            <div>
-                <label htmlFor="actorUserId" className="mb-1.5 block text-sm font-medium text-ink-700">Actor user ID</label>
-                <input id="actorUserId" name="actorUserId" defaultValue={actorUserId} placeholder="Actor ID" className="h-10 w-full rounded-md border border-ink-200 bg-white px-3 text-sm text-ink-900 outline-none placeholder:text-ink-500 focus:border-ink-500 focus:ring-2 focus:ring-ink-100" />
-            </div>
-            <div>
-                <label htmlFor="siteId" className="mb-1.5 block text-sm font-medium text-ink-700">Site ID</label>
-                <input id="siteId" name="siteId" defaultValue={siteId} placeholder="Site ID" className="h-10 w-full rounded-md border border-ink-200 bg-white px-3 text-sm text-ink-900 outline-none placeholder:text-ink-500 focus:border-ink-500 focus:ring-2 focus:ring-ink-100" />
-            </div>
-            <div>
-                <label htmlFor="targetType" className="mb-1.5 block text-sm font-medium text-ink-700">Target type</label>
-                <input id="targetType" name="targetType" defaultValue={targetType} placeholder="e.g. parking_site" className="h-10 w-full rounded-md border border-ink-200 bg-white px-3 text-sm text-ink-900 outline-none placeholder:text-ink-500 focus:border-ink-500 focus:ring-2 focus:ring-ink-100" />
-            </div>
-            <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-4">
-                <button type="submit" className="h-10 rounded-md bg-ink-950 px-4 text-sm font-medium text-white transition hover:opacity-90">Apply filters</button>
-                <a href={resetHref} className="inline-flex h-10 items-center justify-center rounded-md border border-ink-200 px-4 text-sm font-medium text-ink-700 transition hover:bg-ink-50">Reset</a>
-            </div>
-            </form>
-        </section>
-
-        <section className="mt-8 surface overflow-hidden rounded-lg">
-            <div className="flex flex-col gap-1 border-b border-ink-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-                <h2 className="text-lg font-semibold text-ink-900">Audit event log</h2>
-                <p className="mt-1 text-sm text-ink-600">Action, outcome, actor, target, and request reference.</p>
-            </div>
-            <p className="text-sm text-ink-500">{entries.length} displayed</p>
-            </div>
-
-            {entries.length === 0 ? (
-            <div className="p-8 text-center">
-                <h3 className="font-medium text-ink-900">No audit records found</h3>
-                <p className="mt-1 text-sm text-ink-600">Try widening the date range or removing a filter.</p>
-            </div>
-            ) : (
+        {rangeMessage ? (
+          <div className="p-5">
+            <ErrorState title={t("errorTitle")} message={rangeMessage} />
+          </div>
+        ) : failure ? (
+          <div className="p-5">
+            <ErrorState
+              title={t("errorTitle")}
+              message={errors(failure.key)}
+              details={failure.details}
+              requestId={failure.requestId}
+              requestIdLabel={common("requestId")}
+            />
+          </div>
+        ) : !data || data.entries.length === 0 ? (
+          <EmptyState title={t("empty")} message={t("emptyHint")} />
+        ) : (
+          <>
             <div className="overflow-x-auto">
-                <table className="w-full min-w-[1050px] text-left text-sm">
+              <table className="w-full min-w-[1100px] text-left text-sm">
+                <caption className="sr-only">{t("directory")}</caption>
                 <thead className="bg-ink-50">
-                    <tr>
-                    <th scope="col" className="px-5 py-3 font-medium text-ink-600">Timestamp</th>
-                    <th scope="col" className="px-5 py-3 font-medium text-ink-600">Action</th>
-                    <th scope="col" className="px-5 py-3 font-medium text-ink-600">Outcome</th>
-                    <th scope="col" className="px-5 py-3 font-medium text-ink-600">Actor</th>
-                    <th scope="col" className="px-5 py-3 font-medium text-ink-600">Target</th>
-                    <th scope="col" className="px-5 py-3 font-medium text-ink-600">Site ID</th>
-                    <th scope="col" className="px-5 py-3 font-medium text-ink-600">Request ID</th>
-                    </tr>
+                  <tr>
+                    <Th>{t("timestamp")}</Th>
+                    <Th>{t("action")}</Th>
+                    <Th>{t("outcome")}</Th>
+                    <Th>{t("actor")}</Th>
+                    <Th>{t("target")}</Th>
+                    <Th>{t("site")}</Th>
+                    <Th>{t("requestId")}</Th>
+                  </tr>
                 </thead>
                 <tbody className="divide-y divide-ink-100">
-                    {entries.map((entry) => (
-                    <tr key={entry.id} className="transition hover:bg-ink-50">
-                        <td className="whitespace-nowrap px-5 py-4 text-ink-600">{formatDateTime(entry.createdAt, locale)}</td>
-                        <td className="px-5 py-4">
+                  {data.entries.map((entry) => (
+                    <tr key={entry.id} className="align-top hover:bg-ink-50">
+                      <td className="whitespace-nowrap px-4 py-4 text-ink-600">
+                        {formatDateTime(entry.createdAt, locale)}
+                      </td>
+                      <td className="px-4 py-4">
                         <p className="font-medium text-ink-900">{entry.action}</p>
-                        <p className="mt-0.5 text-xs text-ink-500">{entry.scopeKind} scope</p>
-                        </td>
-                        <td className="px-5 py-4"><OutcomeBadge outcome={entry.outcome} /></td>
-                        <td className="px-5 py-4">
-                        <p className="font-medium text-ink-900">{entry.actorRole.replace(/_/g, " ")}</p>
-                        <p className="mt-0.5 break-all text-xs text-ink-500">{entry.actorUserId}</p>
-                        </td>
-                        <td className="px-5 py-4">
-                        <p className="font-medium text-ink-900">{entry.targetType}</p>
-                        <p className="mt-0.5 break-all text-xs text-ink-500">{entry.targetId}</p>
-                        </td>
-                        <td className="break-all px-5 py-4 text-ink-600">{entry.siteId ?? "—"}</td>
-                        <td className="px-5 py-4"><span className="font-mono text-xs text-ink-600">{entry.requestId}</span></td>
+                        <p className="mt-0.5 text-xs text-ink-500">
+                          {entry.scope?.kind ?? common("notAvailable")}
+                        </p>
+                      </td>
+                      <td className="px-4 py-4">
+                        <OutcomeBadge outcome={entry.outcome} />
+                      </td>
+                      <td className="px-4 py-4">
+                        <p className="text-ink-900">{entry.actorRole ?? common("notAvailable")}</p>
+                        <p className="mt-0.5 break-all font-mono text-xs text-ink-500">
+                          {entry.actorUserId ?? common("notAvailable")}
+                        </p>
+                      </td>
+                      <td className="px-4 py-4">
+                        <p className="text-ink-900">{entry.targetType ?? common("notAvailable")}</p>
+                        <p className="mt-0.5 break-all font-mono text-xs text-ink-500">
+                          {entry.targetId ?? common("notAvailable")}
+                        </p>
+                      </td>
+                      <td className="break-all px-4 py-4 font-mono text-xs text-ink-600">
+                        {entry.siteId ?? common("notAvailable")}
+                      </td>
+                      <td className="break-all px-4 py-4 font-mono text-xs text-ink-600">
+                        {entry.requestId ?? common("notAvailable")}
+                      </td>
                     </tr>
-                    ))}
+                  ))}
                 </tbody>
-                </table>
+              </table>
             </div>
-            )}
-        </section>
 
-        <div className="mt-6 rounded-lg border border-ink-200 p-4 text-sm text-ink-600">
-            <p className="font-medium text-ink-900">Audit privacy and export</p>
-            <p className="mt-1">
-            This table never displays ticket tokens, claim tokens, or raw vehicle
-            plates. Export is not enabled on this preview page; the contract requires
-            both audit-read and audit-export permissions, and export requests are
-            themselves audited.
-            </p>
-        </div>
-        </main>
-    );
-    }
+            <Pagination
+              pathname="/admin/audit"
+              query={{
+                from: fromInput,
+                to: toInput,
+                action,
+                outcome,
+                actorUserId,
+                siteId,
+                targetType,
+                limit,
+              }}
+              nextCursor={data.page.nextCursor}
+              hasMore={data.page.hasMore}
+              label={common("nextPage")}
+            />
+          </>
+        )}
+      </section>
+
+      <section className="surface mt-6 rounded-lg p-5">
+        <h2 className="text-lg font-semibold text-ink-900">{t("exportTitle")}</h2>
+        <AuditExportForm from={fromInput} to={toInput} max={todayInput()} />
+      </section>
+
+      <section className="mt-6 rounded-lg border border-ink-200 p-4 text-sm text-ink-600">
+        <h2 className="font-semibold text-ink-900">{t("privacyTitle")}</h2>
+        <p className="mt-1">{t("privacy")}</p>
+      </section>
+    </main>
+  );
+}
+
+/**
+ * The outcome badge.
+ *
+ * `SUCCESS`, `FAILURE` and `DENIED` are the API's three outcomes. The tone is
+ * presentation only; the text is the API's value, so a new outcome can never be
+ * silently relabelled.
+ */
+function OutcomeBadge({ outcome }: { outcome: AuditOutcome }) {
+  const tone = outcome === "SUCCESS" ? "success" : outcome === "DENIED" ? "warning" : "danger";
+
+  return <StatusBadge label={outcome.charAt(0) + outcome.slice(1).toLowerCase()} tone={tone} />;
+}
