@@ -5,21 +5,25 @@ import { nextErrorOverlay, watchForProblems } from "./support/harness";
 /**
  * The app shell.
  *
- * The domain features are not implemented yet, so this file covers what
- * exists: the landing page, the locale routing, the navigation and the
- * placeholder pages. `e2e/README.md` records the domain scenarios that are
- * still blocked.
+ * The landing page, the locale routing, the navigation, and the pages anyone
+ * can open without signing in. The rider, guard and admin flows themselves
+ * are covered by the API e2e suite and the browser checks of Days 14–18.
  */
 
 /** The locales the app ships. */
 const LOCALES = ["en", "km"] as const;
 
-/** The pages that exist as placeholders today. */
+/**
+ * Pages anyone can open signed out. The old ticket page (`/en/ticket/claim`)
+ * was replaced by the rider pages on Day 17 (ADR-014).
+ */
 const PLACEHOLDER_ROUTES = [
-  "/en/ticket/claim",
+  "/en/login",
   "/en/guard/login",
   "/en/owner/sites",
   "/en/admin",
+  "/en/p/aupp-main-gate",
+  "/en/join",
 ] as const;
 
 /** The hrefs of every link in the site's navigation. */
@@ -89,7 +93,7 @@ test.describe("the navigation", () => {
   }
 
   test("the locale switch moves to the other locale and keeps the path", async ({ page }) => {
-    await page.goto("/en/ticket/claim");
+    await page.goto("/en/login");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
 
     // The switch is a control now: the `common.language`, `common.english`
@@ -97,7 +101,7 @@ test.describe("the navigation", () => {
     // Khmer option leads to the *same page* in Khmer.
     await localeLink(page, "km").click();
 
-    await expect(page).toHaveURL(/\/km\/ticket\/claim$/);
+    await expect(page).toHaveURL(/\/km\/login$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "km");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
