@@ -109,9 +109,10 @@ describe("the Zod validation pipe", () => {
       const issues = failure.details as { path: string; code: string; message: string }[];
 
       // The offending key is named, so the caller can see which field the
-      // contract does not define.
+      // contract does not define — in the message and in the path.
       expect(issues.map((issue) => issue.message).join(" ")).toContain("role");
       expect(issues.map((issue) => issue.code)).toContain("unrecognized_keys");
+      expect(issues.map((issue) => issue.path)).toContain("role");
       expect(failure.apiErrorCode).toBe("VALIDATION_FAILED");
       expect(failure.getStatus()).toBe(400);
     }

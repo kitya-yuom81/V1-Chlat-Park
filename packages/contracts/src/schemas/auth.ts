@@ -10,11 +10,33 @@ import { RoleSchema, ScopeKindSchema } from "./rbac.js";
  * `specs/features/authentication/`.
  */
 
-/** The body of a login request. */
-export const LoginRequestSchema = z.object({
-  email: EmailSchema,
-  password: z.string().min(8).max(200),
-});
+/**
+ * A guard's Guard ID, as printed on their badge and typed on the tablet
+ * (`GRD-0194`). Typed in lower case or with spaces, it still matches.
+ */
+export const GuardIdSchema = z
+  .string()
+  .trim()
+  .toUpperCase()
+  .regex(/^GRD-\d{4,6}$/, "Expected a Guard ID like GRD-0194");
+
+/**
+ * The body of a login request: a password and **either** an email (owners,
+ * admins, and guards who prefer it) **or** a Guard ID (the guard tablet,
+ * ADR-014 §1). Exactly one of the two.
+ *
+ * Members never use this route: they have no password (ADR-014 §1).
+ */
+export const LoginRequestSchema = z
+  .object({
+    email: EmailSchema.optional(),
+    guardId: GuardIdSchema.optional(),
+    password: z.string().min(8).max(200),
+  })
+  .refine((value) => (value.email === undefined) !== (value.guardId === undefined), {
+    message: "Send either `email` or `guardId`, not both",
+    path: ["email"],
+  });
 export type LoginRequest = z.infer<typeof LoginRequestSchema>;
 
 /**

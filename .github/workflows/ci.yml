@@ -59,6 +59,8 @@ jobs:
           JWT_REFRESH_TTL
           PLATE_PEPPER
           ENCRYPTION_KEY
+          SMARTPASS_SECRET
+          PAYMENT_PROVIDER
           NEXT_PUBLIC_API_URL
           API_URL
           API_PORT

@@ -176,3 +176,63 @@ test (RBAC-004).
 | Caching permissions in the JWT only | Revocation would not take effect until the token expired. |
 | Row-level security in Postgres | Postgres RLS is attractive but interacts badly with a pooled connection and an ORM; the application-level scope check is explicit, portable, and testable. Revisit if the platform scales to many owners. |
 | A "super admin bypass" | A permanent bypass is a permanent vulnerability. Platform scope achieves the same result and stays auditable. |
+
+## 8. Implementation notes (MVP, Day 5)
+
+What the code does today, and where it differs from the design above.
+
+**Where the code lives**
+
+| Piece | File |
+|---|---|
+| *What* — the permission set of a role | `apps/api/src/common/authorization/authorization.service.ts` |
+| *Where* — the actor's sites (owned ∪ assigned) | `apps/api/src/common/authorization/scope-resolver.service.ts` |
+| The target-site check on every site-scoped route | `apps/api/src/common/guards/site-scope.guard.ts` |
+| Plate normalization (ADR-007), shared with the web app | `packages/contracts/src/plate.ts` |
+| Plate digest `HMAC-SHA256(PLATE_PEPPER, normalized)` | `apps/api/src/modules/plates/plate.service.ts` |
+| The guard's site picker, `GET /auth/me/sites` | `apps/api/src/modules/sites/` |
+| The first site-scoped route, `GET /parking-sessions?siteId=…` | `apps/api/src/modules/parking-sessions/` |
+
+**The guard chain.** Four global guards, in this order:
+
+| Guard | Question | Failure |
+|---|---|---|
+| `JwtAuthGuard` | Who are you? (token + CSRF) | 401 |
+| `PermissionsGuard` | May your role do this at all? Deny by default. | 403 `AUTHZ_PERMISSION_DENIED` |
+| `ActiveSessionGuard` | Is the account still active, the token current, the session open? | 401 / 403 |
+| `SiteScopeGuard` | At this site? | 403 `AUTHZ_SCOPE_DENIED` |
+
+`SiteScopeGuard` acts only when a route requires a permission whose catalogue scope is `site`.
+It takes the target site from, in order: the `:siteId` parameter, the site of the session named by
+`:sessionId`, `siteId` in the body, `siteId` in the query. A site-scoped route that names no site
+is **denied** (`reason: no-target-site`), never allowed. Every denial writes an
+`authz.scope_denied` audit row (RBAC-013).
+
+**Differences from the design**
+
+| Design | Code today | Why |
+|---|---|---|
+| Effective permissions read from `role_permissions` + `user_permission_grants` (§7.4) | Read from `ROLE_PERMISSIONS` in `@chlat/contracts` — the same data the seed writes to `role_permissions` | No MVP feature grants or revokes a single permission. The service is the seam: when per-user grants arrive, only it changes. |
+| The scope check inside `PermissionGuard` (§5.2) | A separate `SiteScopeGuard`, after `ActiveSessionGuard` | The deny-by-default rule stays database-free (its unit and e2e proofs need no database), and the site is only looked up for an actor already known to be active. |
+| `ScopeResolver` lives in `modules/authorization/` | `common/authorization/`, next to `AuthorizationService` | That is where the foundation put `AuthorizationService`. |
+| The assignment's site role (`manager`) adds permissions (§4.3) | Not applied | No MVP site has a manager. The seed assigns every demo guard the `guard` site role. |
+| A list without a site filter is scoped by the service | A site-scoped list **must** name its site (`?siteId=`) | Simpler and safer for the MVP: the guard app always works inside one chosen site. A cross-site list for the admin console arrives with the `/admin/*` routes. |
+| The scope reads deactivated sites as out of scope | Same — and a deactivated **assignment** is out of scope too | An unassigned guard loses the site on the next request (verified). |
+
+**The plate.** `normalizePlate` in `@chlat/contracts` is the only implementation (ADR-007:
+trim, collapse, uppercase without a locale, strip spaces and hyphens — including the no-break space
+and typographic dashes a phone keyboard inserts — keep Khmer verbatim, reject an empty result with
+`PARK_PLATE_INVALID`). The API adds the digest. The ADR places the API wrapper under
+`modules/parking-sessions/`; it lives in a global `PlatesModule` instead, because session creation,
+the exit plate check and the adoption analytics all need it.
+
+**How it was verified.** Unit tests: `packages/contracts/src/plate.test.ts`,
+`apps/api/src/modules/plates/plate.service.test.ts`,
+`apps/api/src/common/guards/site-scope.guard.test.ts`. Against the local stack with the seeded
+accounts: each guard's `GET /auth/me/sites` lists only their own site; the owner lists both; Guard A
+is refused at Building B and Guard B at Main Gate (`AUTHZ_SCOPE_DENIED`); the owner and the super
+admin are allowed; no `siteId` → 403 `no-target-site`; a malformed `siteId` → 400; an
+unknown query key → 400; a plate filter of `---` → 400 `PARK_PLATE_INVALID`; a tampered page
+`cursor` → 400 (never a database error); deactivating the
+guard's assignment refuses the very next request and empties their site list; every denial left an
+`authz.scope_denied` row.

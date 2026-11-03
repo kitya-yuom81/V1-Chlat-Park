@@ -27,6 +27,9 @@ export type {
   Role,
 } from "./permissions.js";
 
+// --- plates -----------------------------------------------------------------
+export { InvalidPlateError, isSamePlate, normalizePlate, normalizePlateOrNull } from "./plate.js";
+
 // --- schemas ----------------------------------------------------------------
 export * from "./schemas/common.js";
 export * from "./schemas/auth.js";
@@ -35,6 +38,7 @@ export * from "./schemas/parking.js";
 export * from "./schemas/ticket.js";
 export * from "./schemas/payment.js";
 export * from "./schemas/admin.js";
+export * from "./schemas/rider.js";
 
 // --- routes -----------------------------------------------------------------
 export { createRoute } from "./routes/route.js";

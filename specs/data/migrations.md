@@ -1,7 +1,7 @@
 # Chlat-Park — Migrations
 
 **Status:** Accepted
-**Last updated:** 2026-10-21
+**Last updated:** 2026-10-31
 **Data layer:** Prisma 7 · PostgreSQL 16
 **Related:** [`schema.md`](./schema.md) · [`../architecture/deployment.md`](../architecture/deployment.md) · [`../../docs/deployment.md`](../../docs/deployment.md)
 
@@ -281,3 +281,132 @@ restore in `docs/database-backup-restore.md` possible.
 * `specs/architecture/deployment.md` — the release sequence.
 * `docs/database-backup-restore.md` — the backup and the restore drill.
 * `docs/incident-response.md` — "the revenue looks wrong".
+
+## 11. The migration log
+
+Every migration is recorded here with its category (§4) and its rollback (§5).
+
+### 11.1 `20261021185256_init_foundation`
+
+* **Category:** additive.
+* **Creates:** `users`, `permissions`, `role_permissions` and their enums.
+* **Rollback:** drop the three tables and the enums `UserRole`, `UserStatus`, `ScopeKind`, `PermissionScopeKind`.
+
+### 11.2 `20261029045349_domain_part1`
+
+* **Category:** additive. New tables, new enums, and two new nullable columns on `users`. No existing
+  row is changed, so the previous application version keeps working.
+* **Creates:** `refresh_tokens`, `user_permission_grants`, `parking_owners`, `parking_sites`,
+  `security_guards`, `guard_site_assignments`, `pricing_policies`, and the enums `GrantEffect`,
+  `OwnerStatus`, `SiteStatus`, `GuardStatus`, `SiteRole`, `AssignmentStatus`, `PricingRuleType`.
+* **Alters:** `users` += `lastLoginAt`, `passwordChangedAt` (both nullable).
+* **Notable constraints:** `parking_sites.code` UNIQUE (schema.md A-26);
+  `pricing_policies (siteId, version)` UNIQUE (INV-12); `guard_site_assignments (guardId, siteId)`
+  UNIQUE; `user_permission_grants (userId, permissionKey)` UNIQUE. Every foreign key is
+  `ON DELETE RESTRICT`, except `user_permission_grants.grantedById` (`SET NULL`), so no row can be
+  deleted while another row still points at it.
+* **Rollback** (drops the new tables and their data; run only if no release depends on them):
+
+```sql
+BEGIN;
+DROP TABLE IF EXISTS "pricing_policies", "guard_site_assignments", "security_guards",
+  "parking_sites", "parking_owners", "user_permission_grants", "refresh_tokens";
+DROP TYPE IF EXISTS "PricingRuleType", "AssignmentStatus", "SiteRole", "GuardStatus",
+  "SiteStatus", "OwnerStatus", "GrantEffect";
+ALTER TABLE "users" DROP COLUMN IF EXISTS "lastLoginAt", DROP COLUMN IF EXISTS "passwordChangedAt";
+DELETE FROM "_prisma_migrations" WHERE "migration_name" = '20261029045349_domain_part1';
+COMMIT;
+```
+
+### 11.3 `20261029100359_domain_part2`
+
+* **Category:** additive. New tables and new enums only; no existing row or column is changed.
+* **Creates:** `parking_sessions`, `entry_claims`, `tickets`, `payments`, `review_cases`,
+  `audit_logs`, and the enums `SessionStatus`, `TicketStatus`, `PaymentStatus`, `PaymentMethod`,
+  `ReviewCategory`, `ReviewStatus`.
+* **Notable constraints:** `payments_one_paid_per_session`, a partial unique index on
+  `payments ("sessionId") WHERE status = 'PAID'` (schema.md A-25, A-27); `tickets.sessionId` UNIQUE
+  (INV-04); `entry_claims.claimTokenHash`, `tickets.tokenHash` and `tickets.publicReference` UNIQUE.
+  `audit_logs` has no foreign keys on purpose, so the audit trail outlives what it describes.
+  There is deliberately no unique constraint on the plate (INV-11).
+* **Rollback** (drops the new tables and their data; run only if no release depends on them):
+
+```sql
+BEGIN;
+DROP TABLE IF EXISTS "audit_logs", "review_cases", "payments", "tickets", "entry_claims",
+  "parking_sessions";
+DROP TYPE IF EXISTS "ReviewStatus", "ReviewCategory", "PaymentMethod", "PaymentStatus",
+  "TicketStatus", "SessionStatus";
+DELETE FROM "_prisma_migrations" WHERE "migration_name" = '20261029100359_domain_part2';
+COMMIT;
+```
+
+### 11.4 `<timestamp>_v1_riders`
+
+* **Category:** additive. New tables, new enums, one new enum value, and new columns on existing
+  tables. Every new column is nullable or has a default, so existing rows stay valid and the Day 6
+  application keeps working (its sessions get `entryMethod = 'GUARD_MANUAL'`).
+* **Why:** the V1 rider flow (ADR-014) — members, shared motorcycles, guard-verified registration,
+  KHQR through a provider, the exit pass, the Guard ID login. The fields come from the Figma rider
+  and guard prototypes.
+* **Creates:** `rider_profiles`, `motorcycles`, `motorcycle_riders`, `exit_passes`, and the enums
+  `SessionEntryMethod`, `MotorcycleRiderStatus`, `MotorcycleRiderRole`.
+* **Alters:** `PaymentMethod` += `KHQR`; `parking_sessions` += `riderUserId?`, `motorcycleId?`,
+  `entryMethod` (default `GUARD_MANUAL`); `payments` += `provider?`; `security_guards` +=
+  `guardCode?`.
+* **Notable constraints:** `motorcycles.plateIdNormalized` UNIQUE (one plate is one motorcycle);
+  `motorcycle_riders (motorcycleId, riderUserId)` UNIQUE; `motorcycle_riders_one_primary`, a partial
+  unique index (one live `PRIMARY` per motorcycle); `motorcycle_riders.registrationTokenHash`,
+  `exit_passes.tokenHash`, `security_guards.guardCode` and `payments (provider, providerReference)`
+  UNIQUE. The new optional foreign keys on `parking_sessions` are `ON DELETE SET NULL`; the others
+  are `ON DELETE RESTRICT`.
+* **Rollback** (drops the new tables and columns and their data; run only if no release depends on
+  them). PostgreSQL cannot remove one enum value, so `PaymentMethod` is rebuilt without `KHQR`; that
+  step fails — and the whole rollback is undone — while any payment still uses `KHQR`:
+
+```sql
+BEGIN;
+ALTER TABLE "parking_sessions" DROP COLUMN IF EXISTS "riderUserId",
+  DROP COLUMN IF EXISTS "motorcycleId", DROP COLUMN IF EXISTS "entryMethod";
+DROP TABLE IF EXISTS "exit_passes", "motorcycle_riders", "motorcycles", "rider_profiles";
+ALTER TABLE "payments" DROP COLUMN IF EXISTS "provider";
+ALTER TABLE "security_guards" DROP COLUMN IF EXISTS "guardCode";
+DROP TYPE IF EXISTS "SessionEntryMethod", "MotorcycleRiderStatus", "MotorcycleRiderRole";
+-- PostgreSQL cannot drop one enum value, so `PaymentMethod` is rebuilt without
+-- `KHQR`. This step fails (and the whole rollback is undone) while any payment
+-- still uses `KHQR` — void or migrate those rows first.
+ALTER TYPE "PaymentMethod" RENAME TO "PaymentMethod_old";
+CREATE TYPE "PaymentMethod" AS ENUM ('CASH', 'KHQR_MANUAL', 'OTHER_MANUAL');
+ALTER TABLE "payments" ALTER COLUMN "method" TYPE "PaymentMethod"
+  USING ("method"::text::"PaymentMethod");
+DROP TYPE "PaymentMethod_old";
+DELETE FROM "_prisma_migrations" WHERE "migration_name" LIKE '%_v1_riders';
+COMMIT;
+```
+
+  Verified on 31 Oct: apply → rollback gives a schema identical to parts 1 + 2; apply again gives
+  the same schema as the first apply.
+
+### 11.5 `<timestamp>_v1_device_links`
+
+* **Category:** additive. One new table and two new columns, both with a default or nullable;
+  existing rows stay valid and the Day 8 application keeps working.
+* **Why:** "Sign in on this phone" (ADR-014 §1) — a member has no password, so a new phone is
+  approved by a guard — and the fixed SmartPass with "Change QR" (ADR-014 §3).
+* **Creates:** `device_links` (schema.md §3.20).
+* **Alters:** `motorcycle_riders` += `smartPassVersion` (int, default 1), `smartPassIssuedAt?`.
+* **Notable constraints:** `device_links.deviceTokenHash` and `pollTokenHash` UNIQUE;
+  `device_links.userId` → `users` `ON DELETE SET NULL`; indexes on `userId` and `expiresAt`.
+* **Rollback** (drops the table and the columns and their data):
+
+```sql
+BEGIN;
+DROP TABLE IF EXISTS "device_links";
+ALTER TABLE "motorcycle_riders" DROP COLUMN IF EXISTS "smartPassVersion",
+  DROP COLUMN IF EXISTS "smartPassIssuedAt";
+DELETE FROM "_prisma_migrations" WHERE "migration_name" LIKE '%_v1_device_links';
+COMMIT;
+```
+
+  Verified on 1 Nov: apply → rollback gives a schema identical to part 3; apply again gives the
+  same schema as the first apply.

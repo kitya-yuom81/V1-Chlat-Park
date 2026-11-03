@@ -1,34 +1,37 @@
 // =============================================================================
 // Chlat-Park — Prisma schema
 //
-// THIS IS THE FOUNDATION SCHEMA, NOT THE FULL DOMAIN SCHEMA.
+// The model of record is `specs/data/schema.md`; the RBAC models follow
+// `specs/architecture/rbac-design.md` §8. The field names match those
+// documents exactly.
 //
-// It contains only what the API skeleton needs to boot and to prove the
-// authorization core works: the `User` model, the `Permission` catalogue
-// table, and the `RolePermission` join table.
+// Built in three parts:
+//   - Part 1 (`20261029045349_domain_part1`): identity, authorization
+//     overrides, owners, sites, guards and their site assignments, pricing.
+//   - Part 2 (`20261029100359_domain_part2`): parking sessions, entry claims,
+//     tickets, payments, audit logs, review cases.
+//   - Part 3 (`<timestamp>_v1_riders`): the V1 rider flow (ADR-014) —
+//     rider profiles, motorcycles, rider–motorcycle authorizations, exit
+//     passes, guard codes, and how a session was opened.
+//   - Part 4 (`<timestamp>_v1_device_links`): signing a member in on a new
+//     phone, and the SmartPass version.
 //
-// The FULL domain schema (parking sites, owners, guards, parking sessions,
-// entry claims, tickets, payments, manual reviews, audit log, user permission
-// grants) is written by the backend developer against `specs/data/schema.md`.
-// The models below are the ones that schema defines, with the same field
-// names, so the extension is additive: the tables here become the real
-// tables.
-//
-// The authoritative model definitions are in:
-//   - specs/data/schema.md              — the data model of record
-//   - specs/architecture/rbac-design.md §8 — the RBAC models
-//   - packages/contracts/src/permissions.ts — the permission catalogue
-//
-// Rules for the extension:
+// Rules for every model:
 //   - Money is always an integer minor unit (`amountMinor`), never a float.
 //   - Timestamps are `timestamptz(3)`.
 //   - Identifiers are `uuid`.
 //   - Nothing is hard-deleted; a row is deactivated or redacted.
+//   - Table names are snake_case (`@@map`); column names keep the field name.
 // =============================================================================
 
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
+
+  // `partialIndexes` lets the schema declare `payments_one_paid_per_session`
+  // (a unique index with a WHERE clause), so Prisma knows the index exists
+  // and never tries to drop it in a later migration.
+  previewFeatures = ["partialIndexes"]
 }
 
 datasource db {
@@ -74,6 +77,135 @@ enum PermissionScopeKind {
   public
 }
 
+/// A per-user override: add a permission (`GRANT`) or remove one (`REVOKE`).
+/// A `REVOKE` always wins over a role grant (RBAC-009).
+enum GrantEffect {
+  GRANT
+  REVOKE
+}
+
+/// The state of a parking owner (the business).
+enum OwnerStatus {
+  active
+  suspended
+}
+
+/// The state of a parking site. A site is never deleted, only deactivated.
+enum SiteStatus {
+  active
+  deactivated
+}
+
+/// The state of a guard profile.
+enum GuardStatus {
+  active
+  deactivated
+}
+
+/// The guard's role at one site — the site-level hierarchy.
+/// `manager` adds site-management permissions at that site only.
+enum SiteRole {
+  guard
+  manager
+}
+
+/// The state of a guard's assignment to a site.
+enum AssignmentStatus {
+  active
+  deactivated
+}
+
+/// How a pricing policy computes the fee. The configuration for each type is
+/// validated by its Zod schema in `@chlat/contracts`.
+enum PricingRuleType {
+  FLAT
+  HOURLY
+  TIERED
+}
+
+/// The six-state parking-session machine (`parking-session/design.md`).
+/// `COMPLETED` and `CANCELLED` are terminal: no transition leaves them.
+enum SessionStatus {
+  PENDING_CLAIM
+  ACTIVE
+  EXIT_PENDING
+  COMPLETED
+  CANCELLED
+  MANUAL_REVIEW
+}
+
+/// The state of an e-ticket.
+enum TicketStatus {
+  ISSUED
+  REVOKED
+  EXPIRED
+}
+
+/// The state of a payment row. `EXEMPT` and `VOIDED` are never revenue, and
+/// a `VOIDED` row is never deleted (ADR-005, INV-13).
+enum PaymentStatus {
+  UNPAID
+  PENDING
+  PAID
+  FAILED
+  EXEMPT
+  VOIDED
+}
+
+/// How a payment was settled.
+///
+/// `KHQR` is the V1 rider payment (ADR-014 §5): the rider pays through a
+/// payment provider adapter (`payments.provider`; `test-bank` in the MVP). The
+/// three manual methods stay for the guard's fallback (ADR-005).
+enum PaymentMethod {
+  CASH
+  KHQR_MANUAL
+  OTHER_MANUAL
+  KHQR
+}
+
+/// Why a session was sent to manual review.
+enum ReviewCategory {
+  PLATE_MISMATCH
+  TICKET_DISPUTE
+  PAYMENT_DISPUTE
+  LOST_TICKET
+  OTHER
+}
+
+/// The state of a manual-review case.
+enum ReviewStatus {
+  OPEN
+  RESOLVED
+}
+
+/// How a parking session was opened (ADR-014).
+///
+/// `GUARD_MANUAL` is the Day 6 path (the guard types the plate) and the
+/// fallback for a rider with no phone; every session created before V1 is
+/// `GUARD_MANUAL`.
+enum SessionEntryMethod {
+  SMARTPASS
+  GUEST_QR
+  GUARD_MANUAL
+}
+
+/// The state of a rider's authorization to ride one motorcycle (ADR-014 §2).
+/// Only `APPROVED` lets the rider's SmartPass open a session.
+enum MotorcycleRiderStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  REVOKED
+}
+
+/// The rider's relation to the motorcycle: the person who registered it
+/// first (`PRIMARY`), or a family member who shares it (`ADDITIONAL`).
+enum MotorcycleRiderRole {
+  PRIMARY
+  ADDITIONAL
+}
+
 // -----------------------------------------------------------------------------
 // Identity
 // -----------------------------------------------------------------------------
@@ -94,11 +226,53 @@ model User {
   /// permission set for that user at once — revocation is immediate.
   authzVersion Int @default(1)
 
+  lastLoginAt       DateTime? @db.Timestamptz(3)
+  passwordChangedAt DateTime? @db.Timestamptz(3)
+
   createdAt DateTime @default(now()) @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @db.Timestamptz(3)
 
+  refreshTokens RefreshToken[]
+  grants        UserPermissionGrant[] @relation("GrantRecipient")
+  grantsGiven   UserPermissionGrant[] @relation("GrantGrantor")
+  ownerProfile  ParkingOwner?
+  guardProfile  SecurityGuard?
+  linkedTickets Ticket[]
+
+  // V1 rider flow (ADR-014). A member is identified by `phone` and has no
+  // `passwordHash`: registration signs the browser in and it stays signed
+  // in; a new phone is approved by a guard (`device_links`).
+  riderProfile         RiderProfile?
+  motorcycleRiders     MotorcycleRider[]
+  riderParkingSessions ParkingSession[]  @relation("SessionRider")
+  deviceLinks          DeviceLink[]
+
   @@index([role, status])
   @@map("users")
+}
+
+/// A rotating refresh token. Only the SHA-256 hash is stored, never the token.
+///
+/// `familyId` groups every token descended from one sign-in. Presenting a token
+/// that was already rotated revokes the whole family and forces a new sign-in
+/// (reuse detection — see `specs/features/authentication/design.md` §2).
+model RefreshToken {
+  id            String    @id @default(uuid()) @db.Uuid
+  userId        String    @db.Uuid
+  tokenHash     String    @unique
+  familyId      String    @db.Uuid
+  issuedAt      DateTime  @default(now()) @db.Timestamptz(3)
+  expiresAt     DateTime  @db.Timestamptz(3)
+  revokedAt     DateTime? @db.Timestamptz(3)
+  revokedReason String?
+  userAgent     String?
+  ip            String?
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([familyId])
+  @@map("refresh_tokens")
 }
 
 // -----------------------------------------------------------------------------
@@ -116,6 +290,7 @@ model Permission {
   createdAt   DateTime            @default(now()) @db.Timestamptz(3)
 
   rolePermissions RolePermission[]
+  userGrants      UserPermissionGrant[]
 
   @@map("permissions")
 }
@@ -123,7 +298,9 @@ model Permission {
 /// The permissions a coarse role holds.
 ///
 /// The rows are materialised from `ROLE_PERMISSIONS` in
-/// `packages/contracts/src/permissions.ts` by the seed script.
+/// `packages/contracts/src/permissions.ts` by the seed script. A role
+/// permission belongs to the role, not to any particular user, so it is
+/// deliberately not a relation on `User`.
 model RolePermission {
   role          UserRole
   permissionKey String
@@ -135,7 +312,532 @@ model RolePermission {
   @@map("role_permissions")
 }
 
-/// The join between a role and a permission is deliberately *not* modelled as
-/// a relation on `User`: a role permission belongs to the role, not to any
-/// particular user. The seed script materialises these rows from
-/// `ROLE_PERMISSIONS` in `@chlat/contracts`.
+/// A per-user override of the role's permissions (`rbac-design.md` §8).
+///
+/// The effective set is `role_permissions[role] ∪ GRANT − REVOKE`, ignoring
+/// any grant whose `expiresAt` has passed. Every write bumps the user's
+/// `authzVersion`.
+model UserPermissionGrant {
+  id            String      @id @default(uuid()) @db.Uuid
+  userId        String      @db.Uuid
+  permissionKey String
+  effect        GrantEffect @default(GRANT)
+  grantedById   String?     @db.Uuid
+  reason        String?
+  expiresAt     DateTime?   @db.Timestamptz(3)
+  createdAt     DateTime    @default(now()) @db.Timestamptz(3)
+
+  user       User       @relation("GrantRecipient", fields: [userId], references: [id])
+  grantedBy  User?      @relation("GrantGrantor", fields: [grantedById], references: [id])
+  permission Permission @relation(fields: [permissionKey], references: [key])
+
+  @@unique([userId, permissionKey])
+  @@index([userId])
+  @@map("user_permission_grants")
+}
+
+// -----------------------------------------------------------------------------
+// Owners and sites
+// -----------------------------------------------------------------------------
+
+/// A parking business. One owner profile per user; one owner has many sites.
+/// This is the tenant boundary.
+model ParkingOwner {
+  id        String      @id @default(uuid()) @db.Uuid
+  userId    String      @unique @db.Uuid
+  name      String
+  status    OwnerStatus @default(active)
+  createdAt DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime    @updatedAt @db.Timestamptz(3)
+
+  user  User          @relation(fields: [userId], references: [id])
+  sites ParkingSite[]
+
+  @@map("parking_owners")
+}
+
+/// A parking lot. Belongs to exactly one owner.
+///
+/// `code` is the short, human-readable slug the admin console shows
+/// (`docs/admin-api-contract.md` §4–§5), for example `central-market`.
+///
+/// `settingsJson` is validated by `ParkingSiteSettings` in `@chlat/contracts`
+/// on every write, and unknown keys are rejected
+/// (`specs/features/parking-sites/design.md` §2.1). The `currency` is
+/// immutable once the site has a session (ADR-012).
+model ParkingSite {
+  id           String     @id @default(uuid()) @db.Uuid
+  ownerId      String     @db.Uuid
+  code         String     @unique
+  name         String     @db.VarChar(120)
+  address      String?    @db.VarChar(500)
+  timezone     String     @default("Asia/Phnom_Penh")
+  currency     String     @default("USD")
+  status       SiteStatus @default(active)
+  settingsJson Json       @default("{}")
+  createdAt    DateTime   @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime   @updatedAt @db.Timestamptz(3)
+
+  owner           ParkingOwner          @relation(fields: [ownerId], references: [id])
+  assignments     GuardSiteAssignment[]
+  pricingPolicies PricingPolicy[]
+  sessions        ParkingSession[]
+  payments        Payment[]
+  reviewCases     ReviewCase[]
+
+  @@index([ownerId])
+  @@index([status])
+  @@map("parking_sites")
+}
+
+// -----------------------------------------------------------------------------
+// Guards and their site assignments
+// -----------------------------------------------------------------------------
+
+/// A guard profile. Named `SecurityGuard`, not `Guard`, so it never collides
+/// with the framework guards in `src/common/guards/` (schema.md L1).
+model SecurityGuard {
+  id        String      @id @default(uuid()) @db.Uuid
+  userId    String      @unique @db.Uuid
+  /// The "Guard ID" the guard types on the tablet login (`GRD-0194`).
+  /// Nullable so guards created before V1 stay valid; unique when set.
+  guardCode String?     @unique @db.VarChar(20)
+  status    GuardStatus @default(active)
+  createdAt DateTime    @default(now()) @db.Timestamptz(3)
+
+  user        User                  @relation(fields: [userId], references: [id])
+  assignments GuardSiteAssignment[]
+
+  @@map("security_guards")
+}
+
+/// Which guard works at which site, and in which site role.
+///
+/// The role lives here, not on the user: the same person can be a manager at
+/// one site and a guard at another (`owner-management/design.md` §2.1).
+/// A deactivated assignment removes the site from the guard's scope
+/// immediately, through the `authzVersion` bump.
+model GuardSiteAssignment {
+  id        String           @id @default(uuid()) @db.Uuid
+  guardId   String           @db.Uuid
+  siteId    String           @db.Uuid
+  role      SiteRole         @default(guard)
+  status    AssignmentStatus @default(active)
+  createdAt DateTime         @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime         @updatedAt @db.Timestamptz(3)
+
+  guard SecurityGuard @relation(fields: [guardId], references: [id])
+  site  ParkingSite   @relation(fields: [siteId], references: [id])
+
+  @@unique([guardId, siteId])
+  @@index([siteId])
+  @@map("guard_site_assignments")
+}
+
+// -----------------------------------------------------------------------------
+// Pricing
+// -----------------------------------------------------------------------------
+
+/// A site's price rule. Policies are immutable: there is no update path, and a
+/// change creates a new `version` (INV-12). A future `effectiveFrom` schedules
+/// the policy. The version in effect is stored on each parking session.
+model PricingPolicy {
+  id                String          @id @default(uuid()) @db.Uuid
+  siteId            String          @db.Uuid
+  version           Int
+  ruleType          PricingRuleType
+  configurationJson Json
+  effectiveFrom     DateTime        @db.Timestamptz(3)
+  isActive          Boolean         @default(true)
+  createdById       String?         @db.Uuid
+  createdAt         DateTime        @default(now()) @db.Timestamptz(3)
+
+  site     ParkingSite      @relation(fields: [siteId], references: [id])
+  sessions ParkingSession[]
+
+  @@unique([siteId, version])
+  @@index([siteId, effectiveFrom])
+  @@map("pricing_policies")
+}
+
+// -----------------------------------------------------------------------------
+// Parking sessions
+// -----------------------------------------------------------------------------
+
+/// One motorcycle's visit to one site (`parking-session/design.md` §2).
+///
+/// The plate is stored three ways: as typed, in the ADR-007 canonical form, and
+/// as `plateDigest = HMAC-SHA256(pepper, normalized)` for privacy-safe counting
+/// (ADR-010). `entryAt` stays null while `PENDING_CLAIM` (INV-15). The fee is
+/// snapshotted at exit completion (`feeAmountMinor`, `feeCurrency`), together
+/// with the pricing version in effect, so history never changes (INV-16).
+///
+/// `rowVersion` is the optimistic-locking counter: every state-changing write
+/// includes `WHERE id = ? AND rowVersion = ?` and increments it.
+///
+/// There is deliberately no unique constraint on the plate: the same plate may
+/// park at different sites, or return later (INV-11). The one-active-session
+/// rule is enforced per site by the service.
+model ParkingSession {
+  id                   String             @id @default(uuid()) @db.Uuid
+  siteId               String             @db.Uuid
+  plateIdOriginal      String
+  plateIdNormalized    String
+  plateDigest          String?
+  guestUserId          String?            @db.Uuid
+  /// The member riding (SmartPass entry). Null for a guest or a manual entry.
+  riderUserId          String?            @db.Uuid
+  /// The registered motorcycle (SmartPass entry). Null for a guest or a manual entry.
+  motorcycleId         String?            @db.Uuid
+  entryMethod          SessionEntryMethod @default(GUARD_MANUAL)
+  status               SessionStatus      @default(PENDING_CLAIM)
+  entryAt              DateTime?          @db.Timestamptz(3)
+  exitAt               DateTime?          @db.Timestamptz(3)
+  pricingPolicyId      String?            @db.Uuid
+  pricingPolicyVersion Int?
+  feeAmountMinor       Int?
+  feeCurrency          String?
+  createdByGuardId     String?            @db.Uuid
+  completedByGuardId   String?            @db.Uuid
+  rowVersion           Int                @default(1)
+  createdAt            DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt            DateTime           @updatedAt @db.Timestamptz(3)
+
+  site          ParkingSite    @relation(fields: [siteId], references: [id])
+  pricingPolicy PricingPolicy? @relation(fields: [pricingPolicyId], references: [id])
+  rider         User?          @relation("SessionRider", fields: [riderUserId], references: [id])
+  motorcycle    Motorcycle?    @relation(fields: [motorcycleId], references: [id])
+  entryClaims   EntryClaim[]
+  ticket        Ticket?
+  payments      Payment[]
+  reviewCases   ReviewCase[]
+  exitPasses    ExitPass[]
+
+  @@index([siteId, status])
+  @@index([siteId, createdAt])
+  @@index([plateDigest])
+  @@index([plateIdNormalized, siteId])
+  @@index([riderUserId, createdAt])
+  @@index([motorcycleId])
+  @@map("parking_sessions")
+}
+
+/// The one-time entry QR shown on the guard's screen (`entry-qr-claim`).
+///
+/// Only `SHA-256(rawToken)` is stored; the raw token exists only in the
+/// issuance response (INV-17). A claim is used at most once (INV-05).
+model EntryClaim {
+  id              String    @id @default(uuid()) @db.Uuid
+  sessionId       String    @db.Uuid
+  claimTokenHash  String    @unique
+  expiresAt       DateTime  @db.Timestamptz(3)
+  claimedAt       DateTime? @db.Timestamptz(3)
+  revokedAt       DateTime? @db.Timestamptz(3)
+  /// `reissued` | `session_cancelled`
+  revokedReason   String?
+  issuedToGuardId String?   @db.Uuid
+  issuedAt        DateTime  @default(now()) @db.Timestamptz(3)
+  createdAt       DateTime  @default(now()) @db.Timestamptz(3)
+
+  session ParkingSession @relation(fields: [sessionId], references: [id])
+
+  @@index([sessionId])
+  @@index([expiresAt])
+  @@map("entry_claims")
+}
+
+/// The rider's e-ticket (`guest-ticket/design.md` §2). One per session
+/// (INV-04).
+///
+/// Two identifiers: the ticket token (the QR payload, stored only as a
+/// SHA-256 hash) and the `publicReference` (`XXXX-XXXX`, from the alphabet
+/// without I, O, 0, 1) for reading aloud and manual entry. The reference alone
+/// never authorizes an exit.
+model Ticket {
+  id              String       @id @default(uuid()) @db.Uuid
+  sessionId       String       @unique @db.Uuid
+  publicReference String       @unique
+  tokenHash       String?      @unique
+  plateDigest     String?
+  status          TicketStatus @default(ISSUED)
+  issuedAt        DateTime     @default(now()) @db.Timestamptz(3)
+  revokedAt       DateTime?    @db.Timestamptz(3)
+  revokedReason   String?
+  /// Set when the guest links the ticket to an account.
+  guestUserId     String?      @db.Uuid
+  linkedAt        DateTime?    @db.Timestamptz(3)
+  createdAt       DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime     @updatedAt @db.Timestamptz(3)
+
+  session    ParkingSession @relation(fields: [sessionId], references: [id])
+  linkedUser User?          @relation(fields: [guestUserId], references: [id])
+
+  @@index([guestUserId])
+  @@index([status])
+  @@map("tickets")
+}
+
+// -----------------------------------------------------------------------------
+// Payments
+// -----------------------------------------------------------------------------
+
+/// A payment against a session (`pricing-and-payment/design.md` §2).
+///
+/// Amounts are integer minor units with an explicit currency (INV-08).
+/// `siteId` is copied from the session inside the same transaction, for the
+/// revenue queries (INV-10). `capturedAt` is the revenue-window key. A session
+/// may have several rows (a correction, a re-record), but at most one `PAID`:
+/// `payments_one_paid_per_session` is a partial unique index, so two
+/// simultaneous `PAID` inserts cannot both win.
+model Payment {
+  id                 String        @id @default(uuid()) @db.Uuid
+  sessionId          String        @db.Uuid
+  siteId             String        @db.Uuid
+  amountMinor        Int
+  currency           String
+  method             PaymentMethod
+  status             PaymentStatus @default(UNPAID)
+  /// The payment provider adapter for `KHQR` (`test-bank` in the MVP). Null
+  /// for a manual payment.
+  provider           String?
+  providerReference  String?
+  confirmedByGuardId String?       @db.Uuid
+  confirmedAt        DateTime?     @db.Timestamptz(3)
+  capturedAt         DateTime?     @db.Timestamptz(3)
+  exemptionReason    String?
+  voidedReason       String?
+  voidedById         String?       @db.Uuid
+  /// Why this payment was recorded.
+  reason             String?
+  createdAt          DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime      @updatedAt @db.Timestamptz(3)
+
+  session    ParkingSession @relation(fields: [sessionId], references: [id])
+  site       ParkingSite    @relation(fields: [siteId], references: [id])
+  exitPasses ExitPass[]
+
+  @@unique([sessionId], map: "payments_one_paid_per_session", where: raw("status = 'PAID'"))
+  /// A provider never reports the same payment twice as two rows (idempotent
+  /// confirmation). Manual payments have no provider and are not affected.
+  @@unique([provider, providerReference])
+  @@index([sessionId, status])
+  @@index([siteId, capturedAt])
+  @@index([status])
+  @@map("payments")
+}
+
+// -----------------------------------------------------------------------------
+// Manual review
+// -----------------------------------------------------------------------------
+
+/// A session sent to manual review at exit (`exit-verification/design.md` §2).
+/// A reason is mandatory, and the resolution records the target state.
+model ReviewCase {
+  id           String         @id @default(uuid()) @db.Uuid
+  sessionId    String         @db.Uuid
+  siteId       String         @db.Uuid
+  reason       String
+  category     ReviewCategory
+  status       ReviewStatus   @default(OPEN)
+  openedById   String         @db.Uuid
+  openedAt     DateTime       @default(now()) @db.Timestamptz(3)
+  resolvedById String?        @db.Uuid
+  resolvedAt   DateTime?      @db.Timestamptz(3)
+  resolution   String?
+  resolvedTo   SessionStatus?
+  createdAt    DateTime       @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime       @updatedAt @db.Timestamptz(3)
+
+  session ParkingSession @relation(fields: [sessionId], references: [id])
+  site    ParkingSite    @relation(fields: [siteId], references: [id])
+
+  @@index([siteId, status])
+  @@index([sessionId])
+  @@map("review_cases")
+}
+
+// -----------------------------------------------------------------------------
+// Audit
+// -----------------------------------------------------------------------------
+
+/// The append-only audit log (`audit/design.md` §2). A row is never updated or
+/// deleted (INV-14).
+///
+/// `action` is plain text: the `AuditAction` catalogue lives in code
+/// (`@chlat/contracts`), so a new action never needs a migration. The row has
+/// no foreign keys on purpose: the audit trail must outlive what it describes.
+/// `metadataJson` is a small allow-listed object and never holds a raw token,
+/// a credential or a readable plate (AUDIT-008, AUDIT-009).
+model AuditLog {
+  id           String   @id @default(uuid()) @db.Uuid
+  siteId       String?  @db.Uuid
+  actorUserId  String?  @db.Uuid
+  action       String
+  entityType   String
+  entityId     String?
+  reason       String?
+  metadataJson Json     @default("{}")
+  requestId    String?
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([siteId, createdAt])
+  @@index([actorUserId, createdAt])
+  @@index([action, createdAt])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+// -----------------------------------------------------------------------------
+// V1 riders (ADR-014) — schema part 3
+// -----------------------------------------------------------------------------
+
+/// A member's profile: the fields of the Figma "Student information" step.
+///
+/// One per member account (`users.role = 'user'`). The phone number lives on
+/// `users.phone` (unique), because it is the member's sign-in name.
+model RiderProfile {
+  id              String    @id @default(uuid()) @db.Uuid
+  userId          String    @unique @db.Uuid
+  fullName        String    @db.VarChar(120)
+  /// The university or institution, as typed ("American University of Phnom Penh").
+  institution     String    @db.VarChar(160)
+  studentId       String?   @db.VarChar(40)
+  /// Set when the phone number was confirmed. Null until then.
+  phoneVerifiedAt DateTime? @db.Timestamptz(3)
+  /// The storage key of the rider's photo (never a public URL).
+  photoKey        String?
+  createdAt       DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime  @updatedAt @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("rider_profiles")
+}
+
+/// A registered motorcycle (the Figma "Register motorcycle" step).
+///
+/// A plate is one motorcycle: `plateIdNormalized` is unique across the whole
+/// platform, so two riders can never register the same bike twice — a sibling
+/// asks to share it instead (`motorcycle_riders`, role `ADDITIONAL`). Guest
+/// plates are never stored here; they live only on their parking session.
+model Motorcycle {
+  id                String   @id @default(uuid()) @db.Uuid
+  plateIdOriginal   String
+  plateIdNormalized String   @unique
+  plateDigest       String
+  brand             String   @db.VarChar(60)
+  model             String   @db.VarChar(60)
+  colour            String   @db.VarChar(40)
+  /// The storage key of the motorcycle's photo (never a public URL).
+  photoKey          String?
+  /// The member who registered it (a `users.id`).
+  createdById       String   @db.Uuid
+  createdAt         DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime @updatedAt @db.Timestamptz(3)
+
+  riders   MotorcycleRider[]
+  sessions ParkingSession[]
+
+  @@index([plateDigest])
+  @@map("motorcycles")
+}
+
+/// A rider's authorization to ride one motorcycle — the registration request
+/// a guard approves or rejects (Figma guard "Registration Requests").
+///
+/// The one-time **registration QR** is an opaque token (ADR-008 rules): only
+/// its SHA-256 is stored, it expires, and a new one replaces the old one. The
+/// review records the guard (`security_guards.id`) and the site where it
+/// happened. A rejection needs a reason.
+///
+/// One rider holds one row per motorcycle, and a motorcycle has at most one
+/// live `PRIMARY` rider (`motorcycle_riders_one_primary`).
+model MotorcycleRider {
+  id                    String                @id @default(uuid()) @db.Uuid
+  motorcycleId          String                @db.Uuid
+  riderUserId           String                @db.Uuid
+  role                  MotorcycleRiderRole   @default(PRIMARY)
+  status                MotorcycleRiderStatus @default(PENDING)
+  registrationTokenHash String?               @unique
+  registrationExpiresAt DateTime?             @db.Timestamptz(3)
+  reviewedByGuardId     String?               @db.Uuid
+  reviewedAtSiteId      String?               @db.Uuid
+  reviewedAt            DateTime?             @db.Timestamptz(3)
+  rejectionReason       String?
+  revokedAt             DateTime?             @db.Timestamptz(3)
+  revokedReason         String?
+  /// The SmartPass version (ADR-014 §3). The QR is
+  /// `SP1.<id>.<version>.<mac>`; "Change QR" adds 1, so every older QR stops
+  /// working. Nothing secret is stored.
+  smartPassVersion      Int                   @default(1)
+  smartPassIssuedAt     DateTime?             @db.Timestamptz(3)
+  createdAt             DateTime              @default(now()) @db.Timestamptz(3)
+  updatedAt             DateTime              @updatedAt @db.Timestamptz(3)
+
+  motorcycle Motorcycle @relation(fields: [motorcycleId], references: [id])
+  rider      User       @relation(fields: [riderUserId], references: [id])
+
+  @@unique([motorcycleId, riderUserId])
+  @@unique([motorcycleId], map: "motorcycle_riders_one_primary", where: raw("role = 'PRIMARY' AND status IN ('PENDING', 'APPROVED')"))
+  @@index([riderUserId])
+  @@index([status, createdAt])
+  @@map("motorcycle_riders")
+}
+
+/// The single-use exit pass the rider shows at the gate (ADR-014 §5).
+///
+/// Issued only after the session's payment is `PAID`. Only `SHA-256(token)`
+/// is stored; it expires, and the guard's approval consumes it (`usedAt`), so
+/// a second scan is refused.
+model ExitPass {
+  id            String    @id @default(uuid()) @db.Uuid
+  sessionId     String    @db.Uuid
+  paymentId     String    @db.Uuid
+  tokenHash     String    @unique
+  expiresAt     DateTime  @db.Timestamptz(3)
+  usedAt        DateTime? @db.Timestamptz(3)
+  /// The guard (`security_guards.id`) who approved the exit.
+  usedByGuardId String?   @db.Uuid
+  revokedAt     DateTime? @db.Timestamptz(3)
+  revokedReason String?
+  issuedAt      DateTime  @default(now()) @db.Timestamptz(3)
+
+  session ParkingSession @relation(fields: [sessionId], references: [id])
+  payment Payment        @relation(fields: [paymentId], references: [id])
+
+  @@index([sessionId])
+  @@index([expiresAt])
+  @@map("exit_passes")
+}
+
+/// Signing a member in on a new phone (ADR-014 §1, "Sign in on this phone").
+///
+/// The new phone shows a one-time **device QR**; a guard scans it, checks the
+/// member against their verified profile, and approves. The phone polls with
+/// its **poll token** and, once approved, receives session tokens exactly
+/// once (`consumedAt`). Only the SHA-256 of each token is stored.
+///
+/// A link is created even when the phone number is not registered
+/// (`userId` null), so the start route answers the same either way and cannot
+/// be used to find out who is a member; such a link can never be approved.
+model DeviceLink {
+  id                String    @id @default(uuid()) @db.Uuid
+  userId            String?   @db.Uuid
+  deviceTokenHash   String    @unique
+  pollTokenHash     String    @unique
+  expiresAt         DateTime  @db.Timestamptz(3)
+  /// The guard (`security_guards.id`) who approved it, and where.
+  approvedByGuardId String?   @db.Uuid
+  approvedAtSiteId  String?   @db.Uuid
+  approvedAt        DateTime? @db.Timestamptz(3)
+  /// Set when the phone collected its session: the tokens are handed out once.
+  consumedAt        DateTime? @db.Timestamptz(3)
+  createdAt         DateTime  @default(now()) @db.Timestamptz(3)
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("device_links")
+}

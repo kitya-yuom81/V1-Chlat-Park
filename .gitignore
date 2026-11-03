@@ -91,3 +91,6 @@ apps/api/src/generated/
 !.env.example
 .tmp/
 tmp/
+
+# Uploaded member and motorcycle photos (UPLOAD_DIR) — personal data, never committed
+apps/api/var/

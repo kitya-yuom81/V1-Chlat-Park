@@ -89,6 +89,7 @@ services:
       JWT_REFRESH_TTL: 7d
       PLATE_PEPPER: local-development-plate-pepper-not-a-real-secret
       ENCRYPTION_KEY: local-development-encryption-key-not-a-real-secret
+      SMARTPASS_SECRET: local-development-smartpass-secret-not-a-real-secret
       CORS_ORIGINS: http://localhost:3000
       RATE_LIMIT_TTL_MS: 60000
       RATE_LIMIT_LIMIT: 120

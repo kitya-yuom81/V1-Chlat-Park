@@ -31,7 +31,7 @@ export class ZodValidationPipe<T> implements PipeTransform<unknown, T> {
     const result = this.strictSchema.safeParse(value);
 
     if (!result.success) {
-      throw new ValidationException(result.error.issues.map(toValidationIssue));
+      throw new ValidationException(result.error.issues.flatMap(toValidationIssues));
     }
 
     // `.strict()` applies to the object it is called on, so a nested object
@@ -108,13 +108,40 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
   return prototype === Object.prototype || prototype === null;
 }
 
-/** A Zod issue, in the shape the API reports it. */
-function toValidationIssue(issue: { path: PropertyKey[]; code: string; message: string }) {
-  return {
-    path: issue.path.join(".") || "(root)",
-    code: issue.code,
-    message: issue.message,
-  };
+/**
+ * A Zod issue, in the shape the API reports it.
+ *
+ * Zod reports every unknown key of an object as **one** issue whose path is
+ * the object itself — for a top-level body that path is empty, so the client
+ * would read `(root)` and have to parse the message to find the field. The API
+ * splits it into one issue per key, each with the key's own path, so
+ * `{ "status": "COMPLETED" }` is reported at `status` (SESSION-003: the field
+ * is named).
+ */
+function toValidationIssues(issue: {
+  path: PropertyKey[];
+  code: string;
+  message: string;
+  keys?: string[];
+}) {
+  if (issue.code === "unrecognized_keys" && issue.keys && issue.keys.length > 0) {
+    return issue.keys.map((key) =>
+      toUnknownKeyIssue({ path: [...issue.path.map(pathSegment), key], key }),
+    );
+  }
+
+  return [
+    {
+      path: issue.path.join(".") || "(root)",
+      code: issue.code,
+      message: issue.message,
+    },
+  ];
+}
+
+/** A Zod path segment as the API reports it: a string or an array index. */
+function pathSegment(segment: PropertyKey): string | number {
+  return typeof segment === "number" ? segment : String(segment);
 }
 
 /** An unknown key, in the shape the API reports a Zod issue. */

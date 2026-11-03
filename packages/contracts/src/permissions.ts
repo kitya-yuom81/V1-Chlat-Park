@@ -234,6 +234,12 @@ export const PERMISSIONS = {
     scopeKind: "site",
     category: "site",
   },
+  "site.riders.verify": {
+    description:
+      "Review member registrations at the site (approve or reject) and approve a member's new phone",
+    scopeKind: "site",
+    category: "site",
+  },
 
   // --- account.* — self-scoped -------------------------------------------
   "account.tickets.read": {
@@ -243,6 +249,27 @@ export const PERMISSIONS = {
   },
   "account.telegram.link": {
     description: "Link or unlink a Telegram identity to the caller's account",
+    scopeKind: "self",
+    category: "account",
+  },
+  "account.profile.manage": {
+    description: "Read and update the caller's own member profile and photo",
+    scopeKind: "self",
+    category: "account",
+  },
+  "account.motorcycles.manage": {
+    description:
+      "Register or share a motorcycle, renew a registration QR, and show or change the SmartPass",
+    scopeKind: "self",
+    category: "account",
+  },
+  "account.sessions.read": {
+    description: "Read the caller's own parking sessions, history and current fee",
+    scopeKind: "self",
+    category: "account",
+  },
+  "account.payments.create": {
+    description: "Pay the caller's own parking fee by KHQR and receive the exit pass",
     scopeKind: "self",
     category: "account",
   },
@@ -313,6 +340,7 @@ export const ROLE_PERMISSIONS = {
     "site.review.resolve",
     "site.reports.read",
     "site.audit.read",
+    "site.riders.verify",
     "account.tickets.read",
     "account.telegram.link",
   ],
@@ -337,12 +365,21 @@ export const ROLE_PERMISSIONS = {
     "site.exit.complete",
     "site.payments.record",
     "site.review.open",
+    "site.riders.verify",
   ],
 
   /**
-   * A registered owner sees only their own resources.
+   * A member (a registered rider, V1 — ADR-014) sees and acts on only their
+   * own profile, motorcycles, sessions and payments.
    */
-  user: ["account.tickets.read", "account.telegram.link"],
+  user: [
+    "account.tickets.read",
+    "account.telegram.link",
+    "account.profile.manage",
+    "account.motorcycles.manage",
+    "account.sessions.read",
+    "account.payments.create",
+  ],
 } as const satisfies Record<Role, readonly PermissionKey[]>;
 
 /**

@@ -1,9 +1,9 @@
 # Chlat-Park — Data Schema
 
 **Status:** Accepted
-**Last updated:** 2026-10-21
+**Last updated:** 2026-10-31
 **Data layer:** Prisma 7 · PostgreSQL 16
-**Related:** [`migrations.md`](./migrations.md) · [`../architecture/rbac-design.md`](../architecture/rbac-design.md) · [`../decisions/ADR-001-monorepo.md`](../decisions/ADR-001-monorepo.md)
+**Related:** [`migrations.md`](./migrations.md) · [`../decisions/ADR-014-v1-rider-flow.md`](../decisions/ADR-014-v1-rider-flow.md) · [`../architecture/rbac-design.md`](../architecture/rbac-design.md) · [`../decisions/ADR-001-monorepo.md`](../decisions/ADR-001-monorepo.md)
 
 ---
 
@@ -29,11 +29,15 @@ User ──1:0..1── ParkingOwner ──1:N── ParkingSite ──1:N──
  │                                            │            ├──1:N── EntryClaim
  │                                            │            ├──1:N── Payment
  │                                            │            ├──1:N── ReviewCase
+ │                                            │            ├──1:N── ExitPass  (after PAID — V1)
  │                                            │            └──N:1── PricingPolicy  (the version in effect)
  │                                            │
  │                                            ├──1:N── Payment        (denormalised site_id)
  │                                            └──1:N── AuditLog       (site_id)
  │
+ ├──1:0..1── RiderProfile      (a member — V1, ADR-014)
+ ├──1:N── MotorcycleRider ──N:1── Motorcycle ──1:N── ParkingSession  (SmartPass entry)
+ │          (PENDING → APPROVED | REJECTED; REVOKED)
  ├──1:0..1── TelegramIdentity  (linkedAt nullable — a guest may message the bot first)
  ├──1:N── UserPermissionGrant
  └──N:M── Permission  (through RolePermission, by role)
@@ -45,6 +49,7 @@ User ──1:0..1── ParkingOwner ──1:N── ParkingSite ──1:N──
 |---|---|---|
 | Owner | `User → ParkingOwner → ParkingSite` | The tenant boundary. Every site has exactly one owner. |
 | Guard | `User → SecurityGuard → GuardSiteAssignment → ParkingSite` | The assignment boundary. A guard may work at many sites, with a different role at each. |
+| Member (V1) | `User → MotorcycleRider → Motorcycle` | The rider boundary. A member sees only their own profile, motorcycles and sessions. A motorcycle may be shared by several members, each verified on their own. |
 
 The **owner** chain is a hard 1:N: a site belongs to exactly one owner, and changing that is a
 platform-level operation, not a routine edit. The **guard** chain is a many-to-many with a role on
@@ -58,8 +63,8 @@ the edge.
 |---|---|---|
 | `id` | `uuid` | The primary key |
 | `email` | `text?` | Unique and nullable — a guest-linked user may not have one |
-| `phone` | `text?` | Unique and nullable |
-| `passwordHash` | `text?` | Nullable — a Telegram-only user may not have one |
+| `phone` | `text?` | Unique and nullable. E.164 (`+855…`). A **member's sign-in name** (V1) |
+| `passwordHash` | `text?` | Nullable — a Telegram-only user may not have one. Staff: the password (Argon2id). **A member has none** (V1): the browser stays signed in after registration |
 | `displayName` | `text?` | |
 | `role` | `UserRole` | `super_admin \| owner \| guard \| user` — the **coarse** layer |
 | `status` | `UserStatus` | `active \| suspended \| pending` |
@@ -95,6 +100,7 @@ See `../architecture/rbac-design.md` §8 for the full definition. The catalogue 
 |---|---|---|
 | `id` | `uuid` | |
 | `ownerId` | `uuid` | Required. Indexed. |
+| `code` | `text` | **Unique.** The short slug shown in the admin console, e.g. `central-market` (`docs/admin-api-contract.md` §4–§5) |
 | `name` | `text` | ≤ 120 characters |
 | `address` | `text?` | ≤ 500 characters |
 | `timezone` | `text` | An IANA identifier. Default `Asia/Phnom_Penh` |
@@ -125,6 +131,7 @@ indexes; everything else lives in the JSON.
 |---|---|---|
 | `id` | `uuid` | |
 | `userId` | `uuid` | Unique |
+| `guardCode` | `varchar(20)?` | The **Guard ID** typed on the tablet login (`GRD-0194`). Unique when set; null for guards created before V1 |
 | `status` | `GuardStatus` | `active \| deactivated` |
 | `createdAt` | `timestamptz(3)` | |
 
@@ -165,10 +172,13 @@ indexes; everything else lives in the JSON.
 |---|---|---|
 | `id` | `uuid` | The primary key |
 | `siteId` | `uuid` | Indexed with `status` and with `createdAt` |
-| `plateIdOriginal` | `text` | Exactly as the guard typed it |
+| `plateIdOriginal` | `text` | Exactly as typed — by the guard, by the guest, or copied from the registered motorcycle |
 | `plateIdNormalized` | `text` | The ADR-007 canonical form |
 | `plateDigest` | `text?` | `HMAC-SHA256(pepper, normalized)` — indexed |
 | `guestUserId` | `uuid?` | Set when the ticket is linked to an account |
+| `riderUserId` | `uuid?` | The member riding (SmartPass entry, V1). Indexed with `createdAt` — the member's history |
+| `motorcycleId` | `uuid?` | The registered motorcycle (SmartPass entry, V1). Indexed |
+| `entryMethod` | `SessionEntryMethod` | `SMARTPASS \| GUEST_QR \| GUARD_MANUAL`, default `GUARD_MANUAL` — every session from before V1, and the guard's no-phone fallback |
 | `status` | `SessionStatus` | The six-state machine |
 | `entryAt` | `timestamptz?` | Null while `PENDING_CLAIM`; the fee clock start |
 | `exitAt` | `timestamptz?` | |
@@ -220,9 +230,10 @@ indexes; everything else lives in the JSON.
 | `siteId` | `uuid` | **Denormalised** for reporting; indexed with `capturedAt` |
 | `amountMinor` | `int` | Integer minor units — never a float |
 | `currency` | `text` | |
-| `method` | `PaymentMethod` | `CASH \| KHQR_MANUAL \| OTHER_MANUAL` |
+| `method` | `PaymentMethod` | `CASH \| KHQR_MANUAL \| OTHER_MANUAL \| KHQR` — `KHQR` is the V1 rider payment through a provider |
 | `status` | `PaymentStatus` | `UNPAID \| PENDING \| PAID \| FAILED \| EXEMPT \| VOIDED` |
-| `providerReference` | `text?` | Unused in the MVP (no provider) |
+| `provider` | `text?` | The payment provider adapter for `KHQR` (`test-bank` in the MVP). Null for a manual payment |
+| `providerReference` | `text?` | The provider's id for the payment. `(provider, providerReference)` is **unique**, so a provider confirmation applied twice cannot create two rows |
 | `confirmedByGuardId` | `uuid?` | |
 | `confirmedAt` | `timestamptz?` | |
 | `capturedAt` | `timestamptz?` | Set on a confirmed payment — the revenue window key |
@@ -231,12 +242,14 @@ indexes; everything else lives in the JSON.
 | `reason` | `text?` | Why the payment was recorded |
 | `createdAt` / `updatedAt` | `timestamptz(3)` | |
 
-**The partial unique index** (created in a raw SQL migration step):
+**The partial unique index**, declared in `schema.prisma` with the `partialIndexes` preview
+feature (`@@unique([sessionId], map: "payments_one_paid_per_session", where: raw("status = 'PAID'"))`),
+so Prisma knows it exists and never drops it in a later migration. The generated SQL:
 
 ```sql
-CREATE UNIQUE INDEX payments_one_paid_per_session
-  ON payments (session_id)
-  WHERE status = 'PAID';
+CREATE UNIQUE INDEX "payments_one_paid_per_session"
+  ON "payments" ("sessionId")
+  WHERE (status = 'PAID');
 ```
 
 ### 3.11 `audit_logs`
@@ -301,6 +314,111 @@ that offline is available.
 | `resolution` | `text?` | The reason for the resolution |
 | `resolvedTo` | `SessionStatus?` | The target state |
 
+### 3.16 `rider_profiles` (V1)
+
+A member's profile — the Figma "Student information" step. One per member account
+(`users.role = 'user'`).
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | `uuid` | |
+| `userId` | `uuid` | Unique |
+| `fullName` | `varchar(120)` | |
+| `institution` | `varchar(160)` | The university, as typed |
+| `studentId` | `varchar(40)?` | |
+| `phoneVerifiedAt` | `timestamptz?` | Null until the phone number is confirmed |
+| `photoKey` | `text?` | The storage key of the rider's photo — never a public URL |
+| `createdAt` / `updatedAt` | `timestamptz(3)` | |
+
+### 3.17 `motorcycles` (V1)
+
+A registered motorcycle — the Figma "Register motorcycle" step.
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | `uuid` | |
+| `plateIdOriginal` | `text` | As typed |
+| `plateIdNormalized` | `text` | **Unique** across the platform: one plate is one motorcycle |
+| `plateDigest` | `text` | `HMAC-SHA256(pepper, normalized)` — indexed |
+| `brand` / `model` / `colour` | `varchar(60/60/40)` | |
+| `photoKey` | `text?` | The storage key of the motorcycle's photo |
+| `createdById` | `uuid` | The member who registered it |
+| `createdAt` / `updatedAt` | `timestamptz(3)` | |
+
+Guest plates are never stored here; they live only on their parking session.
+
+### 3.18 `motorcycle_riders` (V1)
+
+A rider's authorization to ride one motorcycle — the registration request a guard approves or
+rejects (Figma guard "Registration Requests").
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | `uuid` | |
+| `motorcycleId` | `uuid` | |
+| `riderUserId` | `uuid` | Indexed |
+| `role` | `MotorcycleRiderRole` | `PRIMARY` (registered it first) `\| ADDITIONAL` (a sibling sharing it) |
+| `status` | `MotorcycleRiderStatus` | `PENDING \| APPROVED \| REJECTED \| REVOKED`; indexed with `createdAt` (the guard's request list) |
+| `registrationTokenHash` | `text?` | SHA-256 of the one-time **registration QR** (ADR-008 rules). Unique |
+| `registrationExpiresAt` | `timestamptz?` | A new QR replaces the old one |
+| `reviewedByGuardId` | `uuid?` | `security_guards.id` |
+| `reviewedAtSiteId` | `uuid?` | The site where the review happened |
+| `reviewedAt` | `timestamptz?` | |
+| `rejectionReason` | `text?` | Required when `REJECTED` (enforced by the service) |
+| `revokedAt` / `revokedReason` | | |
+| `smartPassVersion` | `int` | Default 1. The SmartPass QR is `SP1.<id>.<version>.<mac>`; "Change QR" adds 1, so every older QR stops working (ADR-014 §3). Nothing secret is stored. Added Day 9 |
+| `smartPassIssuedAt` | `timestamptz?` | When the current SmartPass was issued. Added Day 9 |
+| `createdAt` / `updatedAt` | `timestamptz(3)` | |
+
+`@@unique([motorcycleId, riderUserId])` — one request per rider per motorcycle.
+
+**The partial unique index** `motorcycle_riders_one_primary` — a motorcycle has at most one live
+primary rider (rejected and revoked rows are history and do not count):
+
+```sql
+CREATE UNIQUE INDEX "motorcycle_riders_one_primary"
+  ON "motorcycle_riders" ("motorcycleId")
+  WHERE (role = 'PRIMARY' AND status IN ('PENDING', 'APPROVED'));
+```
+
+### 3.19 `exit_passes` (V1)
+
+The single-use exit pass the rider shows at the gate, issued only after the session's payment is
+`PAID` (ADR-014 §5).
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | `uuid` | |
+| `sessionId` | `uuid` | Indexed |
+| `paymentId` | `uuid` | The `PAID` payment it was issued for |
+| `tokenHash` | `text` | SHA-256 of the pass token. Unique |
+| `expiresAt` | `timestamptz(3)` | Indexed |
+| `usedAt` | `timestamptz?` | Set by the guard's approval — a second scan is refused |
+| `usedByGuardId` | `uuid?` | `security_guards.id` |
+| `revokedAt` / `revokedReason` | | |
+| `issuedAt` | `timestamptz(3)` | |
+
+### 3.20 `device_links` (V1, Day 9)
+
+"Sign in on this phone": a member's new phone, approved by a guard in person (ADR-014 §1).
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | `uuid` | |
+| `userId` | `uuid?` | The member. **Null** when the phone number typed is not a member's — such a link can never be approved, but the caller cannot tell. FK `users`, `ON DELETE SET NULL`; indexed |
+| `deviceTokenHash` | `text` | SHA-256 of the **device QR** the guard scans. Unique |
+| `pollTokenHash` | `text` | SHA-256 of the **poll token** only the new phone holds; it alone collects the session. Unique |
+| `expiresAt` | `timestamptz(3)` | 10 minutes after the start; 2 minutes after the approval. Indexed |
+| `approvedByGuardId` | `uuid?` | `security_guards.id` |
+| `approvedAtSiteId` | `uuid?` | Where the guard approved it |
+| `approvedAt` | `timestamptz?` | |
+| `consumedAt` | `timestamptz?` | When the phone collected its session — set once (`UPDATE … WHERE consumedAt IS NULL`) |
+| `createdAt` | `timestamptz(3)` | |
+
+**The guest credential and recovery code (V1)** need no new table: the guest's session credential
+is the session's `tickets.tokenHash`, and the recovery code is its `publicReference`
+(`XXXX-XXXX`).
+
 ## 4. The invariants
 
 These are enforced by the database where possible and by the service layer everywhere else.
@@ -354,6 +472,15 @@ These are enforced by the database where possible and by the service layer every
 | A-23 | `parking_sites` += `currency`, `status` | The per-site currency and the deactivation state |
 | A-24 | `parking_sites.settings_json` → `settings_json` (validated) | The per-site configuration |
 | A-25 | New: the partial unique index on `payments(session_id) WHERE status='PAID'` | One settled payment per session |
+| A-26 | `parking_sites` += `code` (unique) | The admin contract (`docs/admin-api-contract.md` §4–§5) returns and accepts a site `code`; the schema had no column for it |
+| A-27 | `payments_one_paid_per_session` declared in `schema.prisma` (Prisma `partialIndexes` preview) instead of a hand-written SQL step | A hand-written index is unknown to Prisma, so the next `migrate dev` would generate a `DROP INDEX` for it |
+| A-28 | `@chlat/contracts` `SiteStatusSchema` = `active \| deactivated`; `PaymentMethodSchema` = `CASH \| KHQR_MANUAL \| OTHER_MANUAL` | The contracts disagreed with this document (`ACTIVE \| INACTIVE \| DEACTIVATED`; `CASH \| TRANSFER \| QRIS \| CARD \| OTHER`). The database follows this document, so the contracts were aligned to it |
+| A-29 | New (V1, ADR-014): `rider_profiles`, `motorcycles`, `motorcycle_riders`, `exit_passes` | Members, shared motorcycles, guard-verified registration, the exit pass |
+| A-30 | `parking_sessions` += `riderUserId`, `motorcycleId`, `entryMethod` | How a session was opened, and by which member and motorcycle |
+| A-31 | `PaymentMethod` += `KHQR`; `payments` += `provider`; unique `(provider, providerReference)` | KHQR through a provider adapter (test bank in the MVP), idempotent confirmation |
+| A-32 | `security_guards` += `guardCode` (unique) | The Figma tablet login uses a Guard ID |
+| A-33 | Members have no password, PIN or passkey in the MVP: the phone number is typed once at registration and the browser stays signed in; a new phone is approved by a guard | Product owner, 30 Oct. A phone number alone is never a credential |
+| A-34 | New table `device_links`; `motorcycle_riders` += `smartPassVersion` (default 1), `smartPassIssuedAt?` | The new-phone sign-in (Day 9) and the fixed SmartPass with "Change QR" (Day 10) |
 
 ## 6. The indexing strategy
 
@@ -376,6 +503,7 @@ These are enforced by the database where possible and by the service layer every
 | `(action, created_at)` | `audit_logs` | The action filter |
 | `(created_at)` | `audit_logs` | The export and the retention job |
 | `(owner_id)`, `(status)` | `parking_sites` | The site list and the scope resolution |
+| `code` UNIQUE | `parking_sites` | The site lookup by its slug |
 | `(site_id, version)` UNIQUE | `pricing_policies` | The effective-policy lookup |
 | `[role, permission_key]` UNIQUE | `role_permissions` | The role grant lookup |
 | `[user_id, permission_key]` UNIQUE | `user_permission_grants` | The per-user override lookup |

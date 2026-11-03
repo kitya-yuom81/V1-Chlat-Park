@@ -1,6 +1,6 @@
 # Authentication — Tasks
 
-**Status:** In progress
+**Status:** In progress — Phases A–C done for the MVP except T-B5, T-B6 (re-authentication), T-C4 (logger redaction) and T-C5 (security headers); see `design.md` §8
 **Requirement IDs:** AUTH-001 … AUTH-014
 **Convention:** each task lists the requirement IDs it satisfies and the files it is expected to
 touch. Tasks are ordered; a task may not start before the ones above it are merged.
@@ -9,32 +9,32 @@ touch. Tasks are ordered; a task may not start before the ones above it are merg
 
 ## Phase A — Foundation
 
-- [ ] **T-A1 — `users` + `refresh_tokens` Prisma models and migration.**
+- [x] **T-A1 — `users` + `refresh_tokens` Prisma models and migration.**
   Satisfies: AUTH-001, AUTH-005.
   Files: `apps/api/prisma/schema.prisma`, `apps/api/prisma/migrations/*_init/migration.sql`,
   `specs/data/schema.md`.
   Notes: add `lastLoginAt`, `passwordChangedAt`, `refreshTokens`; index `userId` and `familyId`.
 
-- [ ] **T-A2 — Environment validation for auth secrets.**
+- [x] **T-A2 — Environment validation for auth secrets.**
   Satisfies: AUTH-004, AUTH-002.
   Files: `apps/api/src/config/env.validation.ts`.
   Notes: require `JWT_ACCESS_SECRET` and `JWT_REFRESH_SECRET` to be distinct and at least 32 bytes;
   fail fast at boot with a clear message.
 
-- [ ] **T-A3 — Password hashing service (Argon2id).**
+- [x] **T-A3 — Password hashing service (Argon2id).**
   Satisfies: AUTH-002, AUTH-003.
   Files: `apps/api/src/modules/auth/password.service.ts`,
   `apps/api/src/modules/auth/password.service.spec.ts`.
   Notes: unit-test hash/verify, wrong-password rejection, and that the hash embeds the salt.
 
-- [ ] **T-A4 — Token service: issue, verify, rotate.**
+- [x] **T-A4 — Token service: issue, verify, rotate.**
   Satisfies: AUTH-004, AUTH-005, AUTH-014.
   Files: `apps/api/src/modules/auth/token.service.ts`, `token.service.spec.ts`.
   Notes: access JWT (15 min) + opaque refresh token; refresh token stored hashed; rotation returns
   the new raw token exactly once; verify produces the distinct `AUTH_TOKEN_EXPIRED` /
   `AUTH_TOKEN_INVALID` codes.
 
-- [ ] **T-A5 — Cookie helpers.**
+- [x] **T-A5 — Cookie helpers.**
   Satisfies: AUTH-004, AUTH-013.
   Files: `apps/api/src/modules/auth/cookies.ts`.
   Notes: `HttpOnly`, `Secure`, `SameSite=Lax`, `Path` scoping for the refresh cookie; the CSRF
@@ -42,24 +42,24 @@ touch. Tasks are ordered; a task may not start before the ones above it are merg
 
 ## Phase B — Endpoints
 
-- [ ] **T-B1 — `POST /auth/login`.**
+- [x] **T-B1 — `POST /auth/login`.**
   Satisfies: AUTH-001, AUTH-002, AUTH-003, AUTH-006, AUTH-007, AUTH-008, AUTH-012.
   Files: `apps/api/src/modules/auth/auth.controller.ts`, `auth.service.ts`, `auth.service.spec.ts`.
   Notes: uniform error message; the suspension error is only returned after the password verifies;
   role-capped refresh lifetime; rate-limit integration; audit row.
 
-- [ ] **T-B2 — `POST /auth/refresh` with reuse detection.**
+- [x] **T-B2 — `POST /auth/refresh` with reuse detection.**
   Satisfies: AUTH-005, AUTH-010, AUTH-014.
   Files: `apps/api/src/modules/auth/auth.controller.ts`, `token.service.ts`.
   Notes: rotate; on presenting a revoked token, revoke the whole family and audit
   `auth.token_reuse_detected`.
 
-- [ ] **T-B3 — `POST /auth/logout`.**
+- [x] **T-B3 — `POST /auth/logout`.**
   Satisfies: AUTH-009.
   Files: `apps/api/src/modules/auth/auth.controller.ts`.
   Notes: revoke the presented refresh token, clear both cookies, audit.
 
-- [ ] **T-B4 — `GET /auth/me` (actor context).**
+- [x] **T-B4 — `GET /auth/me` (actor context).**
   Satisfies: AUTH-001, AUTH-010, AUTH-012.
   Files: `apps/api/src/modules/auth/auth.controller.ts`, `auth.service.ts`.
   Notes: returns `{ user, role, scopeKind, siteScope, permissions, reauthAt }`; never returns
@@ -78,18 +78,18 @@ touch. Tasks are ordered; a task may not start before the ones above it are merg
 
 ## Phase C — Cross-cutting
 
-- [ ] **T-C1 — `JwtAuthGuard`.**
+- [x] **T-C1 — `JwtAuthGuard`.**
   Satisfies: AUTH-001, AUTH-010, AUTH-014.
   Files: `apps/api/src/common/guards/jwt-auth.guard.ts`.
   Notes: verify `iss`/`aud`/`exp`/`nbf`; check `status` and `authzVersion`; attach the actor.
 
-- [ ] **T-C2 — CSRF double-submit protection.**
+- [x] **T-C2 — CSRF double-submit protection.**
   Satisfies: AUTH-013.
   Files: `apps/api/src/common/guards/csrf.guard.ts`, `apps/api/src/common/middleware/csrf.ts`.
   Notes: applies only to cookie-authenticated mutating methods; bearer-token routes are exempt;
   reject with `AUTH_CSRF_INVALID`; audit a security event.
 
-- [ ] **T-C3 — Rate-limit guards for auth routes.**
+- [x] **T-C3 — Rate-limit guards for auth routes.**
   Satisfies: AUTH-008.
   Files: `apps/api/src/common/guards/rate-limit.guard.ts`, `apps/api/src/modules/auth/auth.controller.ts`.
   Notes: two buckets (per IP, per email); `Retry-After` header; a 15-minute window.
@@ -106,7 +106,7 @@ touch. Tasks are ordered; a task may not start before the ones above it are merg
   Notes: Helmet with a CSP that has no `unsafe-inline`; a strict CORS allowlist containing only the
   app origin; `X-Request-Id` on every response.
 
-- [ ] **T-C6 — Audit rows for auth events.**
+- [x] **T-C6 — Audit rows for auth events.**
   Satisfies: AUTH-006, AUTH-009.
   Files: `apps/api/src/modules/audit/`, `apps/api/src/modules/auth/auth.service.ts`.
   Notes: `auth.login`, `auth.login_failed`, `auth.logout`, `auth.token_reuse_detected`.

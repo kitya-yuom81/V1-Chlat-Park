@@ -23,6 +23,11 @@ export interface ActorContext {
   guardProfileId: string | null;
   /** Bumped on any permission or assignment change. */
   authzVersion: number;
+  /**
+   * The sign-in session the token belongs to — the refresh-token family id.
+   * `null` only for a token minted outside a sign-in (the e2e suite).
+   */
+  sessionId: string | null;
 }
 
 /**
@@ -48,6 +53,11 @@ export interface AccessTokenPayload {
   guardProfileId: string | null;
   /** The grants version at issue time. */
   authzVersion: number;
+  /**
+   * The session id — the refresh-token family id. The CSRF token is bound to
+   * it, and logging out ends it for every access token that carries it.
+   */
+  sid?: string;
   /** Issued at (seconds since the epoch). */
   iat?: number;
   /** Expiry (seconds since the epoch). */

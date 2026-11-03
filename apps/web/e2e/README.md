@@ -16,11 +16,11 @@ The compose stack is the only thing that manages the app's lifecycle — the
 Playwright config has **no `webServer` block** on purpose, so Playwright never
 starts, restarts or stops anything. It only talks to what is already running.
 
-| Variable        | Default                 | What it is                                    |
-| --------------- | ----------------------- | --------------------------------------------- |
-| `E2E_BASE_URL`  | `http://127.0.0.1:3000` | The web app's origin                           |
-| `E2E_API_URL`   | `http://127.0.0.1:3001` | The API's origin                               |
-| `CI`            | unset                   | Switches the reporter, the retries and the worker count |
+| Variable       | Default                 | What it is                                              |
+| -------------- | ----------------------- | ------------------------------------------------------- |
+| `E2E_BASE_URL` | `http://127.0.0.1:3000` | The web app's origin                                    |
+| `E2E_API_URL`  | `http://127.0.0.1:3001` | The API's origin                                        |
+| `CI`           | unset                   | Switches the reporter, the retries and the worker count |
 
 Useful flags:
 
@@ -42,9 +42,9 @@ suite therefore covers exactly what exists:
 - **`app-shell.spec.ts`** — the landing page renders in `en` and `km`, the
   `<html lang>` attribute matches the URL, the header links keep the locale
   prefix, the locale switch moves to the other locale **and keeps the path**
-  (`/en/ticket/claim` → `/km/ticket/claim`) while the `<html lang>` attribute
-  follows, the current locale is marked in the switch, the four placeholder
-  pages (`/ticket/claim`, `/guard/login`, `/owner/sites`, `/admin`) mount with
+  (`/en/login` → `/km/login`) while the `<html lang>` attribute
+  follows, the current locale is marked in the switch, the
+  pages (`/login`, `/guard/login`, `/owner/sites`, `/admin`, `/p/aupp-main-gate`, `/join`) mount with
   a heading and without a Next.js error overlay, and an unknown route answers
   `404`.
 - **`api-health.spec.ts`** — the API answers the success envelope
@@ -61,12 +61,12 @@ feature each one is waiting for. Write them when the feature lands, and give
 each test the requirement ID of the scenario it covers, so the test and the
 spec cannot drift apart.
 
-| Scenario                                                                 | Feature                          | Spec                                                    | Requirement IDs   |
-| ------------------------------------------------------------------------ | -------------------------------- | ------------------------------------------------------- | ----------------- |
-| A guard creates a session → the entry QR renders                          | Parking session + entry QR        | `specs/features/parking-session/`, `specs/features/entry-qr-claim/` | `SESSION-*`, `CLAIM-*` |
-| A guest claims the entry QR → the e-ticket renders                        | Entry QR claim + guest ticket     | `specs/features/entry-qr-claim/`, `specs/features/guest-ticket/` | `CLAIM-*`, `TICKET-*` |
-| A guard scans the ticket → the payment is recorded → the exit completes    | Exit verification + pricing       | `specs/features/exit-verification/`, `specs/features/pricing-and-payment/` | `EXIT-*`, `PAY-*` |
-| A completed ticket is refused when it is used again                        | Exit verification                 | `specs/features/exit-verification/`                    | `EXIT-002`, `EXIT-007` |
+| Scenario                                                                | Feature                       | Spec                                                                       | Requirement IDs        |
+| ----------------------------------------------------------------------- | ----------------------------- | -------------------------------------------------------------------------- | ---------------------- |
+| A guard creates a session → the entry QR renders                        | Parking session + entry QR    | `specs/features/parking-session/`, `specs/features/entry-qr-claim/`        | `SESSION-*`, `CLAIM-*` |
+| A guest claims the entry QR → the e-ticket renders                      | Entry QR claim + guest ticket | `specs/features/entry-qr-claim/`, `specs/features/guest-ticket/`           | `CLAIM-*`, `TICKET-*`  |
+| A guard scans the ticket → the payment is recorded → the exit completes | Exit verification + pricing   | `specs/features/exit-verification/`, `specs/features/pricing-and-payment/` | `EXIT-*`, `PAY-*`      |
+| A completed ticket is refused when it is used again                     | Exit verification             | `specs/features/exit-verification/`                                        | `EXIT-002`, `EXIT-007` |
 
 The requirement IDs live in the `acceptance.feature` file of each feature
 directory, next to the scenario they belong to:

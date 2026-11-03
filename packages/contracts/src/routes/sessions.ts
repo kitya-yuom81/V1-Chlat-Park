@@ -3,7 +3,6 @@ import { ErrorResponseSchema, UuidSchema } from "../schemas/common.js";
 import {
   ActivateSessionRequestSchema,
   CancelSessionRequestSchema,
-  CompleteExitRequestSchema,
   CreateSessionRequestSchema,
   ListSessionsQuerySchema,
   ParkingSessionSchema,
@@ -108,55 +107,6 @@ export const cancelSessionRoute = createRoute({
   body: CancelSessionRequestSchema,
   responses: {
     "200": { description: "Cancelled", schema: ParkingSessionSchema },
-    "403": errorResponse,
-    "404": errorResponse,
-    "409": errorResponse,
-  },
-});
-
-export const requestExitRoute = createRoute({
-  method: "post",
-  path: "/parking-sessions/{sessionId}/exit/request",
-  summary: "Move a session to EXIT_PENDING",
-  tags: ["parking-sessions"],
-  permissions: ["site.exit.request"],
-  params: sessionIdParams,
-  responses: {
-    "200": { description: "Exit requested", schema: ParkingSessionSchema },
-    "403": errorResponse,
-    "404": errorResponse,
-    "409": errorResponse,
-  },
-});
-
-export const completeExitRoute = createRoute({
-  method: "post",
-  path: "/parking-sessions/{sessionId}/exit/complete",
-  summary: "Complete the exit of a session",
-  description:
-    "The transactional exit completion: re-checks the session status, the payment requirement and " +
-    "the ticket under a row lock, then writes the session, ticket, payment, fee snapshot and audit " +
-    "row in one transaction. A second concurrent completion loses and receives EXIT_ALREADY_COMPLETED.",
-  tags: ["parking-sessions"],
-  permissions: ["site.exit.complete"],
-  idempotent: true,
-  params: sessionIdParams,
-  body: CompleteExitRequestSchema,
-  responses: {
-    "200": {
-      description: "The session was completed",
-      schema: z.object({
-        session: ParkingSessionSchema,
-        fee: z
-          .object({
-            amountMinor: z.number().int().nonnegative(),
-            currency: z.string(),
-            policyVersion: z.number().int().positive().nullable(),
-          })
-          .nullable(),
-        receipt: z.record(z.string(), z.unknown()).nullable(),
-      }),
-    },
     "403": errorResponse,
     "404": errorResponse,
     "409": errorResponse,

@@ -27,6 +27,8 @@ export interface SessionActor {
   displayName: string | null;
   role: "super_admin" | "owner" | "guard" | "user";
   scopeKind: "platform" | "owned" | "assigned" | "self";
+  /** The effective permissions, resolved by the API at request time. */
+  permissions: string[];
 }
 
 /** The session, as the web app understands it. */
@@ -61,64 +63,99 @@ export async function loadSession(): Promise<Session> {
 }
 
 /**
- * Read the actor context from the API.
+ * Who is signed in, and whether the API could tell.
  *
- * Returns `null` when nobody is signed in or when the token has expired —
- * both mean "there is no actor", and neither is worth an error page.
+ * "Signed out" and "the API did not answer" are different answers: the first
+ * sends the visitor to the sign-in page, the second must not (signing in
+ * again cannot help while the API is down, and the visitor would lose the
+ * page they were on).
+ *
+ * - no access token, or the API says 401 / 403 → `signedOut`
+ * - the API cannot be reached, or answers 429 / 5xx → `unavailable`
  */
-export async function loadActor(fetchImpl: typeof fetch = fetch): Promise<SessionActor | null> {
+export type ActorLookup =
+  { kind: "ok"; actor: SessionActor } | { kind: "signedOut" } | { kind: "unavailable" };
+
+export async function lookupActor(fetchImpl: typeof fetch = fetch): Promise<ActorLookup> {
   const accessToken = await getAccessToken();
 
   if (!accessToken) {
-    return null;
+    return { kind: "signedOut" };
   }
 
-  const response = await fetchImpl(
-    `${process.env["API_INTERNAL_URL"] ?? "http://localhost:3001"}${API_PREFIX}/auth/me`,
-    {
+  let response: Response;
+  try {
+    response = await fetchImpl(`${internalApiUrl()}${API_PREFIX}/auth/me`, {
       headers: { Authorization: `Bearer ${accessToken}` },
       cache: "no-store",
-    },
-  );
-
-  if (!response.ok) {
-    return null;
-  }
-
-  const payload = (await response.json()) as { data?: SessionActor } | SessionActor;
-  const data = "data" in payload && payload.data ? payload.data : (payload as SessionActor);
-
-  return data ?? null;
-}
-
-/**
- * A server action stub for signing out.
- *
- * It is a stub on purpose: the auth module is the backend developer's
- * surface. The shape is fixed here so the frontend can call it without
- * waiting, and so the cookie name and the endpoint do not drift.
- */
-export async function signOutAction(): Promise<{ ok: boolean }> {
-  const accessToken = await getAccessToken();
-
-  if (!accessToken) {
-    return { ok: true };
-  }
-
-  try {
-    await fetch(
-      `${process.env["API_INTERNAL_URL"] ?? "http://localhost:3001"}${API_PREFIX}/auth/logout`,
-      {
-        method: "POST",
-        headers: { Authorization: `Bearer ${accessToken}` },
-        cache: "no-store",
-      },
-    );
+    });
   } catch {
-    // A failed sign-out must not trap the user in a signed-in state that the
-    // server has already forgotten. The cookie is cleared by the redirect
-    // that follows.
+    return { kind: "unavailable" };
   }
 
-  return { ok: true };
+  if (response.status === 429 || response.status >= 500) {
+    return { kind: "unavailable" };
+  }
+  if (!response.ok) {
+    return { kind: "signedOut" };
+  }
+
+  // `GET /auth/me` answers `{ data: { user, permissions, siteIds } }`.
+  let payload: {
+    data?: {
+      user?: {
+        id: string;
+        email: string | null;
+        displayName: string | null;
+        role: SessionActor["role"];
+        scopeKind: SessionActor["scopeKind"];
+      };
+      permissions?: string[];
+    };
+  };
+  try {
+    payload = (await response.json()) as typeof payload;
+  } catch {
+    return { kind: "unavailable" };
+  }
+  const user = payload.data?.user;
+
+  if (!user) {
+    return { kind: "signedOut" };
+  }
+
+  return {
+    kind: "ok",
+    actor: {
+      userId: user.id,
+      email: user.email,
+      displayName: user.displayName,
+      role: user.role,
+      scopeKind: user.scopeKind,
+      permissions: payload.data?.permissions ?? [],
+    },
+  };
 }
+
+/** The signed-in actor, or `null` for "signed out" and "API down" alike. */
+export async function loadActor(fetchImpl: typeof fetch = fetch): Promise<SessionActor | null> {
+  const lookup = await lookupActor(fetchImpl);
+  return lookup.kind === "ok" ? lookup.actor : null;
+}
+
+/** Does the browser hold a refresh token (so an expired session can be renewed)? */
+export async function hasRefreshToken(): Promise<boolean> {
+  const jar = await cookies();
+  return Boolean(jar.get(REFRESH_TOKEN_COOKIE)?.value);
+}
+
+/** The API's base URL, as the Next.js server reaches it. */
+export function internalApiUrl(): string {
+  return (
+    process.env["API_INTERNAL_URL"] ??
+    process.env["NEXT_PUBLIC_API_URL"] ??
+    "http://localhost:3001"
+  ).replace(/\/$/, "");
+}
+
+// Signing in and out are server actions: see `./actions.ts`.

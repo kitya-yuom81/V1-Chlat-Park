@@ -22,6 +22,7 @@ const TEST_ENV = {
   JWT_REFRESH_TTL: "7d",
   PLATE_PEPPER: "e2e-plate-pepper-not-a-real-secret-0000000000000",
   ENCRYPTION_KEY: "e2e-encryption-key-not-a-real-secret-00000000000",
+  SMARTPASS_SECRET: "e2e-smartpass-secret-not-a-real-secret-0000000000",
   API_PORT: "3001",
   CORS_ORIGINS: "http://localhost:3000",
   RATE_LIMIT_TTL_MS: "60000",

@@ -3,6 +3,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { notFound } from "next/navigation";
 
 import { SiteFooter } from "@/components/site-footer";
+import { SiteChrome } from "@/components/site-chrome";
 import { SiteHeader } from "@/components/site-header";
 import { isLocale } from "@/lib/i18n/config";
 
@@ -44,9 +45,13 @@ export default async function LocaleLayout({
     <html lang={locale}>
       <body className="flex min-h-screen flex-col">
         <NextIntlClientProvider messages={messages}>
-          <SiteHeader locale={locale} />
+          <SiteChrome>
+            <SiteHeader locale={locale} />
+          </SiteChrome>
           <div className="flex-1">{children}</div>
-          <SiteFooter locale={locale} />
+          <SiteChrome>
+            <SiteFooter locale={locale} />
+          </SiteChrome>
         </NextIntlClientProvider>
       </body>
     </html>

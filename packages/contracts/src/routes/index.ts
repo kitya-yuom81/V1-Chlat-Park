@@ -1,40 +1,67 @@
 import type { Route } from "./route.js";
-import { changePasswordRoute, loginRoute, logoutRoute, meRoute, refreshRoute } from "./auth.js";
-import {
-  createPricingPolicyRoute,
-  createSiteRoute,
-  deactivateSiteRoute,
-  getSiteReportRoute,
-  getSiteRoute,
-  listPricingPoliciesRoute,
-  listSitesRoute,
-  updateSiteRoute,
-} from "./sites.js";
+import { loginRoute, logoutRoute, meRoute, mySitesRoute, refreshRoute } from "./auth.js";
 import {
   activateSessionRoute,
   cancelSessionRoute,
-  completeExitRoute,
   createSessionRoute,
   getSessionRoute,
   listSessionsRoute,
-  requestExitRoute,
 } from "./sessions.js";
-import { claimEntryRoute, getEntryClaimRoute, reissueEntryClaimRoute } from "./entry-claims.js";
-import { getTicketRoute, listTicketsRoute, revokeTicketRoute } from "./tickets.js";
-import { verifyExitRoute } from "./verification.js";
-import {
-  exemptPaymentRoute,
-  getPaymentRoute,
-  listPaymentsRoute,
-  recordPaymentRoute,
-} from "./payments.js";
-import {
-  getReviewRoute,
-  listReviewsRoute,
-  openReviewRoute,
-  resolveReviewRoute,
-} from "./manual-review.js";
 import { livenessRoute, readinessRoute } from "./health.js";
+import {
+  addMotorcycleRoute,
+  changeSmartPassRoute,
+  getMemberDashboardRoute,
+  getMemberFeeRoute,
+  getMemberPaymentRoute,
+  getMemberSessionRoute,
+  issueMemberExitPassRoute,
+  listMemberSessionsRoute,
+  listSmartPassesRoute,
+  payMemberSessionRoute,
+  pollDeviceLinkRoute,
+  registerMemberRoute,
+  renewRegistrationQrRoute,
+  startDeviceLinkRoute,
+  updateMemberRoute,
+  uploadMemberPhotoRoute,
+  uploadMotorcyclePhotoRoute,
+} from "./members.js";
+import {
+  approveDeviceLinkRoute,
+  approveRegistrationRoute,
+  getRegistrationPhotoRoute,
+  getRegistrationRoute,
+  listRegistrationsRoute,
+  rejectRegistrationRoute,
+  scanDeviceLinkRoute,
+  scanRegistrationRoute,
+} from "./registrations.js";
+import {
+  approveExitRoute,
+  confirmGuestEntryRoute,
+  gateTodayRoute,
+  scanEntryRoute,
+  scanExitRoute,
+} from "./gate.js";
+import {
+  createGuestEntryRoute,
+  getGuestFeeRoute,
+  getGuestPaymentRoute,
+  getGuestSessionRoute,
+  issueGuestExitPassRoute,
+  payGuestSessionRoute,
+  recoverGuestRoute,
+  renewGuestEntryQrRoute,
+} from "./guest.js";
+import { confirmTestBankPaymentRoute, getPublicSiteRoute } from "./public.js";
+import {
+  adminAdoptionRoute,
+  adminAuditRoute,
+  adminListOwnersRoute,
+  adminListSitesRoute,
+  adminRevenueRoute,
+} from "./admin.js";
 
 /**
  * The route registry.
@@ -42,6 +69,11 @@ import { livenessRoute, readinessRoute } from "./health.js";
  * This is the single list of every API route. The OpenAPI document is
  * generated from it, and the API's route-audit test walks it to assert that
  * every route declares a permission or is on the public allowlist.
+ *
+ * Only routes the API really serves belong here: the API's e2e test
+ * (`apps/api/test/route-contract.e2e.test.ts`) fails when a route is listed
+ * but not built, or built but not listed. A planned route is added on the day
+ * its controller is written, never before.
  */
 export const ROUTES: readonly Route[] = [
   // --- auth ---------------------------------------------------------------
@@ -49,55 +81,75 @@ export const ROUTES: readonly Route[] = [
   refreshRoute,
   logoutRoute,
   meRoute,
-  changePasswordRoute,
+  mySitesRoute,
 
-  // --- sites --------------------------------------------------------------
-  listSitesRoute,
-  createSiteRoute,
-  getSiteRoute,
-  updateSiteRoute,
-  deactivateSiteRoute,
-  getSiteReportRoute,
-  listPricingPoliciesRoute,
-  createPricingPolicyRoute,
-
-  // --- parking sessions ---------------------------------------------------
+  // --- parking sessions (the owner's and the guard's session list) --------
   listSessionsRoute,
   createSessionRoute,
   getSessionRoute,
   activateSessionRoute,
   cancelSessionRoute,
-  requestExitRoute,
-  completeExitRoute,
-
-  // --- entry claims -------------------------------------------------------
-  claimEntryRoute,
-  getEntryClaimRoute,
-  reissueEntryClaimRoute,
-
-  // --- tickets ------------------------------------------------------------
-  listTicketsRoute,
-  getTicketRoute,
-  revokeTicketRoute,
-
-  // --- verification -------------------------------------------------------
-  verifyExitRoute,
-
-  // --- payments -----------------------------------------------------------
-  listPaymentsRoute,
-  recordPaymentRoute,
-  exemptPaymentRoute,
-  getPaymentRoute,
-
-  // --- manual review ------------------------------------------------------
-  listReviewsRoute,
-  openReviewRoute,
-  getReviewRoute,
-  resolveReviewRoute,
 
   // --- health -------------------------------------------------------------
   livenessRoute,
   readinessRoute,
+
+  // --- V1: members (ADR-014) ----------------------------------------------
+  registerMemberRoute,
+  startDeviceLinkRoute,
+  pollDeviceLinkRoute,
+  getMemberDashboardRoute,
+  updateMemberRoute,
+  uploadMemberPhotoRoute,
+  addMotorcycleRoute,
+  uploadMotorcyclePhotoRoute,
+  renewRegistrationQrRoute,
+  listSmartPassesRoute,
+  changeSmartPassRoute,
+  listMemberSessionsRoute,
+  getMemberSessionRoute,
+  getMemberFeeRoute,
+  payMemberSessionRoute,
+  getMemberPaymentRoute,
+  issueMemberExitPassRoute,
+
+  // --- V1: the guard's identity checks ------------------------------------
+  listRegistrationsRoute,
+  scanRegistrationRoute,
+  getRegistrationRoute,
+  getRegistrationPhotoRoute,
+  approveRegistrationRoute,
+  rejectRegistrationRoute,
+  scanDeviceLinkRoute,
+  approveDeviceLinkRoute,
+
+  // --- V1: the gate --------------------------------------------------------
+  scanEntryRoute,
+  confirmGuestEntryRoute,
+  scanExitRoute,
+  approveExitRoute,
+  gateTodayRoute,
+
+  // --- V1: guests ----------------------------------------------------------
+  createGuestEntryRoute,
+  getGuestSessionRoute,
+  renewGuestEntryQrRoute,
+  recoverGuestRoute,
+  getGuestFeeRoute,
+  payGuestSessionRoute,
+  getGuestPaymentRoute,
+  issueGuestExitPassRoute,
+
+  // --- V1: public ----------------------------------------------------------
+  getPublicSiteRoute,
+  confirmTestBankPaymentRoute,
+
+  // The admin console's read endpoints (docs/admin-api-contract.md).
+  adminRevenueRoute,
+  adminAdoptionRoute,
+  adminListSitesRoute,
+  adminListOwnersRoute,
+  adminAuditRoute,
 ] as const;
 
 /**
@@ -113,9 +165,26 @@ export const ROUTES: readonly Route[] = [
 export const PUBLIC_ROUTE_ALLOWLIST: readonly string[] = [
   "POST /auth/login",
   "POST /auth/refresh",
-  "POST /entry-claims/claim",
   "GET /health/live",
   "GET /health/ready",
+
+  // V1 (ADR-014). A member registers without an account yet; a new phone
+  // signs in through a guard; a guest has no account at all and proves the
+  // session with the guest credential in the body. Every route with a body
+  // has its own rate-limit bucket.
+  "POST /members/register",
+  "POST /members/device-link",
+  "POST /members/device-link/poll",
+  "POST /guest/entries",
+  "POST /guest/session",
+  "POST /guest/entries/qr",
+  "POST /guest/recover",
+  "POST /guest/fee",
+  "POST /guest/pay",
+  "POST /guest/payment-status",
+  "POST /guest/exit-pass",
+  "GET /public/sites/{siteCode}",
+  "POST /payments/test-bank/{paymentId}/confirm",
 ] as const;
 
 /** A route's stable identifier, e.g. `POST /parking-sessions`. */

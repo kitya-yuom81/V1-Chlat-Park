@@ -143,6 +143,7 @@ export const ERROR_CODES = [
   "CONFLICT",
   "INTERNAL_ERROR",
   "RATE_LIMITED",
+  "SERVICE_UNAVAILABLE",
 
   // --- auth --------------------------------------------------------------
   "AUTH_INVALID_CREDENTIALS",
@@ -190,6 +191,31 @@ export const ERROR_CODES = [
   // --- manual review -----------------------------------------------------
   "REVIEW_NOT_FOUND",
   "REVIEW_ALREADY_RESOLVED",
+
+  // --- V1: the guard's scan results (ADR-014 §5.6) ------------------------
+  // One code per security state on the guard tablet. The tenth state,
+  // "network connection error", is `SERVICE_UNAVAILABLE` or no response.
+  "SCAN_QR_INVALID",
+  "SCAN_QR_EXPIRED",
+  "SCAN_ALREADY_CHECKED_IN",
+  "SCAN_ALREADY_CHECKED_OUT",
+  "SCAN_MOTORCYCLE_NOT_VERIFIED",
+  "SCAN_UNPAID_FEE",
+  "SCAN_MOTORCYCLE_MISMATCH",
+  "SCAN_RIDER_NOT_AUTHORIZED",
+  "SCAN_EXIT_PASS_LOST",
+
+  // --- V1: members and registrations -------------------------------------
+  "MEMBER_PHONE_TAKEN",
+  "MOTORCYCLE_ALREADY_REGISTERED",
+  "MOTORCYCLE_NOT_FOUND",
+  "REGISTRATION_NOT_FOUND",
+  "REGISTRATION_ALREADY_REVIEWED",
+  "UPLOAD_INVALID_IMAGE",
+
+  // --- V1: guests and payments --------------------------------------------
+  "GUEST_CREDENTIAL_INVALID",
+  "PAYMENT_PROVIDER_FAILED",
 ] as const;
 
 export const ErrorCodeSchema = z.enum(ERROR_CODES);
