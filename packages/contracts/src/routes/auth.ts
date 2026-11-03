@@ -1,6 +1,5 @@
 import { z } from "zod";
 import {
-  ChangePasswordRequestSchema,
   LoginRequestSchema,
   LoginResponseSchema,
   LogoutRequestSchema,
@@ -8,7 +7,8 @@ import {
   RefreshRequestSchema,
   RefreshResponseSchema,
 } from "../schemas/auth.js";
-import { ErrorResponseSchema, UuidSchema } from "../schemas/common.js";
+import { ErrorResponseSchema } from "../schemas/common.js";
+import { ParkingSiteSchema } from "../schemas/parking.js";
 import { createRoute } from "./route.js";
 
 /**
@@ -91,23 +91,22 @@ export const meRoute = createRoute({
   },
 });
 
-export const changePasswordRoute = createRoute({
-  method: "post",
-  path: "/auth/password",
-  summary: "Change the signed-in user's password",
-  description: "A sensitive action: it requires a re-authentication newer than 30 minutes.",
+export const mySitesRoute = createRoute({
+  method: "get",
+  path: "/auth/me/sites",
+  summary: "List the sites the signed-in actor may act within",
+  description:
+    "The guard's site picker. A guard sees the active sites of their active assignments, an " +
+    "owner sees the active sites they own. A super admin's scope is the whole platform and is " +
+    "listed through `GET /sites` instead, so this list is empty for them.",
   tags: ["auth"],
   permissions: [],
   selfScoped: true,
-  requiresReauth: true,
-  body: ChangePasswordRequestSchema,
   responses: {
-    "204": { description: "Password changed" },
-    "400": errorResponse,
+    "200": {
+      description: "The actor's sites, oldest first",
+      schema: z.object({ data: z.array(ParkingSiteSchema) }),
+    },
     "401": errorResponse,
-    "403": errorResponse,
   },
 });
-
-/** The path parameters shared by the session-scoped auth routes. */
-export const userIdParams = z.object({ userId: UuidSchema });

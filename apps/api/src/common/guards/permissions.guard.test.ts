@@ -46,6 +46,7 @@ const superAdmin: ActorContext = {
   ownerProfileId: null,
   guardProfileId: null,
   authzVersion: 1,
+  sessionId: null,
 };
 
 /** A guard actor. */
@@ -56,6 +57,7 @@ const guard: ActorContext = {
   ownerProfileId: null,
   guardProfileId: "66666666-7777-4888-9999-aaaaaaaaaaaa",
   authzVersion: 1,
+  sessionId: null,
 };
 
 function makeGuard(): PermissionsGuard {

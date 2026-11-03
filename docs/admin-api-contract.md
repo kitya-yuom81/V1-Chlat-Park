@@ -8,7 +8,9 @@
 > the contract, and it lands in `packages/contracts` first** — see
 > [`TEAM-WORKFLOW.md`](./TEAM-WORKFLOW.md) §4.
 
-**Status:** Agreed
+**Status:** Agreed — read endpoints built on Day 13 (§2, §3, §4, §7, §12); the write
+actions (§5, §6, §8, §9, §11, §13) and the user list (§10) come after the MVP. §2 and §3
+were updated on 2 Nov for the V1 rider flow (money per currency; the V1 funnel).
 **Requirement IDs:** ADMIN-001 … ADMIN-014
 **Owner of the API side:** kitya
 **Owner of the console side:** vireaboth
@@ -127,62 +129,67 @@ across currencies.
 
 ### 2.2 The response
 
+Money is reported **per currency**: `totals` has one row per currency, and every
+breakdown row carries its currency. The console never adds two currencies
+together (§1.6). The AUPP sites are all KHR, so today `totals` has one row.
+
 ```json
 {
   "success": true,
   "data": {
-    "from": "2026-09-01T00:00:00.000Z",
-    "to": "2026-10-01T00:00:00.000Z",
-    "currency": "USD",
+    "from": "2026-10-03T00:00:00.000Z",
+    "to": "2026-11-02T00:00:00.000Z",
 
-    "collectedMinor": 1284500,
-    "exemptMinor": 42500,
-    "voidedMinor": 15000,
-    "failedCount": 7,
-    "uncollectedMinor": 32000,
-    "uncollectedSessionCount": 4,
-
-    "exemptRatio": 0.0313,
-    "voidedRatio": 0.0114,
-
-    "uncapturedPaymentCount": 2,
-    "uncapturedMinor": 8000,
+    "totals": [
+      {
+        "currency": "KHR",
+        "collectedMinor": 1284000,
+        "exemptMinor": 0,
+        "voidedMinor": 0,
+        "failedCount": 7,
+        "uncollectedMinor": 0,
+        "uncollectedSessionCount": 0,
+        "exemptRatio": 0,
+        "voidedRatio": 0,
+        "uncapturedPaymentCount": 2,
+        "uncapturedMinor": 4000
+      }
+    ],
 
     "bySite": [
       {
         "siteId": "7c1f6b0e-6c4a-4f39-9a1a-2d3e4f5a6b7c",
-        "siteName": "Central Market Lot",
+        "siteName": "AUPP Main Gate Parking",
         "ownerId": "9a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
-        "ownerName": "Sok Chea",
-        "currency": "USD",
+        "ownerName": "AUPP Facilities",
+        "currency": "KHR",
         "collectedMinor": 845000,
-        "exemptMinor": 25000,
-        "voidedMinor": 10000,
+        "exemptMinor": 0,
+        "voidedMinor": 0,
         "failedCount": 3,
-        "uncollectedMinor": 20000,
-        "uncollectedSessionCount": 2
+        "uncollectedMinor": 0,
+        "uncollectedSessionCount": 0
       }
     ],
 
     "byOwner": [
       {
         "ownerId": "9a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
-        "ownerName": "Sok Chea",
-        "currency": "USD",
+        "ownerName": "AUPP Facilities",
         "siteCount": 3,
-        "collectedMinor": 845000,
-        "exemptMinor": 25000,
-        "voidedMinor": 10000,
-        "failedCount": 3,
-        "uncollectedMinor": 20000,
-        "uncollectedSessionCount": 2
+        "currency": "KHR",
+        "collectedMinor": 1284000,
+        "exemptMinor": 0,
+        "voidedMinor": 0,
+        "failedCount": 7,
+        "uncollectedMinor": 0,
+        "uncollectedSessionCount": 0
       }
     ],
 
     "timeSeries": [
-      { "period": "2026-09-01", "collectedMinor": 410000, "exemptMinor": 12000, "voidedMinor": 5000, "failedCount": 2, "uncollectedMinor": 15000 },
-      { "period": "2026-09-08", "collectedMinor": 455000, "exemptMinor": 18500, "voidedMinor": 7000, "failedCount": 3, "uncollectedMinor": 17000 },
-      { "period": "2026-09-15", "collectedMinor": 419500, "exemptMinor": 12000, "voidedMinor": 3000, "failedCount": 2, "uncollectedMinor": 0 }
+      { "period": "2026-10-30", "currency": "KHR", "collectedMinor": 410000, "exemptMinor": 0, "voidedMinor": 0, "failedCount": 2 },
+      { "period": "2026-10-31", "currency": "KHR", "collectedMinor": 455000, "exemptMinor": 0, "voidedMinor": 0, "failedCount": 3 }
     ]
   },
   "message": null,
@@ -190,20 +197,25 @@ across currencies.
 }
 ```
 
+`timeSeries` has one row per **day (Asia/Phnom_Penh)** and currency that has any money in
+it. `siteId` may be repeated (`?siteId=a&siteId=b`); `ownerId` narrows to one owner's sites.
+The `currency` query filter of the first draft is not built: every row already carries its
+currency.
+
 ### 2.3 What each figure means
 
-| Field | Definition | SQL source |
-|---|---|---|
-| `collectedMinor` | `SUM(amount_minor) WHERE status = 'PAID'` | `specs/architecture/rbac-design.md` §9.1 |
-| `exemptMinor` | `SUM(amount_minor) WHERE status = 'EXEMPT'` | same |
-| `voidedMinor` | `SUM(amount_minor) WHERE status = 'VOIDED'` | same |
-| `failedCount` | `COUNT(*) WHERE status = 'FAILED'` — a **count**, not money | same |
-| `uncollectedMinor` | `SUM(fee_amount_minor)` over `COMPLETED` sessions with **no** `PAID` payment | §9.2 |
-| `uncollectedSessionCount` | `COUNT(*)` over the same set | §9.2 |
-| `exemptRatio` | `exemptMinor / (collectedMinor + exemptMinor + voidedMinor)` | §9.6 |
-| `voidedRatio` | `voidedMinor / (collectedMinor + exemptMinor + voidedMinor)` | §9.6 |
-| `uncapturedPaymentCount` | Payments in the window with `captured_at IS NULL` and `status <> 'VOIDED'` | §9.1 caveat |
-| `uncapturedMinor` | The sum of those payments | same |
+| Field | Definition |
+|---|---|
+| `collectedMinor` | `SUM(amount_minor)` of `PAID` payments **captured** in the period |
+| `exemptMinor` | `SUM(amount_minor)` of `EXEMPT` payments recorded in the period |
+| `voidedMinor` | `SUM(amount_minor)` of `VOIDED` payments recorded in the period |
+| `failedCount` | `COUNT(*)` of `FAILED` payments recorded in the period — a **count**, not money. A KHQR the bank refused, or one that expired unpaid |
+| `uncollectedMinor` | `SUM(fee_amount_minor)` over `COMPLETED` sessions (exit in the period) with **no** `PAID` or `EXEMPT` payment |
+| `uncollectedSessionCount` | `COUNT(*)` over the same set |
+| `exemptRatio` | `exemptMinor / (collectedMinor + exemptMinor + voidedMinor)`, 0 when there is nothing |
+| `voidedRatio` | `voidedMinor / (collectedMinor + exemptMinor + voidedMinor)` |
+| `uncapturedPaymentCount` | Payments recorded in the period with no capture time and status `UNPAID`, `PENDING` or `PAID` — mostly KHQR intents not paid yet |
+| `uncapturedMinor` | The sum of those payments |
 
 ### 2.4 The three rules the console must not break
 
@@ -251,12 +263,15 @@ across currencies.
 
 ### 3.2 The response
 
+The V1 rider flow (ADR-014) has members, SmartPass entries, guest entries and guard-typed
+entries; the funnel is **created → checked in → completed**.
+
 ```json
 {
   "success": true,
   "data": {
-    "from": "2026-09-01T00:00:00.000Z",
-    "to": "2026-10-01T00:00:00.000Z",
+    "from": "2026-10-03T00:00:00.000Z",
+    "to": "2026-11-02T00:00:00.000Z",
 
     "registeredUserCount": 50,
     "distinctGuestCount": 300,
@@ -264,83 +279,65 @@ across currencies.
 
     "funnel": {
       "sessionsCreated": 1000,
-      "claimsIssued": 940,
-      "ticketsIssued": 900,
-      "sessionsCompleted": 800,
-      "claimRate": 0.9,
-      "completionRate": 0.8
+      "sessionsCheckedIn": 940,
+      "sessionsCompleted": 900,
+      "checkInRate": 0.94,
+      "completionRate": 0.9574
     },
 
     "repeatRate": 0.25,
     "repeatPlateCount": 75,
 
-    "registeredVsGuest": {
-      "registeredSessions": 320,
-      "guestSessions": 680
-    },
+    "byEntryMethod": { "smartPass": 320, "guestQr": 650, "guardManual": 30 },
+
+    "registrations": { "approved": 48, "pending": 5, "rejected": 2 },
 
     "bySite": [
       {
         "siteId": "7c1f6b0e-6c4a-4f39-9a1a-2d3e4f5a6b7c",
-        "siteName": "Central Market Lot",
+        "siteName": "AUPP Main Gate Parking",
         "ownerId": "9a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
-        "ownerName": "Sok Chea",
+        "ownerName": "AUPP Facilities",
         "sessionsCreated": 420,
-        "ticketsIssued": 395,
-        "sessionsCompleted": 350,
-        "registeredUserCount": 12,
-        "distinctGuestCount": 118,
-        "activeUserCount": 104,
-        "claimRate": 0.9405,
-        "completionRate": 0.8861,
-        "repeatRate": 0.2542
+        "sessionsCompleted": 380,
+        "distinctPlates": 130,
+        "smartPassSessions": 150,
+        "guestSessions": 260
       }
     ],
 
-    "byOwner": [
-      {
-        "ownerId": "9a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
-        "ownerName": "Sok Chea",
-        "siteCount": 3,
-        "sessionsCreated": 1180,
-        "ticketsIssued": 1102,
-        "sessionsCompleted": 980,
-        "registeredUserCount": 28,
-        "distinctGuestCount": 331,
-        "activeUserCount": 299,
-        "claimRate": 0.9339,
-        "completionRate": 0.8893,
-        "repeatRate": 0.2613
-      }
+    "trend": [
+      { "period": "2026-10-26", "sessions": 210, "sessionsCompleted": 195, "distinctPlates": 88 },
+      { "period": "2026-11-02", "sessions": 240, "sessionsCompleted": 230, "distinctPlates": 95 }
     ],
 
-    "monthlyTrend": [
-      { "period": "2026-07", "newDistinctPlates": 42, "sessions": 210, "ticketsIssued": 195, "sessionsCompleted": 170 },
-      { "period": "2026-08", "newDistinctPlates": 61, "sessions": 340, "ticketsIssued": 312, "sessionsCompleted": 275 },
-      { "period": "2026-09", "newDistinctPlates": 88, "sessions": 450, "ticketsIssued": 425, "sessionsCompleted": 355 }
-    ]
+    "digestContinuity": "intact"
   },
   "message": null,
   "error": null
 }
 ```
 
+`trend` periods are `YYYY-MM-DD` (day, or the Monday of a week) or `YYYY-MM` (month), in
+Asia/Phnom_Penh time, following `granularity`.
+
 ### 3.3 What each figure means
 
-| Field | Definition | SQL source |
-|---|---|---|
-| `registeredUserCount` | `COUNT(users WHERE role = 'user' AND status <> 'suspended')` | §9.5 |
-| `distinctGuestCount` | `COUNT(DISTINCT plate_digest)` over the sessions in the period | §9.5 |
-| `activeUserCount` | The **union** of distinct `plate_digest` and distinct `guest_user_id` in the period | §9.5 |
-| `funnel.sessionsCreated` | `COUNT(parking_sessions)` in the period | §9.6 |
-| `funnel.claimsIssued` | `COUNT(entry_claims)` in the period | §9.6 |
-| `funnel.ticketsIssued` | `COUNT(tickets)` in the period | §9.6 |
-| `funnel.sessionsCompleted` | `COUNT(sessions WHERE status = 'COMPLETED' AND exit_at IN period)` | §9.6 |
-| `funnel.claimRate` | `ticketsIssued / sessionsCreated` | §9.6 |
-| `funnel.completionRate` | `sessionsCompleted / ticketsIssued` | §9.6 |
-| `repeatRate` | `distinct plates with ≥2 sessions / distinct plates` | §9.6 |
-| `registeredVsGuest` | The split of sessions by `guest_user_id IS NULL` | §9.6 |
-| `monthlyTrend` | `date_trunc('month', created_at)` → new distinct plates + session counts | §9.6 |
+| Field | Definition |
+|---|---|
+| `registeredUserCount` | Members (`role = 'user'` with a rider profile), not suspended, registered before the end of the period |
+| `distinctGuestCount` | `COUNT(DISTINCT plate_digest)` over **guest** sessions created in the period |
+| `activeUserCount` | `COUNT(DISTINCT plate_digest)` over **all** sessions created in the period |
+| `funnel.sessionsCreated` | Sessions created in the period |
+| `funnel.sessionsCheckedIn` | Of those, the ones that got an entry time (checked in) |
+| `funnel.sessionsCompleted` | Sessions `COMPLETED` with their exit in the period |
+| `funnel.checkInRate` | `sessionsCheckedIn / sessionsCreated` |
+| `funnel.completionRate` | `sessionsCompleted / sessionsCheckedIn`, at most 1 |
+| `repeatRate` | plates with 2 or more sessions in the period / distinct plates |
+| `byEntryMethod` | Sessions created in the period, by how they were opened |
+| `registrations` | Rider–motorcycle authorizations by status, at the end of the period (not narrowed by site: a member is not tied to a site) |
+| `bySite` | Per site, the same counts |
+| `trend` | Sessions, completed sessions and distinct plates per period |
 
 ### 3.4 The privacy rules — these are not optional
 
@@ -705,7 +702,8 @@ on the next refresh without waiting for the access token to expire.
         "siteId": "7c1f6b0e-6c4a-4f39-9a1a-2d3e4f5a6b7c",
         "targetType": "parking_site",
         "targetId": "7c1f6b0e-6c4a-4f39-9a1a-2d3e4f5a6b7c",
-        "scope": { "kind": "platform" },
+        "scopeKind": "platform",
+        "reason": "Closed for construction until March",
         "ipAddress": "203.0.113.42",
         "userAgent": "…",
         "requestId": "01JB9Z0K8Q4M2N7P3R5T6V8W9X",
@@ -718,6 +716,10 @@ on the next refresh without waiting for the access token to expire.
   "error": null
 }
 ```
+
+`outcome` is derived from the action: `authz.*` is `DENIED`; an action ending in `_failed`
+(a failed sign-in) or `auth.token_reuse_detected` is `FAILURE`; everything else is
+`SUCCESS`. `action` is free text — new features add actions without a contract change.
 
 **No ticket token, no claim token and no raw plate appears in an audit row.**
 The audit log records the *fact* of an action, never the credential that
@@ -797,20 +799,20 @@ If and when it is built, it must:
 
 ## 15. The endpoint index
 
-| # | Method | Path | Permission | Purpose |
-|---|---|---|---|---|
-| 1 | GET | `/admin/revenue` | `platform.revenue.read` | The revenue panel (§2) |
-| 2 | GET | `/admin/adoption` | `platform.analytics.read` | The adoption panel (§3) |
-| 3 | GET | `/admin/sites` | `platform.sites.read` | The platform site list (§4) |
-| 4 | POST | `/admin/sites` | `platform.sites.create` | Create a site for an owner (§5) |
-| 5 | DELETE | `/admin/sites/{siteId}` | `platform.sites.deactivate` | Deactivate a site (§6) |
-| 6 | GET | `/admin/owners` | `platform.owners.read` | The platform owner list (§7) |
-| 7 | POST | `/admin/owners` | `platform.owners.create` | Create an owner (§8) |
-| 8 | POST | `/admin/owners/{ownerId}/suspend` | `platform.owners.suspend` | Suspend / reinstate (§9) |
-| 9 | GET | `/admin/users` | `platform.users.read` | The platform user list (§10) |
-| 10 | POST | `/admin/users/{userId}/suspend` | `platform.users.suspend` | Suspend / reinstate (§11) |
-| 11 | GET | `/admin/audit` | `platform.audit.read` | The audit viewer (§12) |
-| 12 | POST | `/admin/audit/export` | `platform.audit.read` + `platform.audit.export` | Export the audit log (§13) |
+| # | Method | Path | Permission | Purpose | Built |
+|---|---|---|---|---|---|
+| 1 | GET | `/admin/revenue` | `platform.revenue.read` | The revenue panel (§2) | ✅ Day 13 |
+| 2 | GET | `/admin/adoption` | `platform.analytics.read` | The adoption panel (§3) | ✅ Day 13 |
+| 3 | GET | `/admin/sites` | `platform.sites.read` | The platform site list (§4) | ✅ Day 13 |
+| 4 | POST | `/admin/sites` | `platform.sites.create` | Create a site for an owner (§5) | after MVP |
+| 5 | DELETE | `/admin/sites/{siteId}` | `platform.sites.deactivate` | Deactivate a site (§6) | after MVP |
+| 6 | GET | `/admin/owners` | `platform.owners.read` | The platform owner list (§7) | ✅ Day 13 |
+| 7 | POST | `/admin/owners` | `platform.owners.create` | Create an owner (§8) | after MVP |
+| 8 | POST | `/admin/owners/{ownerId}/suspend` | `platform.owners.suspend` | Suspend / reinstate (§9) | after MVP |
+| 9 | GET | `/admin/users` | `platform.users.read` | The platform user list (§10) | after MVP |
+| 10 | POST | `/admin/users/{userId}/suspend` | `platform.users.suspend` | Suspend / reinstate (§11) | after MVP |
+| 11 | GET | `/admin/audit` | `platform.audit.read` | The audit viewer (§12) | ✅ Day 13 |
+| 12 | POST | `/admin/audit/export` | `platform.audit.read` + `platform.audit.export` | Export the audit log (§13) | after MVP |
 
 **Every one of these must be declared in `@chlat/contracts`** with the same
 path, method, permission and response shape, so the OpenAPI document and the

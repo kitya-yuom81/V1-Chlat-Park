@@ -31,8 +31,15 @@ export const PaymentStatusSchema = z.enum([
 ]);
 export type PaymentStatus = z.infer<typeof PaymentStatusSchema>;
 
-/** The method a fee was settled by. */
-export const PaymentMethodSchema = z.enum(["CASH", "TRANSFER", "QRIS", "CARD", "OTHER"]);
+/**
+ * The method a fee was settled by.
+ *
+ * Matches the `PaymentMethod` enum in the database (`specs/data/schema.md`
+ * §3.10). `KHQR` is the V1 rider payment through a provider adapter (the
+ * built-in test bank in the MVP, ADR-014 §5); the three manual methods are
+ * the guard's fallback (ADR-005).
+ */
+export const PaymentMethodSchema = z.enum(["CASH", "KHQR_MANUAL", "OTHER_MANUAL", "KHQR"]);
 export type PaymentMethod = z.infer<typeof PaymentMethodSchema>;
 
 /** A payment record. */

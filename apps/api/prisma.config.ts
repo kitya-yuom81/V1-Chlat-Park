@@ -13,7 +13,7 @@ import { defineConfig } from "prisma/config";
  * `DIRECT_DATABASE_URL` is preferred over `DATABASE_URL` because migrations
  * must bypass a connection pooler — see `specs/data/migrations.md`.
  */
-const root = resolve(import.meta.dirname, "..");
+const root = resolve(import.meta.dirname, "../..");
 
 // The repository root holds the shared `.env`; the app may also hold its own.
 for (const candidate of [resolve(root, ".env"), resolve(import.meta.dirname, ".env")]) {

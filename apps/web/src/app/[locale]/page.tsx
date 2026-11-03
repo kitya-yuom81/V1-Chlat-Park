@@ -27,7 +27,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/ticket/claim" className="btn btn-primary">
+          <Link href="/p/aupp-main-gate" className="btn btn-primary">
             {t("guestCta")}
           </Link>
           <Link href="/guard/login" className="btn btn-secondary">

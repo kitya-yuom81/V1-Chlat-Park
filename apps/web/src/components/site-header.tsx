@@ -25,7 +25,7 @@ export async function SiteHeader({ locale }: { locale: string }) {
         </Link>
 
         <nav aria-label={t("home")} className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-          <Link href="/ticket/claim" className="text-ink-700 hover:text-ink-950">
+          <Link href="/p/aupp-main-gate" className="text-ink-700 hover:text-ink-950">
             {t("ticket")}
           </Link>
           <Link href="/guard/login" className="text-ink-700 hover:text-ink-950">

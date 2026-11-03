@@ -28,7 +28,8 @@ export interface paths {
                 content: {
                     "application/json": {
                         /** Format: email */
-                        email: string;
+                        email?: string;
+                        guardId?: string;
                         password: string;
                     };
                 };
@@ -66,7 +67,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
                                 message: string;
                                 details?: unknown;
                                 requestId: string;
@@ -83,7 +84,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
                                 message: string;
                                 details?: unknown;
                                 requestId: string;
@@ -100,7 +101,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
                                 message: string;
                                 details?: unknown;
                                 requestId: string;
@@ -166,7 +167,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
                                 message: string;
                                 details?: unknown;
                                 requestId: string;
@@ -183,7 +184,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
                                 message: string;
                                 details?: unknown;
                                 requestId: string;
@@ -293,7 +294,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
                                 message: string;
                                 details?: unknown;
                                 requestId: string;
@@ -311,125 +312,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/auth/password": {
+    "/api/v1/auth/me/sites": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get?: never;
-        put?: never;
         /**
-         * Change the signed-in user's password
-         * @description A sensitive action: it requires a re-authentication newer than 30 minutes.
+         * List the sites the signed-in actor may act within
+         * @description The guard's site picker. A guard sees the active sites of their active assignments, an owner sees the active sites they own. A super admin's scope is the whole platform and is listed through `GET /sites` instead, so this list is empty for them.
          */
-        post: {
+        get: {
             parameters: {
                 query?: never;
                 header?: never;
                 path?: never;
                 cookie?: never;
             };
-            requestBody?: {
-                content: {
-                    "application/json": {
-                        currentPassword: string;
-                        newPassword: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description Password changed */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Error */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                401: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/sites": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List parking sites */
-        get: {
-            parameters: {
-                query?: {
-                    limit?: number;
-                    cursor?: string;
-                    status?: "ACTIVE" | "INACTIVE" | "DEACTIVATED";
-                    ownerId?: string;
-                    search?: string;
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
             requestBody?: never;
             responses: {
-                /** @description The sites visible to the actor */
+                /** @description The actor's sites, oldest first */
                 200: {
                     headers: {
                         [name: string]: unknown;
@@ -447,7 +350,7 @@ export interface paths {
                                 timeZone: string;
                                 currency: string;
                                 /** @enum {string} */
-                                status: "ACTIVE" | "INACTIVE" | "DEACTIVATED";
+                                status: "active" | "deactivated";
                                 entryClaimTtlSeconds: number;
                                 graceMinutes: number;
                                 metadata?: {
@@ -458,10 +361,6 @@ export interface paths {
                                 /** Format: date-time */
                                 updatedAt: string;
                             }[];
-                            page: {
-                                nextCursor: string | null;
-                                hasMore: boolean;
-                            };
                         };
                     };
                 };
@@ -474,225 +373,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-            };
-        };
-        put?: never;
-        /** Create a parking site */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: {
-                content: {
-                    "application/json": {
-                        /** Format: uuid */
-                        ownerId: string;
-                        name: string;
-                        code: string;
-                        address: string;
-                        timeZone: string;
-                        currency: string;
-                        /** @default 900 */
-                        entryClaimTtlSeconds?: number;
-                        /** @default 0 */
-                        graceMinutes?: number;
-                    };
-                };
-            };
-            responses: {
-                /** @description Created */
-                201: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** Format: uuid */
-                            id: string;
-                            /** Format: uuid */
-                            ownerId: string;
-                            name: string;
-                            code: string;
-                            address: string;
-                            timeZone: string;
-                            currency: string;
-                            /** @enum {string} */
-                            status: "ACTIVE" | "INACTIVE" | "DEACTIVATED";
-                            entryClaimTtlSeconds: number;
-                            graceMinutes: number;
-                            metadata?: {
-                                [key: string]: unknown;
-                            };
-                            /** Format: date-time */
-                            createdAt: string;
-                            /** Format: date-time */
-                            updatedAt: string;
-                        };
-                    };
-                };
-                /** @description Error */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/sites/{siteId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Read one parking site */
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    siteId: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description The site */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** Format: uuid */
-                            id: string;
-                            /** Format: uuid */
-                            ownerId: string;
-                            name: string;
-                            code: string;
-                            address: string;
-                            timeZone: string;
-                            currency: string;
-                            /** @enum {string} */
-                            status: "ACTIVE" | "INACTIVE" | "DEACTIVATED";
-                            entryClaimTtlSeconds: number;
-                            graceMinutes: number;
-                            metadata?: {
-                                [key: string]: unknown;
-                            };
-                            /** Format: date-time */
-                            createdAt: string;
-                            /** Format: date-time */
-                            updatedAt: string;
-                        };
-                    };
-                };
-                /** @description Error */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
                                 message: string;
                                 details?: unknown;
                                 requestId: string;
@@ -704,519 +385,6 @@ export interface paths {
         };
         put?: never;
         post?: never;
-        /**
-         * Deactivate a parking site
-         * @description Soft-deletes the site. It blocks new sessions; existing sessions and their audit trail are kept.
-         */
-        delete: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    siteId: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Deactivated */
-                204: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Error */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-            };
-        };
-        options?: never;
-        head?: never;
-        /** Update a parking site */
-        patch: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    siteId: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: {
-                content: {
-                    "application/json": {
-                        name?: string;
-                        code?: string;
-                        address?: string;
-                        timeZone?: string;
-                        currency?: string;
-                        /** @default 900 */
-                        entryClaimTtlSeconds?: number;
-                        /** @default 0 */
-                        graceMinutes?: number;
-                    };
-                };
-            };
-            responses: {
-                /** @description The updated site */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** Format: uuid */
-                            id: string;
-                            /** Format: uuid */
-                            ownerId: string;
-                            name: string;
-                            code: string;
-                            address: string;
-                            timeZone: string;
-                            currency: string;
-                            /** @enum {string} */
-                            status: "ACTIVE" | "INACTIVE" | "DEACTIVATED";
-                            entryClaimTtlSeconds: number;
-                            graceMinutes: number;
-                            metadata?: {
-                                [key: string]: unknown;
-                            };
-                            /** Format: date-time */
-                            createdAt: string;
-                            /** Format: date-time */
-                            updatedAt: string;
-                        };
-                    };
-                };
-                /** @description Error */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-            };
-        };
-        trace?: never;
-    };
-    "/api/v1/sites/{siteId}/report": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Read the site's report (sessions, payments, totals) */
-        get: {
-            parameters: {
-                query: {
-                    from: string;
-                    to: string;
-                };
-                header?: never;
-                path: {
-                    siteId: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description The report */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** Format: uuid */
-                            siteId: string;
-                            currency: string;
-                            sessionCount: number;
-                            completedSessionCount: number;
-                            collectedMinor: number;
-                            exemptMinor: number;
-                            outstandingMinor: number;
-                            averageDurationMinutes: number;
-                            /** Format: date-time */
-                            from: string;
-                            /** Format: date-time */
-                            to: string;
-                        };
-                    };
-                };
-                /** @description Error */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/sites/{siteId}/pricing-policies": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List the site's pricing policy versions */
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    siteId: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description The policy versions, newest first */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            data: {
-                                /** Format: uuid */
-                                id: string;
-                                /** Format: uuid */
-                                siteId: string;
-                                version: number;
-                                /** @enum {string} */
-                                ruleType: "FLAT" | "HOURLY" | "TIERED";
-                                config: {
-                                    /** @constant */
-                                    ruleType: "FLAT";
-                                    amountMinor: number;
-                                    currency: string;
-                                } | {
-                                    /** @constant */
-                                    ruleType: "HOURLY";
-                                    rateMinor: number;
-                                    /** @default 60 */
-                                    perMinutes: number;
-                                    /** @default 0 */
-                                    graceMinutes: number;
-                                    /** @default null */
-                                    maxAmountMinor: number | null;
-                                    currency: string;
-                                } | {
-                                    /** @constant */
-                                    ruleType: "TIERED";
-                                    tiers: {
-                                        upToMinutes: number | null;
-                                        amountMinor: number;
-                                    }[];
-                                    currency: string;
-                                };
-                                /** Format: date-time */
-                                effectiveFrom: string;
-                                isActive: boolean;
-                                /** Format: date-time */
-                                createdAt: string;
-                            }[];
-                        };
-                    };
-                };
-                /** @description Error */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-            };
-        };
-        put?: never;
-        /**
-         * Create a new pricing policy version
-         * @description A policy is immutable: creating one produces a new version with a new id and an effective-from timestamp. The currently effective policy stays in force until then.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    siteId: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: {
-                content: {
-                    "application/json": {
-                        /** @enum {string} */
-                        ruleType: "FLAT" | "HOURLY" | "TIERED";
-                        config: {
-                            /** @constant */
-                            ruleType: "FLAT";
-                            amountMinor: number;
-                            currency: string;
-                        } | {
-                            /** @constant */
-                            ruleType: "HOURLY";
-                            rateMinor: number;
-                            /** @default 60 */
-                            perMinutes?: number;
-                            /** @default 0 */
-                            graceMinutes?: number;
-                            /** @default null */
-                            maxAmountMinor?: number | null;
-                            currency: string;
-                        } | {
-                            /** @constant */
-                            ruleType: "TIERED";
-                            tiers: {
-                                upToMinutes: number | null;
-                                amountMinor: number;
-                            }[];
-                            currency: string;
-                        };
-                        effectiveFrom: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description Created */
-                201: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** Format: uuid */
-                            id: string;
-                            /** Format: uuid */
-                            siteId: string;
-                            version: number;
-                            /** @enum {string} */
-                            ruleType: "FLAT" | "HOURLY" | "TIERED";
-                            config: {
-                                /** @constant */
-                                ruleType: "FLAT";
-                                amountMinor: number;
-                                currency: string;
-                            } | {
-                                /** @constant */
-                                ruleType: "HOURLY";
-                                rateMinor: number;
-                                /** @default 60 */
-                                perMinutes: number;
-                                /** @default 0 */
-                                graceMinutes: number;
-                                /** @default null */
-                                maxAmountMinor: number | null;
-                                currency: string;
-                            } | {
-                                /** @constant */
-                                ruleType: "TIERED";
-                                tiers: {
-                                    upToMinutes: number | null;
-                                    amountMinor: number;
-                                }[];
-                                currency: string;
-                            };
-                            /** Format: date-time */
-                            effectiveFrom: string;
-                            isActive: boolean;
-                            /** Format: date-time */
-                            createdAt: string;
-                        };
-                    };
-                };
-                /** @description Error */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-            };
-        };
         delete?: never;
         options?: never;
         head?: never;
@@ -1266,6 +434,8 @@ export interface paths {
                                 plateIdOriginal: string;
                                 plateIdNormalized: string;
                                 /** @enum {string} */
+                                entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
+                                /** @enum {string} */
                                 status: "PENDING_CLAIM" | "ACTIVE" | "EXIT_PENDING" | "COMPLETED" | "CANCELLED" | "MANUAL_REVIEW";
                                 entryAt: string | null;
                                 exitAt: string | null;
@@ -1298,7 +468,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
                                 message: string;
                                 details?: unknown;
                                 requestId: string;
@@ -1346,6 +516,8 @@ export interface paths {
                                 plateIdOriginal: string;
                                 plateIdNormalized: string;
                                 /** @enum {string} */
+                                entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
+                                /** @enum {string} */
                                 status: "PENDING_CLAIM" | "ACTIVE" | "EXIT_PENDING" | "COMPLETED" | "CANCELLED" | "MANUAL_REVIEW";
                                 entryAt: string | null;
                                 exitAt: string | null;
@@ -1376,7 +548,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
                                 message: string;
                                 details?: unknown;
                                 requestId: string;
@@ -1393,7 +565,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
                                 message: string;
                                 details?: unknown;
                                 requestId: string;
@@ -1410,7 +582,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
                                 message: string;
                                 details?: unknown;
                                 requestId: string;
@@ -1459,6 +631,8 @@ export interface paths {
                             plateIdOriginal: string;
                             plateIdNormalized: string;
                             /** @enum {string} */
+                            entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
+                            /** @enum {string} */
                             status: "PENDING_CLAIM" | "ACTIVE" | "EXIT_PENDING" | "COMPLETED" | "CANCELLED" | "MANUAL_REVIEW";
                             entryAt: string | null;
                             exitAt: string | null;
@@ -1486,7 +660,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
                                 message: string;
                                 details?: unknown;
                                 requestId: string;
@@ -1503,7 +677,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
                                 message: string;
                                 details?: unknown;
                                 requestId: string;
@@ -1565,6 +739,8 @@ export interface paths {
                             plateIdOriginal: string;
                             plateIdNormalized: string;
                             /** @enum {string} */
+                            entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
+                            /** @enum {string} */
                             status: "PENDING_CLAIM" | "ACTIVE" | "EXIT_PENDING" | "COMPLETED" | "CANCELLED" | "MANUAL_REVIEW";
                             entryAt: string | null;
                             exitAt: string | null;
@@ -1592,7 +768,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
                                 message: string;
                                 details?: unknown;
                                 requestId: string;
@@ -1609,7 +785,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
                                 message: string;
                                 details?: unknown;
                                 requestId: string;
@@ -1626,7 +802,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
                                 message: string;
                                 details?: unknown;
                                 requestId: string;
@@ -1686,117 +862,7 @@ export interface paths {
                             plateIdOriginal: string;
                             plateIdNormalized: string;
                             /** @enum {string} */
-                            status: "PENDING_CLAIM" | "ACTIVE" | "EXIT_PENDING" | "COMPLETED" | "CANCELLED" | "MANUAL_REVIEW";
-                            entryAt: string | null;
-                            exitAt: string | null;
-                            completedByUserId: string | null;
-                            pricingPolicyId: string | null;
-                            pricingPolicyVersion: number | null;
-                            feeAmountMinor: number | null;
-                            feeCurrency: string | null;
-                            metadata?: {
-                                [key: string]: unknown;
-                            };
-                            /** Format: date-time */
-                            createdAt: string;
-                            /** Format: date-time */
-                            updatedAt: string;
-                        };
-                    };
-                };
-                /** @description Error */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/parking-sessions/{sessionId}/exit/request": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Move a session to EXIT_PENDING */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    sessionId: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Exit requested */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** Format: uuid */
-                            id: string;
-                            /** Format: uuid */
-                            siteId: string;
-                            plateIdOriginal: string;
-                            plateIdNormalized: string;
+                            entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
                             /** @enum {string} */
                             status: "PENDING_CLAIM" | "ACTIVE" | "EXIT_PENDING" | "COMPLETED" | "CANCELLED" | "MANUAL_REVIEW";
                             entryAt: string | null;
@@ -1825,7 +891,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
                                 message: string;
                                 details?: unknown;
                                 requestId: string;
@@ -1842,7 +908,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
                                 message: string;
                                 details?: unknown;
                                 requestId: string;
@@ -1859,1740 +925,7 @@ export interface paths {
                         "application/json": {
                             error: {
                                 /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/parking-sessions/{sessionId}/exit/complete": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Complete the exit of a session
-         * @description The transactional exit completion: re-checks the session status, the payment requirement and the ticket under a row lock, then writes the session, ticket, payment, fee snapshot and audit row in one transaction. A second concurrent completion loses and receives EXIT_ALREADY_COMPLETED.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    sessionId: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: {
-                content: {
-                    "application/json": {
-                        plateId?: string;
-                        note?: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description The session was completed */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            session: {
-                                /** Format: uuid */
-                                id: string;
-                                /** Format: uuid */
-                                siteId: string;
-                                plateIdOriginal: string;
-                                plateIdNormalized: string;
-                                /** @enum {string} */
-                                status: "PENDING_CLAIM" | "ACTIVE" | "EXIT_PENDING" | "COMPLETED" | "CANCELLED" | "MANUAL_REVIEW";
-                                entryAt: string | null;
-                                exitAt: string | null;
-                                completedByUserId: string | null;
-                                pricingPolicyId: string | null;
-                                pricingPolicyVersion: number | null;
-                                feeAmountMinor: number | null;
-                                feeCurrency: string | null;
-                                metadata?: {
-                                    [key: string]: unknown;
-                                };
-                                /** Format: date-time */
-                                createdAt: string;
-                                /** Format: date-time */
-                                updatedAt: string;
-                            };
-                            fee: {
-                                amountMinor: number;
-                                currency: string;
-                                policyVersion: number | null;
-                            } | null;
-                            receipt: {
-                                [key: string]: unknown;
-                            } | null;
-                        };
-                    };
-                };
-                /** @description Error */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/entry-claims/claim": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Claim an entry QR and receive an e-ticket
-         * @description Exchanges the raw claim token for a ticket token. The ticket token is returned exactly once. A successful claim moves the session from PENDING_CLAIM to ACTIVE and starts the fee clock.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: {
-                content: {
-                    "application/json": {
-                        claimToken: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description The e-ticket */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            ticket: {
-                                /** Format: uuid */
-                                id: string;
-                                /** Format: uuid */
-                                sessionId: string;
-                                /** Format: uuid */
-                                siteId: string;
-                                /** @enum {string} */
-                                status: "ISSUED" | "REVOKED" | "EXPIRED";
-                                plateId: string;
-                                /** Format: date-time */
-                                issuedAt: string;
-                                expiresAt: string | null;
-                                revokedAt: string | null;
-                                metadata?: {
-                                    [key: string]: unknown;
-                                };
-                            };
-                            ticketToken: string;
-                            /** Format: date-time */
-                            entryAt: string;
-                            site: {
-                                /** Format: uuid */
-                                id: string;
-                                name: string;
-                                address: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                410: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                429: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/entry-claims/{claimId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Read the state of an entry claim */
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    claimId: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description The claim */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** Format: uuid */
-                            id: string;
-                            /** Format: uuid */
-                            sessionId: string;
-                            /** Format: uuid */
-                            siteId: string;
-                            /** @enum {string} */
-                            status: "PENDING" | "CLAIMED" | "EXPIRED" | "REVOKED";
-                            /** Format: date-time */
-                            expiresAt: string;
-                            claimedAt: string | null;
-                        };
-                    };
-                };
-                /** @description Error */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/parking-sessions/{sessionId}/entry-claim/reissue": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Reissue (rotate) the entry QR of a pending session
-         * @description Revokes the previous claim and issues a fresh token with a new TTL. The session stays in PENDING_CLAIM.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    sessionId: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: {
-                content: {
-                    "application/json": {
-                        reason?: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description The reissued claim */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            claim: {
-                                /** Format: uuid */
-                                id: string;
-                                /** Format: uuid */
-                                sessionId: string;
-                                /** Format: uuid */
-                                siteId: string;
-                                /** @enum {string} */
-                                status: "PENDING" | "CLAIMED" | "EXPIRED" | "REVOKED";
-                                /** Format: date-time */
-                                expiresAt: string;
-                                claimedAt: string | null;
-                            };
-                            claimToken: string;
-                            claimExpiresAt: string;
-                        };
-                    };
-                };
-                /** @description Error */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/tickets": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List e-tickets */
-        get: {
-            parameters: {
-                query?: {
-                    limit?: number;
-                    cursor?: string;
-                    siteId?: string;
-                    sessionId?: string;
-                    status?: "ISSUED" | "REVOKED" | "EXPIRED";
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description The tickets visible to the actor */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            data: {
-                                /** Format: uuid */
-                                id: string;
-                                /** Format: uuid */
-                                sessionId: string;
-                                /** Format: uuid */
-                                siteId: string;
-                                /** @enum {string} */
-                                status: "ISSUED" | "REVOKED" | "EXPIRED";
-                                plateId: string;
-                                /** Format: date-time */
-                                issuedAt: string;
-                                expiresAt: string | null;
-                                revokedAt: string | null;
-                                metadata?: {
-                                    [key: string]: unknown;
-                                };
-                            }[];
-                            page: {
-                                nextCursor: string | null;
-                                hasMore: boolean;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/tickets/{ticketId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Read one e-ticket */
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    ticketId: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description The ticket */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** Format: uuid */
-                            id: string;
-                            /** Format: uuid */
-                            sessionId: string;
-                            /** Format: uuid */
-                            siteId: string;
-                            /** @enum {string} */
-                            status: "ISSUED" | "REVOKED" | "EXPIRED";
-                            plateId: string;
-                            /** Format: date-time */
-                            issuedAt: string;
-                            expiresAt: string | null;
-                            revokedAt: string | null;
-                            metadata?: {
-                                [key: string]: unknown;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/tickets/{ticketId}/revoke": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Revoke an e-ticket
-         * @description A revoked ticket no longer authorises an exit.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    ticketId: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: {
-                content: {
-                    "application/json": {
-                        reason: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description Revoked */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** Format: uuid */
-                            id: string;
-                            /** Format: uuid */
-                            sessionId: string;
-                            /** Format: uuid */
-                            siteId: string;
-                            /** @enum {string} */
-                            status: "ISSUED" | "REVOKED" | "EXPIRED";
-                            plateId: string;
-                            /** Format: date-time */
-                            issuedAt: string;
-                            expiresAt: string | null;
-                            revokedAt: string | null;
-                            metadata?: {
-                                [key: string]: unknown;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/verification/exit": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Verify a ticket and read the exit details
-         * @description Returns one of exactly nine verdicts: VALID, PAYMENT_PENDING, PLATE_MISMATCH, ALREADY_COMPLETED, REVOKED, EXPIRED, UNKNOWN, MANUAL_REVIEW_REQUIRED, NOT_ACTIVE.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: {
-                content: {
-                    "application/json": {
-                        ticketToken?: string;
-                        /** Format: uuid */
-                        ticketId?: string;
-                        plateId?: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description The verdict */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** @enum {string} */
-                            verdict: "VALID" | "PAYMENT_PENDING" | "PLATE_MISMATCH" | "ALREADY_COMPLETED" | "REVOKED" | "EXPIRED" | "UNKNOWN" | "MANUAL_REVIEW_REQUIRED" | "NOT_ACTIVE";
-                            session: {
-                                /** Format: uuid */
-                                id: string;
-                                /** Format: uuid */
-                                siteId: string;
-                                status: string;
-                                plateId: string;
-                                entryAt: string | null;
-                                durationMinutes: number;
-                            } | null;
-                            ticket: {
-                                /** Format: uuid */
-                                id: string;
-                                /** @enum {string} */
-                                status: "ISSUED" | "REVOKED" | "EXPIRED";
-                            } | null;
-                            fee: {
-                                amountMinor: number;
-                                currency: string;
-                                policyVersion: number | null;
-                            } | null;
-                            paymentStatus: string | null;
-                        };
-                    };
-                };
-                /** @description Error */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                429: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/payments": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List payment records */
-        get: {
-            parameters: {
-                query?: {
-                    limit?: number;
-                    cursor?: string;
-                    siteId?: string;
-                    sessionId?: string;
-                    status?: "UNPAID" | "PENDING" | "PAID" | "FAILED" | "EXEMPT" | "VOIDED";
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description The payments visible to the actor */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            data: {
-                                /** Format: uuid */
-                                id: string;
-                                /** Format: uuid */
-                                sessionId: string;
-                                /** Format: uuid */
-                                siteId: string;
-                                /** @enum {string} */
-                                status: "UNPAID" | "PENDING" | "PAID" | "FAILED" | "EXEMPT" | "VOIDED";
-                                amountMinor: number;
-                                currency: string;
-                                method: ("CASH" | "TRANSFER" | "QRIS" | "CARD" | "OTHER") | null;
-                                exemptionReason: string | null;
-                                capturedAt: string | null;
-                                recordedByUserId: string | null;
-                                metadata?: {
-                                    [key: string]: unknown;
-                                };
-                                /** Format: date-time */
-                                createdAt: string;
-                                /** Format: date-time */
-                                updatedAt: string;
-                            }[];
-                            page: {
-                                nextCursor: string | null;
-                                hasMore: boolean;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/parking-sessions/{sessionId}/payment": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Record a manual payment result
-         * @description Settles the fee for a session. Honours the Idempotency-Key header.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    sessionId: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: {
-                content: {
-                    "application/json": {
-                        amountMinor: number;
-                        /** @enum {string} */
-                        method: "CASH" | "TRANSFER" | "QRIS" | "CARD" | "OTHER";
-                        reference?: string;
-                        note?: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description Recorded */
-                201: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** Format: uuid */
-                            id: string;
-                            /** Format: uuid */
-                            sessionId: string;
-                            /** Format: uuid */
-                            siteId: string;
-                            /** @enum {string} */
-                            status: "UNPAID" | "PENDING" | "PAID" | "FAILED" | "EXEMPT" | "VOIDED";
-                            amountMinor: number;
-                            currency: string;
-                            method: ("CASH" | "TRANSFER" | "QRIS" | "CARD" | "OTHER") | null;
-                            exemptionReason: string | null;
-                            capturedAt: string | null;
-                            recordedByUserId: string | null;
-                            metadata?: {
-                                [key: string]: unknown;
-                            };
-                            /** Format: date-time */
-                            createdAt: string;
-                            /** Format: date-time */
-                            updatedAt: string;
-                        };
-                    };
-                };
-                /** @description Error */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/parking-sessions/{sessionId}/payment/exemption": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Grant a fee exemption
-         * @description The reason is mandatory and is written to the audit log.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    sessionId: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: {
-                content: {
-                    "application/json": {
-                        reason: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description Exempted */
-                201: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** Format: uuid */
-                            id: string;
-                            /** Format: uuid */
-                            sessionId: string;
-                            /** Format: uuid */
-                            siteId: string;
-                            /** @enum {string} */
-                            status: "UNPAID" | "PENDING" | "PAID" | "FAILED" | "EXEMPT" | "VOIDED";
-                            amountMinor: number;
-                            currency: string;
-                            method: ("CASH" | "TRANSFER" | "QRIS" | "CARD" | "OTHER") | null;
-                            exemptionReason: string | null;
-                            capturedAt: string | null;
-                            recordedByUserId: string | null;
-                            metadata?: {
-                                [key: string]: unknown;
-                            };
-                            /** Format: date-time */
-                            createdAt: string;
-                            /** Format: date-time */
-                            updatedAt: string;
-                        };
-                    };
-                };
-                /** @description Error */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/payments/{paymentId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Read one payment record */
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    paymentId: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description The payment */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** Format: uuid */
-                            id: string;
-                            /** Format: uuid */
-                            sessionId: string;
-                            /** Format: uuid */
-                            siteId: string;
-                            /** @enum {string} */
-                            status: "UNPAID" | "PENDING" | "PAID" | "FAILED" | "EXEMPT" | "VOIDED";
-                            amountMinor: number;
-                            currency: string;
-                            method: ("CASH" | "TRANSFER" | "QRIS" | "CARD" | "OTHER") | null;
-                            exemptionReason: string | null;
-                            capturedAt: string | null;
-                            recordedByUserId: string | null;
-                            metadata?: {
-                                [key: string]: unknown;
-                            };
-                            /** Format: date-time */
-                            createdAt: string;
-                            /** Format: date-time */
-                            updatedAt: string;
-                        };
-                    };
-                };
-                /** @description Error */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/manual-reviews": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List manual-review cases */
-        get: {
-            parameters: {
-                query?: {
-                    limit?: number;
-                    cursor?: string;
-                    siteId?: string;
-                    status?: "OPEN" | "RESOLVED";
-                };
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description The review cases visible to the actor */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            data: {
-                                /** Format: uuid */
-                                id: string;
-                                /** Format: uuid */
-                                sessionId: string;
-                                /** Format: uuid */
-                                siteId: string;
-                                /** @enum {string} */
-                                status: "OPEN" | "RESOLVED";
-                                reason: string;
-                                resolution: string | null;
-                                /** Format: uuid */
-                                openedByUserId: string;
-                                resolvedByUserId: string | null;
-                                resolvedAt: string | null;
-                                /** Format: date-time */
-                                createdAt: string;
-                                /** Format: date-time */
-                                updatedAt: string;
-                            }[];
-                            page: {
-                                nextCursor: string | null;
-                                hasMore: boolean;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/parking-sessions/{sessionId}/review": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Open a manual-review case for a session
-         * @description Moves the session to MANUAL_REVIEW and records the reason.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    sessionId: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: {
-                content: {
-                    "application/json": {
-                        reason: string;
-                    };
-                };
-            };
-            responses: {
-                /** @description Opened */
-                201: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** Format: uuid */
-                            id: string;
-                            /** Format: uuid */
-                            sessionId: string;
-                            /** Format: uuid */
-                            siteId: string;
-                            /** @enum {string} */
-                            status: "OPEN" | "RESOLVED";
-                            reason: string;
-                            resolution: string | null;
-                            /** Format: uuid */
-                            openedByUserId: string;
-                            resolvedByUserId: string | null;
-                            resolvedAt: string | null;
-                            /** Format: date-time */
-                            createdAt: string;
-                            /** Format: date-time */
-                            updatedAt: string;
-                        };
-                    };
-                };
-                /** @description Error */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/manual-reviews/{reviewId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Read one manual-review case */
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    reviewId: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description The review case */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** Format: uuid */
-                            id: string;
-                            /** Format: uuid */
-                            sessionId: string;
-                            /** Format: uuid */
-                            siteId: string;
-                            /** @enum {string} */
-                            status: "OPEN" | "RESOLVED";
-                            reason: string;
-                            resolution: string | null;
-                            /** Format: uuid */
-                            openedByUserId: string;
-                            resolvedByUserId: string | null;
-                            resolvedAt: string | null;
-                            /** Format: date-time */
-                            createdAt: string;
-                            /** Format: date-time */
-                            updatedAt: string;
-                        };
-                    };
-                };
-                /** @description Error */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/manual-reviews/{reviewId}/resolve": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Resolve a manual-review case
-         * @description The session may resolve to ACTIVE, EXIT_PENDING or COMPLETED. The before and after states are written to the audit log.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    reviewId: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: {
-                content: {
-                    "application/json": {
-                        reason: string;
-                        /** @enum {string} */
-                        resolution: "ACTIVE" | "EXIT_PENDING" | "COMPLETED";
-                    };
-                };
-            };
-            responses: {
-                /** @description Resolved */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            /** Format: uuid */
-                            id: string;
-                            /** Format: uuid */
-                            sessionId: string;
-                            /** Format: uuid */
-                            siteId: string;
-                            /** @enum {string} */
-                            status: "OPEN" | "RESOLVED";
-                            reason: string;
-                            resolution: string | null;
-                            /** Format: uuid */
-                            openedByUserId: string;
-                            resolvedByUserId: string | null;
-                            resolvedAt: string | null;
-                            /** Format: date-time */
-                            createdAt: string;
-                            /** Format: date-time */
-                            updatedAt: string;
-                        };
-                    };
-                };
-                /** @description Error */
-                400: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                403: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                404: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
-                                message: string;
-                                details?: unknown;
-                                requestId: string;
-                            };
-                        };
-                    };
-                };
-                /** @description Error */
-                409: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            error: {
-                                /** @enum {string} */
-                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED";
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
                                 message: string;
                                 details?: unknown;
                                 requestId: string;
@@ -3700,6 +1033,4909 @@ export interface paths {
                             database: "ok" | "unavailable";
                             /** @enum {string} */
                             migrations: "up-to-date" | "pending" | "unknown";
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/members/register": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Register as a member
+         * @description The Figma onboarding in one request: phone, profile, and a new motorcycle or the plate of a motorcycle to share. Creates the member, a PENDING registration and a one-time registration QR, and signs this browser in (tokens in the body and as cookies). There is no password and no PIN. A phone number that is already registered gets MEMBER_PHONE_TAKEN; a plate that is already registered gets MOTORCYCLE_ALREADY_REGISTERED (send `sharePlateId` to share it).
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        phone: string;
+                        fullName: string;
+                        institution: string;
+                        studentId?: string;
+                        motorcycle?: {
+                            plateId: string;
+                            brand: string;
+                            model: string;
+                            colour: string;
+                        };
+                        sharePlateId?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Registered and signed in */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            auth: {
+                                accessToken: string;
+                                refreshToken: string;
+                                expiresIn: number;
+                                user: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    email: string | null;
+                                    displayName: string | null;
+                                    /** @enum {string} */
+                                    role: "super_admin" | "owner" | "guard" | "user";
+                                    /** @enum {string} */
+                                    scopeKind: "platform" | "owned" | "assigned" | "self";
+                                };
+                            };
+                            member: {
+                                /** Format: uuid */
+                                userId: string;
+                                phone: string;
+                                fullName: string;
+                                institution: string;
+                                studentId: string | null;
+                                phoneVerified: boolean;
+                                hasPhoto: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            registration: {
+                                /** Format: uuid */
+                                id: string;
+                                /** @enum {string} */
+                                role: "PRIMARY" | "ADDITIONAL";
+                                /** @enum {string} */
+                                status: "PENDING" | "APPROVED" | "REJECTED" | "REVOKED";
+                                motorcycle: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    plateIdOriginal: string;
+                                    brand: string;
+                                    model: string;
+                                    colour: string;
+                                    hasPhoto: boolean;
+                                };
+                                rejectionReason: string | null;
+                                reviewedAt: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            registrationQr: {
+                                token: string;
+                                /** Format: date-time */
+                                expiresAt: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/members/device-link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start signing in on a new phone
+         * @description Returns a one-time device QR for a guard to scan, and a poll token this browser keeps. The response looks the same whether the phone number is registered or not.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        phone: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Device QR issued */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            deviceQr: {
+                                token: string;
+                                /** Format: date-time */
+                                expiresAt: string;
+                            };
+                            pollToken: string;
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/members/device-link/poll": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Check whether a guard approved this phone
+         * @description Returns PENDING until a guard approves, then APPROVED with the session tokens — exactly once — and sets the cookies. EXPIRED when the device QR ran out.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        pollToken: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description The link state */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @enum {string} */
+                            status: "PENDING" | "APPROVED" | "EXPIRED";
+                            auth: {
+                                accessToken: string;
+                                refreshToken: string;
+                                expiresIn: number;
+                                user: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    email: string | null;
+                                    displayName: string | null;
+                                    /** @enum {string} */
+                                    role: "super_admin" | "owner" | "guard" | "user";
+                                    /** @enum {string} */
+                                    scopeKind: "platform" | "owned" | "assigned" | "self";
+                                };
+                            } | null;
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/members/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The member's home screen
+         * @description Profile, registrations with their status, and the open parking session if any.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The dashboard */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            member: {
+                                /** Format: uuid */
+                                userId: string;
+                                phone: string;
+                                fullName: string;
+                                institution: string;
+                                studentId: string | null;
+                                phoneVerified: boolean;
+                                hasPhoto: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            registrations: {
+                                /** Format: uuid */
+                                id: string;
+                                /** @enum {string} */
+                                role: "PRIMARY" | "ADDITIONAL";
+                                /** @enum {string} */
+                                status: "PENDING" | "APPROVED" | "REJECTED" | "REVOKED";
+                                motorcycle: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    plateIdOriginal: string;
+                                    brand: string;
+                                    model: string;
+                                    colour: string;
+                                    hasPhoto: boolean;
+                                };
+                                rejectionReason: string | null;
+                                reviewedAt: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            }[];
+                            activeSession: {
+                                /** Format: uuid */
+                                id: string;
+                                /** Format: uuid */
+                                siteId: string;
+                                plateIdOriginal: string;
+                                plateIdNormalized: string;
+                                /** @enum {string} */
+                                entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
+                                /** @enum {string} */
+                                status: "PENDING_CLAIM" | "ACTIVE" | "EXIT_PENDING" | "COMPLETED" | "CANCELLED" | "MANUAL_REVIEW";
+                                entryAt: string | null;
+                                exitAt: string | null;
+                                completedByUserId: string | null;
+                                pricingPolicyId: string | null;
+                                pricingPolicyVersion: number | null;
+                                feeAmountMinor: number | null;
+                                feeCurrency: string | null;
+                                metadata?: {
+                                    [key: string]: unknown;
+                                };
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            } | null;
+                        };
+                    };
+                };
+                /** @description Error */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update the member's profile */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        fullName?: string;
+                        institution?: string;
+                        studentId?: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description The updated profile */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            userId: string;
+                            phone: string;
+                            fullName: string;
+                            institution: string;
+                            studentId: string | null;
+                            phoneVerified: boolean;
+                            hasPhoto: boolean;
+                            /** Format: date-time */
+                            createdAt: string;
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        trace?: never;
+    };
+    "/api/v1/members/me/photo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Upload the member's photo
+         * @description `multipart/form-data` with one field, `photo` (JPEG or PNG, at most 5 MB). Replaces the previous photo. The photo is private: only a guard reviewing this member can see it.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The updated profile */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            userId: string;
+                            phone: string;
+                            fullName: string;
+                            institution: string;
+                            studentId: string | null;
+                            phoneVerified: boolean;
+                            hasPhoto: boolean;
+                            /** Format: date-time */
+                            createdAt: string;
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                413: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                415: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/members/me/motorcycles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Register another motorcycle, or share one */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        motorcycle?: {
+                            plateId: string;
+                            brand: string;
+                            model: string;
+                            colour: string;
+                        };
+                        sharePlateId?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description A new PENDING registration */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            registration: {
+                                /** Format: uuid */
+                                id: string;
+                                /** @enum {string} */
+                                role: "PRIMARY" | "ADDITIONAL";
+                                /** @enum {string} */
+                                status: "PENDING" | "APPROVED" | "REJECTED" | "REVOKED";
+                                motorcycle: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    plateIdOriginal: string;
+                                    brand: string;
+                                    model: string;
+                                    colour: string;
+                                    hasPhoto: boolean;
+                                };
+                                rejectionReason: string | null;
+                                reviewedAt: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            registrationQr: {
+                                token: string;
+                                /** Format: date-time */
+                                expiresAt: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/members/me/registrations/{registrationId}/photo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Upload the motorcycle's photo
+         * @description `multipart/form-data` with one field, `photo` (JPEG or PNG, at most 5 MB). Only the member who registered the motorcycle may set its photo.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    registrationId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Saved */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            role: "PRIMARY" | "ADDITIONAL";
+                            /** @enum {string} */
+                            status: "PENDING" | "APPROVED" | "REJECTED" | "REVOKED";
+                            motorcycle: {
+                                /** Format: uuid */
+                                id: string;
+                                plateIdOriginal: string;
+                                brand: string;
+                                model: string;
+                                colour: string;
+                                hasPhoto: boolean;
+                            };
+                            rejectionReason: string | null;
+                            reviewedAt: string | null;
+                            /** Format: date-time */
+                            createdAt: string;
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                413: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                415: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/members/me/registrations/{registrationId}/qr": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Get a new registration QR
+         * @description For a PENDING registration whose QR expired. The previous QR stops working.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    registrationId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description A new QR */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            registration: {
+                                /** Format: uuid */
+                                id: string;
+                                /** @enum {string} */
+                                role: "PRIMARY" | "ADDITIONAL";
+                                /** @enum {string} */
+                                status: "PENDING" | "APPROVED" | "REJECTED" | "REVOKED";
+                                motorcycle: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    plateIdOriginal: string;
+                                    brand: string;
+                                    model: string;
+                                    colour: string;
+                                    hasPhoto: boolean;
+                                };
+                                rejectionReason: string | null;
+                                reviewedAt: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            registrationQr: {
+                                token: string;
+                                /** Format: date-time */
+                                expiresAt: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/members/me/smartpass": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Show the member's SmartPass
+         * @description One SmartPass per APPROVED motorcycle. The QR stays the same until the member changes it.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The SmartPasses */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** Format: uuid */
+                                registrationId: string;
+                                motorcycle: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    plateIdOriginal: string;
+                                    brand: string;
+                                    model: string;
+                                    colour: string;
+                                    hasPhoto: boolean;
+                                };
+                                qrPayload: string;
+                                /** Format: date-time */
+                                issuedAt: string;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Error */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/members/me/smartpass/{registrationId}/change": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Change the SmartPass QR
+         * @description Issues a new SmartPass QR; the old one stops working at once.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    registrationId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The new SmartPass */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            registrationId: string;
+                            motorcycle: {
+                                /** Format: uuid */
+                                id: string;
+                                plateIdOriginal: string;
+                                brand: string;
+                                model: string;
+                                colour: string;
+                                hasPhoto: boolean;
+                            };
+                            qrPayload: string;
+                            /** Format: date-time */
+                            issuedAt: string;
+                        };
+                    };
+                };
+                /** @description Error */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/members/me/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The member's parking history */
+        get: {
+            parameters: {
+                query?: {
+                    limit?: number;
+                    cursor?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The member's sessions, newest first */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** Format: uuid */
+                                id: string;
+                                /** Format: uuid */
+                                siteId: string;
+                                plateIdOriginal: string;
+                                plateIdNormalized: string;
+                                /** @enum {string} */
+                                entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
+                                /** @enum {string} */
+                                status: "PENDING_CLAIM" | "ACTIVE" | "EXIT_PENDING" | "COMPLETED" | "CANCELLED" | "MANUAL_REVIEW";
+                                entryAt: string | null;
+                                exitAt: string | null;
+                                completedByUserId: string | null;
+                                pricingPolicyId: string | null;
+                                pricingPolicyVersion: number | null;
+                                feeAmountMinor: number | null;
+                                feeCurrency: string | null;
+                                metadata?: {
+                                    [key: string]: unknown;
+                                };
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            }[];
+                            page: {
+                                nextCursor: string | null;
+                                hasMore: boolean;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/members/me/sessions/{sessionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One of the member's parking sessions */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    sessionId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The session */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uuid */
+                            siteId: string;
+                            plateIdOriginal: string;
+                            plateIdNormalized: string;
+                            /** @enum {string} */
+                            entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
+                            /** @enum {string} */
+                            status: "PENDING_CLAIM" | "ACTIVE" | "EXIT_PENDING" | "COMPLETED" | "CANCELLED" | "MANUAL_REVIEW";
+                            entryAt: string | null;
+                            exitAt: string | null;
+                            completedByUserId: string | null;
+                            pricingPolicyId: string | null;
+                            pricingPolicyVersion: number | null;
+                            feeAmountMinor: number | null;
+                            feeCurrency: string | null;
+                            metadata?: {
+                                [key: string]: unknown;
+                            };
+                            /** Format: date-time */
+                            createdAt: string;
+                            /** Format: date-time */
+                            updatedAt: string;
+                        };
+                    };
+                };
+                /** @description Error */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/members/me/sessions/{sessionId}/fee": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The fee for an open session, right now */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    sessionId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The fee */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            sessionId: string;
+                            amountMinor: number;
+                            currency: string;
+                            durationMinutes: number;
+                            pricingPolicyVersion: number | null;
+                            /** Format: date-time */
+                            quotedAt: string;
+                        };
+                    };
+                };
+                /** @description Error */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/members/me/sessions/{sessionId}/pay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Pay the parking fee by KHQR
+         * @description Creates a KHQR payment intent for the current fee. Asking again while one is pending returns the same intent.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    sessionId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The KHQR to scan */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            paymentId: string;
+                            provider: string;
+                            khqrString: string;
+                            amountMinor: number;
+                            currency: string;
+                            /** Format: date-time */
+                            expiresAt: string;
+                        };
+                    };
+                };
+                /** @description Error */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/members/me/payments/{paymentId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The state of a payment */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    paymentId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The payment */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            paymentId: string;
+                            /** @enum {string} */
+                            status: "UNPAID" | "PENDING" | "PAID" | "FAILED" | "EXEMPT" | "VOIDED";
+                            amountMinor: number;
+                            currency: string;
+                            paidAt: string | null;
+                        };
+                    };
+                };
+                /** @description Error */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/members/me/sessions/{sessionId}/exit-pass": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Get the exit pass
+         * @description Only after the payment is PAID. Asking again issues a new pass and the previous one stops working.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    sessionId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The exit pass */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            sessionId: string;
+                            pass: {
+                                token: string;
+                                /** Format: date-time */
+                                expiresAt: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/registrations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The registration requests list
+         * @description PENDING requests by default, oldest first. `search` matches a name or a plate.
+         */
+        get: {
+            parameters: {
+                query: {
+                    siteId: string;
+                    status?: "PENDING" | "APPROVED" | "REJECTED" | "REVOKED";
+                    search?: string;
+                    limit?: number;
+                    cursor?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The requests */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                /** Format: uuid */
+                                id: string;
+                                /** @enum {string} */
+                                role: "PRIMARY" | "ADDITIONAL";
+                                /** @enum {string} */
+                                status: "PENDING" | "APPROVED" | "REJECTED" | "REVOKED";
+                                member: {
+                                    /** Format: uuid */
+                                    userId: string;
+                                    phone: string;
+                                    fullName: string;
+                                    institution: string;
+                                    studentId: string | null;
+                                    phoneVerified: boolean;
+                                    hasPhoto: boolean;
+                                    /** Format: date-time */
+                                    createdAt: string;
+                                };
+                                motorcycle: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    plateIdOriginal: string;
+                                    brand: string;
+                                    model: string;
+                                    colour: string;
+                                    hasPhoto: boolean;
+                                };
+                                /** Format: date-time */
+                                submittedAt: string;
+                            }[];
+                            page: {
+                                nextCursor: string | null;
+                                hasMore: boolean;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/registrations/scan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Scan a member's registration QR
+         * @description Opens the request the QR belongs to. SCAN_QR_INVALID or SCAN_QR_EXPIRED otherwise.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        siteId: string;
+                        qrToken: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description The request */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            role: "PRIMARY" | "ADDITIONAL";
+                            /** @enum {string} */
+                            status: "PENDING" | "APPROVED" | "REJECTED" | "REVOKED";
+                            member: {
+                                /** Format: uuid */
+                                userId: string;
+                                phone: string;
+                                fullName: string;
+                                institution: string;
+                                studentId: string | null;
+                                phoneVerified: boolean;
+                                hasPhoto: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            motorcycle: {
+                                /** Format: uuid */
+                                id: string;
+                                plateIdOriginal: string;
+                                brand: string;
+                                model: string;
+                                colour: string;
+                                hasPhoto: boolean;
+                            };
+                            /** Format: date-time */
+                            submittedAt: string;
+                        };
+                    };
+                };
+                /** @description Error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                410: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/registrations/{registrationId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One registration request */
+        get: {
+            parameters: {
+                query: {
+                    siteId: string;
+                };
+                header?: never;
+                path: {
+                    registrationId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The request */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            role: "PRIMARY" | "ADDITIONAL";
+                            /** @enum {string} */
+                            status: "PENDING" | "APPROVED" | "REJECTED" | "REVOKED";
+                            member: {
+                                /** Format: uuid */
+                                userId: string;
+                                phone: string;
+                                fullName: string;
+                                institution: string;
+                                studentId: string | null;
+                                phoneVerified: boolean;
+                                hasPhoto: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            motorcycle: {
+                                /** Format: uuid */
+                                id: string;
+                                plateIdOriginal: string;
+                                brand: string;
+                                model: string;
+                                colour: string;
+                                hasPhoto: boolean;
+                            };
+                            /** Format: date-time */
+                            submittedAt: string;
+                        };
+                    };
+                };
+                /** @description Error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/registrations/{registrationId}/photos/{kind}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A photo for the review: the rider or the motorcycle
+         * @description Returns the image (`image/jpeg` or `image/png`). Never cached by a shared cache.
+         */
+        get: {
+            parameters: {
+                query: {
+                    siteId: string;
+                };
+                header?: never;
+                path: {
+                    registrationId: string;
+                    kind: "rider" | "motorcycle";
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The image */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/registrations/{registrationId}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve a registration
+         * @description Every checklist item must be ticked. The member's SmartPass works at every site from now on.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    registrationId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        siteId: string;
+                        checklist: {
+                            /** @constant */
+                            riderMatchesPhoto: true;
+                            /** @constant */
+                            motorcycleMatchesPhoto: true;
+                            /** @constant */
+                            plateMatches: true;
+                        };
+                        note?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Approved */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            role: "PRIMARY" | "ADDITIONAL";
+                            /** @enum {string} */
+                            status: "PENDING" | "APPROVED" | "REJECTED" | "REVOKED";
+                            member: {
+                                /** Format: uuid */
+                                userId: string;
+                                phone: string;
+                                fullName: string;
+                                institution: string;
+                                studentId: string | null;
+                                phoneVerified: boolean;
+                                hasPhoto: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            motorcycle: {
+                                /** Format: uuid */
+                                id: string;
+                                plateIdOriginal: string;
+                                brand: string;
+                                model: string;
+                                colour: string;
+                                hasPhoto: boolean;
+                            };
+                            /** Format: date-time */
+                            submittedAt: string;
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/registrations/{registrationId}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reject a registration
+         * @description A reason is required; the member sees it.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    registrationId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        siteId: string;
+                        reason: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Rejected */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            role: "PRIMARY" | "ADDITIONAL";
+                            /** @enum {string} */
+                            status: "PENDING" | "APPROVED" | "REJECTED" | "REVOKED";
+                            member: {
+                                /** Format: uuid */
+                                userId: string;
+                                phone: string;
+                                fullName: string;
+                                institution: string;
+                                studentId: string | null;
+                                phoneVerified: boolean;
+                                hasPhoto: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            motorcycle: {
+                                /** Format: uuid */
+                                id: string;
+                                plateIdOriginal: string;
+                                brand: string;
+                                model: string;
+                                colour: string;
+                                hasPhoto: boolean;
+                            };
+                            /** Format: date-time */
+                            submittedAt: string;
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/guard/device-links/scan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Scan a member's new-phone QR
+         * @description Shows the member's verified profile and motorcycles so the guard can check them.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        siteId: string;
+                        qrToken: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description The member to check */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            deviceLinkId: string;
+                            member: {
+                                /** Format: uuid */
+                                userId: string;
+                                phone: string;
+                                fullName: string;
+                                institution: string;
+                                studentId: string | null;
+                                phoneVerified: boolean;
+                                hasPhoto: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                            };
+                            motorcycles: {
+                                /** Format: uuid */
+                                id: string;
+                                plateIdOriginal: string;
+                                brand: string;
+                                model: string;
+                                colour: string;
+                                hasPhoto: boolean;
+                            }[];
+                            /** Format: date-time */
+                            expiresAt: string;
+                        };
+                    };
+                };
+                /** @description Error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                410: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/guard/device-links/{deviceLinkId}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve a member's new phone
+         * @description The new phone's next poll receives the session tokens. Optionally signs the member out of every other browser (a lost phone).
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    deviceLinkId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        siteId: string;
+                        /** @default false */
+                        revokeOtherSessions?: boolean;
+                    };
+                };
+            };
+            responses: {
+                /** @description Approved */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                410: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gate/entry/scan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Scan a rider's QR at the entrance
+         * @description A member's SmartPass opens the session at once (ACTIVE). A guest's entry QR returns the pending session for the guard to compare the plate and confirm. Refusals: SCAN_QR_INVALID, SCAN_QR_EXPIRED, SCAN_ALREADY_CHECKED_IN, SCAN_MOTORCYCLE_NOT_VERIFIED, SCAN_RIDER_NOT_AUTHORIZED.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        siteId: string;
+                        qrPayload: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description The scan result */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** @constant */
+                            kind: "SMARTPASS";
+                            session: {
+                                /** Format: uuid */
+                                id: string;
+                                /** Format: uuid */
+                                siteId: string;
+                                plateIdOriginal: string;
+                                plateIdNormalized: string;
+                                /** @enum {string} */
+                                entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
+                                /** @enum {string} */
+                                status: "PENDING_CLAIM" | "ACTIVE" | "EXIT_PENDING" | "COMPLETED" | "CANCELLED" | "MANUAL_REVIEW";
+                                entryAt: string | null;
+                                exitAt: string | null;
+                                completedByUserId: string | null;
+                                pricingPolicyId: string | null;
+                                pricingPolicyVersion: number | null;
+                                feeAmountMinor: number | null;
+                                feeCurrency: string | null;
+                                metadata?: {
+                                    [key: string]: unknown;
+                                };
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            };
+                            rider: {
+                                /** @enum {string} */
+                                kind: "MEMBER" | "GUEST";
+                                fullName: string | null;
+                                hasPhoto: boolean;
+                            };
+                            motorcycle: {
+                                /** Format: uuid */
+                                id: string;
+                                plateIdOriginal: string;
+                                brand: string;
+                                model: string;
+                                colour: string;
+                                hasPhoto: boolean;
+                            };
+                        } | {
+                            /** @constant */
+                            kind: "GUEST";
+                            session: {
+                                /** Format: uuid */
+                                id: string;
+                                /** Format: uuid */
+                                siteId: string;
+                                plateIdOriginal: string;
+                                plateIdNormalized: string;
+                                /** @enum {string} */
+                                entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
+                                /** @enum {string} */
+                                status: "PENDING_CLAIM" | "ACTIVE" | "EXIT_PENDING" | "COMPLETED" | "CANCELLED" | "MANUAL_REVIEW";
+                                entryAt: string | null;
+                                exitAt: string | null;
+                                completedByUserId: string | null;
+                                pricingPolicyId: string | null;
+                                pricingPolicyVersion: number | null;
+                                feeAmountMinor: number | null;
+                                feeCurrency: string | null;
+                                metadata?: {
+                                    [key: string]: unknown;
+                                };
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            };
+                            rider: {
+                                /** @enum {string} */
+                                kind: "MEMBER" | "GUEST";
+                                fullName: string | null;
+                                hasPhoto: boolean;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                410: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gate/entry/guest/{sessionId}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Check in a guest
+         * @description The guard compared the plate. The session becomes ACTIVE and the fee clock starts.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    sessionId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        plateMatches: true;
+                    };
+                };
+            };
+            responses: {
+                /** @description Checked in */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uuid */
+                            siteId: string;
+                            plateIdOriginal: string;
+                            plateIdNormalized: string;
+                            /** @enum {string} */
+                            entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
+                            /** @enum {string} */
+                            status: "PENDING_CLAIM" | "ACTIVE" | "EXIT_PENDING" | "COMPLETED" | "CANCELLED" | "MANUAL_REVIEW";
+                            entryAt: string | null;
+                            exitAt: string | null;
+                            completedByUserId: string | null;
+                            pricingPolicyId: string | null;
+                            pricingPolicyVersion: number | null;
+                            feeAmountMinor: number | null;
+                            feeCurrency: string | null;
+                            metadata?: {
+                                [key: string]: unknown;
+                            };
+                            /** Format: date-time */
+                            createdAt: string;
+                            /** Format: date-time */
+                            updatedAt: string;
+                        };
+                    };
+                };
+                /** @description Error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gate/exit/scan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Scan a rider's exit pass
+         * @description Shows the rider, the motorcycle, the duration, the fee and the payment status. Refusals: SCAN_QR_INVALID, SCAN_QR_EXPIRED, SCAN_ALREADY_CHECKED_OUT, SCAN_UNPAID_FEE, SCAN_EXIT_PASS_LOST.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        siteId: string;
+                        qrPayload: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description What to check */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            session: {
+                                /** Format: uuid */
+                                id: string;
+                                /** Format: uuid */
+                                siteId: string;
+                                plateIdOriginal: string;
+                                plateIdNormalized: string;
+                                /** @enum {string} */
+                                entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
+                                /** @enum {string} */
+                                status: "PENDING_CLAIM" | "ACTIVE" | "EXIT_PENDING" | "COMPLETED" | "CANCELLED" | "MANUAL_REVIEW";
+                                entryAt: string | null;
+                                exitAt: string | null;
+                                completedByUserId: string | null;
+                                pricingPolicyId: string | null;
+                                pricingPolicyVersion: number | null;
+                                feeAmountMinor: number | null;
+                                feeCurrency: string | null;
+                                metadata?: {
+                                    [key: string]: unknown;
+                                };
+                                /** Format: date-time */
+                                createdAt: string;
+                                /** Format: date-time */
+                                updatedAt: string;
+                            };
+                            rider: {
+                                /** @enum {string} */
+                                kind: "MEMBER" | "GUEST";
+                                fullName: string | null;
+                                hasPhoto: boolean;
+                            };
+                            motorcycle: {
+                                /** Format: uuid */
+                                id: string;
+                                plateIdOriginal: string;
+                                brand: string;
+                                model: string;
+                                colour: string;
+                                hasPhoto: boolean;
+                            } | null;
+                            durationMinutes: number;
+                            fee: {
+                                amountMinor: number;
+                                currency: string;
+                            };
+                            /** @enum {string} */
+                            paymentStatus: "UNPAID" | "PENDING" | "PAID" | "FAILED" | "EXEMPT" | "VOIDED";
+                            /** Format: uuid */
+                            exitPassId: string;
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                410: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gate/exit/{sessionId}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve the exit
+         * @description In one transaction: ACTIVE → EXIT_PENDING → COMPLETED, the fee snapshot, and the exit pass is used up. A second approval with the same pass gets SCAN_ALREADY_CHECKED_OUT. When the motorcycle does not match, the guard does not approve and calls a supervisor (manual review is planned after the MVP).
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    sessionId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        exitPassId: string;
+                        note?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description The completed session */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uuid */
+                            siteId: string;
+                            plateIdOriginal: string;
+                            plateIdNormalized: string;
+                            /** @enum {string} */
+                            entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
+                            /** @enum {string} */
+                            status: "PENDING_CLAIM" | "ACTIVE" | "EXIT_PENDING" | "COMPLETED" | "CANCELLED" | "MANUAL_REVIEW";
+                            entryAt: string | null;
+                            exitAt: string | null;
+                            completedByUserId: string | null;
+                            pricingPolicyId: string | null;
+                            pricingPolicyVersion: number | null;
+                            feeAmountMinor: number | null;
+                            feeCurrency: string | null;
+                            metadata?: {
+                                [key: string]: unknown;
+                            };
+                            /** Format: date-time */
+                            createdAt: string;
+                            /** Format: date-time */
+                            updatedAt: string;
+                        };
+                    };
+                };
+                /** @description Error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/gate/today": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Today at a site (the guard dashboard)
+         * @description Entries and exits today in the site's time zone, motorcycles inside now, guests waiting at the gate, member registrations waiting for a guard, and the latest activity.
+         */
+        get: {
+            parameters: {
+                query: {
+                    siteId: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Today at the site */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            siteId: string;
+                            date: string;
+                            entries: number;
+                            exits: number;
+                            parked: number;
+                            waitingGuests: number;
+                            pendingRegistrations: number;
+                            recent: {
+                                /** @enum {string} */
+                                kind: "ENTRY" | "EXIT";
+                                /** Format: date-time */
+                                at: string;
+                                plateIdOriginal: string;
+                                /** @enum {string} */
+                                entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
+                                riderName: string | null;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/guest/entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Park as a guest
+         * @description The guest typed their plate on the poster page. Creates the session (waiting for the guard's check-in) and returns the entry QR, the guest credential and the recovery code — each once.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        siteCode: string;
+                        plateId: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description The entry QR and credential */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            session: {
+                                /** Format: uuid */
+                                sessionId: string;
+                                siteName: string;
+                                plateIdOriginal: string;
+                                /** @enum {string} */
+                                status: "PENDING_CLAIM" | "ACTIVE" | "EXIT_PENDING" | "COMPLETED" | "CANCELLED" | "MANUAL_REVIEW";
+                                entryAt: string | null;
+                                feeSoFar: {
+                                    amountMinor: number;
+                                    currency: string;
+                                } | null;
+                                paymentStatus: ("UNPAID" | "PENDING" | "PAID" | "FAILED" | "EXEMPT" | "VOIDED") | null;
+                                recoveryCode: string;
+                            };
+                            entryQr: {
+                                token: string;
+                                /** Format: date-time */
+                                expiresAt: string;
+                            };
+                            guestCredential: string;
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/guest/session": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * The guest's parking
+         * @description Status, entry time, fee so far and payment status.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        credential: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description The guest's parking */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            sessionId: string;
+                            siteName: string;
+                            plateIdOriginal: string;
+                            /** @enum {string} */
+                            status: "PENDING_CLAIM" | "ACTIVE" | "EXIT_PENDING" | "COMPLETED" | "CANCELLED" | "MANUAL_REVIEW";
+                            entryAt: string | null;
+                            feeSoFar: {
+                                amountMinor: number;
+                                currency: string;
+                            } | null;
+                            paymentStatus: ("UNPAID" | "PENDING" | "PAID" | "FAILED" | "EXEMPT" | "VOIDED") | null;
+                            recoveryCode: string;
+                        };
+                    };
+                };
+                /** @description Error */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/guest/entries/qr": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Get a new entry QR
+         * @description For a guest not yet checked in whose entry QR expired. The old QR stops working.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        credential: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description A new entry QR */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            entryQr: {
+                                token: string;
+                                /** Format: date-time */
+                                expiresAt: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/guest/recover": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Recover a guest's parking
+         * @description The plate and the recovery code issue a new credential for the open session; the old credential stops working. Strictly rate-limited.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        siteCode: string;
+                        plateId: string;
+                        recoveryCode: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description A new credential */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            session: {
+                                /** Format: uuid */
+                                sessionId: string;
+                                siteName: string;
+                                plateIdOriginal: string;
+                                /** @enum {string} */
+                                status: "PENDING_CLAIM" | "ACTIVE" | "EXIT_PENDING" | "COMPLETED" | "CANCELLED" | "MANUAL_REVIEW";
+                                entryAt: string | null;
+                                feeSoFar: {
+                                    amountMinor: number;
+                                    currency: string;
+                                } | null;
+                                paymentStatus: ("UNPAID" | "PENDING" | "PAID" | "FAILED" | "EXEMPT" | "VOIDED") | null;
+                                recoveryCode: string;
+                            };
+                            guestCredential: string;
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/guest/fee": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** The guest's fee, right now */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        credential: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description The fee */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            sessionId: string;
+                            amountMinor: number;
+                            currency: string;
+                            durationMinutes: number;
+                            pricingPolicyVersion: number | null;
+                            /** Format: date-time */
+                            quotedAt: string;
+                        };
+                    };
+                };
+                /** @description Error */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/guest/pay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Pay the guest's fee by KHQR
+         * @description Asking again while a payment is pending returns the same intent.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        credential: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description The KHQR to scan */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            paymentId: string;
+                            provider: string;
+                            khqrString: string;
+                            amountMinor: number;
+                            currency: string;
+                            /** Format: date-time */
+                            expiresAt: string;
+                        };
+                    };
+                };
+                /** @description Error */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                502: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/guest/payment-status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** The state of the guest's payment */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        credential: string;
+                        /** Format: uuid */
+                        paymentId: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description The payment */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            paymentId: string;
+                            /** @enum {string} */
+                            status: "UNPAID" | "PENDING" | "PAID" | "FAILED" | "EXEMPT" | "VOIDED";
+                            amountMinor: number;
+                            currency: string;
+                            paidAt: string | null;
+                        };
+                    };
+                };
+                /** @description Error */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/guest/exit-pass": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Get the guest's exit pass
+         * @description Only after the payment is PAID. Asking again issues a new pass and the previous one stops working.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        credential: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description The exit pass */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            sessionId: string;
+                            pass: {
+                                token: string;
+                                /** Format: date-time */
+                                expiresAt: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/sites/{siteCode}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A site's name and price, for the poster and wall pages */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    siteCode: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The site */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            code: string;
+                            name: string;
+                            currency: string;
+                            priceSummary: string;
+                            /** @enum {string} */
+                            status: "active" | "deactivated";
+                        };
+                    };
+                };
+                /** @description Error */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/payments/test-bank/{paymentId}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Test bank: confirm or fail a payment
+         * @description Development and demo only. Behaves like the bank's callback: PAID settles the payment and lets the rider get the exit pass; FAILED marks it failed. Applying the same result twice changes nothing.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    paymentId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        result: "PAID" | "FAILED";
+                    };
+                };
+            };
+            responses: {
+                /** @description The payment */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            paymentId: string;
+                            /** @enum {string} */
+                            status: "UNPAID" | "PENDING" | "PAID" | "FAILED" | "EXEMPT" | "VOIDED";
+                            amountMinor: number;
+                            currency: string;
+                            paidAt: string | null;
+                        };
+                    };
+                };
+                /** @description Error */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                429: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/revenue": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The revenue panel
+         * @description Collected, exempt and voided money and failed payments, per currency, site, owner and day. The period defaults to the last 30 days and is at most 366 days.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    from?: string;
+                    to?: string;
+                    siteId?: string | string[];
+                    ownerId?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The revenue */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: date-time */
+                            from: string;
+                            /** Format: date-time */
+                            to: string;
+                            totals: {
+                                currency: string;
+                                collectedMinor: number;
+                                exemptMinor: number;
+                                voidedMinor: number;
+                                failedCount: number;
+                                uncollectedMinor: number;
+                                uncollectedSessionCount: number;
+                                exemptRatio: number;
+                                voidedRatio: number;
+                                uncapturedPaymentCount: number;
+                                uncapturedMinor: number;
+                            }[];
+                            bySite: {
+                                /** Format: uuid */
+                                siteId: string;
+                                siteName: string;
+                                /** Format: uuid */
+                                ownerId: string;
+                                ownerName: string;
+                                currency: string;
+                                collectedMinor: number;
+                                exemptMinor: number;
+                                voidedMinor: number;
+                                failedCount: number;
+                                uncollectedMinor: number;
+                                uncollectedSessionCount: number;
+                            }[];
+                            byOwner: {
+                                /** Format: uuid */
+                                ownerId: string;
+                                ownerName: string;
+                                siteCount: number;
+                                currency: string;
+                                collectedMinor: number;
+                                exemptMinor: number;
+                                voidedMinor: number;
+                                failedCount: number;
+                                uncollectedMinor: number;
+                                uncollectedSessionCount: number;
+                            }[];
+                            timeSeries: {
+                                period: string;
+                                currency: string;
+                                collectedMinor: number;
+                                exemptMinor: number;
+                                voidedMinor: number;
+                                failedCount: number;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/adoption": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The adoption panel
+         * @description Members, distinct plates, the entry → check-in → exit funnel, repeat use, entry methods, per site and over time. Aggregates only: no plate is returned.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    from?: string;
+                    to?: string;
+                    siteId?: string | string[];
+                    ownerId?: string;
+                    granularity?: "day" | "week" | "month";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The adoption figures */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: date-time */
+                            from: string;
+                            /** Format: date-time */
+                            to: string;
+                            registeredUserCount: number;
+                            distinctGuestCount: number;
+                            activeUserCount: number;
+                            funnel: {
+                                sessionsCreated: number;
+                                sessionsCheckedIn: number;
+                                sessionsCompleted: number;
+                                checkInRate: number;
+                                completionRate: number;
+                            };
+                            repeatRate: number;
+                            repeatPlateCount: number;
+                            byEntryMethod: {
+                                smartPass: number;
+                                guestQr: number;
+                                guardManual: number;
+                            };
+                            registrations: {
+                                approved: number;
+                                pending: number;
+                                rejected: number;
+                            };
+                            bySite: {
+                                /** Format: uuid */
+                                siteId: string;
+                                siteName: string;
+                                /** Format: uuid */
+                                ownerId: string;
+                                ownerName: string;
+                                sessionsCreated: number;
+                                sessionsCompleted: number;
+                                distinctPlates: number;
+                                smartPassSessions: number;
+                                guestSessions: number;
+                            }[];
+                            trend: {
+                                period: string;
+                                sessions: number;
+                                sessionsCompleted: number;
+                                distinctPlates: number;
+                            }[];
+                            /** @enum {string} */
+                            digestContinuity: "intact" | "broken";
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/sites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every site on the platform */
+        get: {
+            parameters: {
+                query?: {
+                    limit?: number;
+                    cursor?: string;
+                    status?: "active" | "deactivated";
+                    ownerId?: string;
+                    search?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The sites */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            sites: {
+                                /** Format: uuid */
+                                id: string;
+                                name: string;
+                                code: string;
+                                /** @enum {string} */
+                                status: "active" | "deactivated";
+                                currency: string;
+                                timeZone: string;
+                                owner: {
+                                    /** Format: uuid */
+                                    id: string;
+                                    displayName: string;
+                                    email: string | null;
+                                };
+                                activeSessionCount: number;
+                                /** Format: date-time */
+                                createdAt: string;
+                            }[];
+                            page: {
+                                nextCursor: string | null;
+                                hasMore: boolean;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/owners": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every parking owner */
+        get: {
+            parameters: {
+                query?: {
+                    limit?: number;
+                    cursor?: string;
+                    status?: "active" | "suspended";
+                    search?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The owners */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            owners: {
+                                /** Format: uuid */
+                                id: string;
+                                /** Format: uuid */
+                                userId: string;
+                                email: string | null;
+                                displayName: string | null;
+                                siteCount: number;
+                                suspended: boolean;
+                                /** Format: date-time */
+                                createdAt: string;
+                            }[];
+                            page: {
+                                nextCursor: string | null;
+                                hasMore: boolean;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/audit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The audit log
+         * @description Newest first; the last 7 days by default.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    limit?: number;
+                    cursor?: string;
+                    from?: string;
+                    to?: string;
+                    action?: string;
+                    outcome?: "SUCCESS" | "FAILURE" | "DENIED";
+                    actorUserId?: string;
+                    siteId?: string;
+                    targetType?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The entries */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            entries: {
+                                /** Format: uuid */
+                                id: string;
+                                action: string;
+                                /** @enum {string} */
+                                outcome: "SUCCESS" | "FAILURE" | "DENIED";
+                                actorUserId: string | null;
+                                actorRole: string | null;
+                                siteId: string | null;
+                                targetType: string | null;
+                                targetId: string | null;
+                                scopeKind: string | null;
+                                reason: string | null;
+                                ipAddress: string | null;
+                                userAgent: string | null;
+                                requestId: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            }[];
+                            page: {
+                                nextCursor: string | null;
+                                hasMore: boolean;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
+                        };
+                    };
+                };
+                /** @description Error */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: {
+                                /** @enum {string} */
+                                code: "VALIDATION_FAILED" | "NOT_FOUND" | "CONFLICT" | "INTERNAL_ERROR" | "RATE_LIMITED" | "SERVICE_UNAVAILABLE" | "AUTH_INVALID_CREDENTIALS" | "AUTH_ACCOUNT_SUSPENDED" | "AUTH_TOKEN_EXPIRED" | "AUTH_TOKEN_INVALID" | "AUTH_REFRESH_REPLAYED" | "AUTH_REAUTH_REQUIRED" | "AUTH_CSRF_INVALID" | "AUTH_UNAUTHENTICATED" | "AUTHZ_PERMISSION_DENIED" | "AUTHZ_SCOPE_DENIED" | "PARK_SESSION_NOT_FOUND" | "PARK_INVALID_TRANSITION" | "PARK_DUPLICATE_ACTIVE_SESSION" | "PARK_PLATE_INVALID" | "CLAIM_NOT_FOUND" | "CLAIM_ALREADY_CLAIMED" | "CLAIM_EXPIRED" | "CLAIM_CLAIM_REVOKED" | "TICKET_NOT_FOUND" | "TICKET_REVOKED" | "TICKET_EXPIRED" | "EXIT_NOT_ACTIVE" | "EXIT_ALREADY_COMPLETED" | "EXIT_PAYMENT_PENDING" | "EXIT_MANUAL_REVIEW_REQUIRED" | "EXIT_PLATE_MISMATCH" | "PAYMENT_NOT_FOUND" | "PAYMENT_INVALID_AMOUNT" | "PAYMENT_ALREADY_SETTLED" | "REVIEW_NOT_FOUND" | "REVIEW_ALREADY_RESOLVED" | "SCAN_QR_INVALID" | "SCAN_QR_EXPIRED" | "SCAN_ALREADY_CHECKED_IN" | "SCAN_ALREADY_CHECKED_OUT" | "SCAN_MOTORCYCLE_NOT_VERIFIED" | "SCAN_UNPAID_FEE" | "SCAN_MOTORCYCLE_MISMATCH" | "SCAN_RIDER_NOT_AUTHORIZED" | "SCAN_EXIT_PASS_LOST" | "MEMBER_PHONE_TAKEN" | "MOTORCYCLE_ALREADY_REGISTERED" | "MOTORCYCLE_NOT_FOUND" | "REGISTRATION_NOT_FOUND" | "REGISTRATION_ALREADY_REVIEWED" | "UPLOAD_INVALID_IMAGE" | "GUEST_CREDENTIAL_INVALID" | "PAYMENT_PROVIDER_FAILED";
+                                message: string;
+                                details?: unknown;
+                                requestId: string;
+                            };
                         };
                     };
                 };

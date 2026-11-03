@@ -26,8 +26,14 @@ import {
 // Site
 // ---------------------------------------------------------------------------
 
-/** The lifecycle status of a parking site. */
-export const SiteStatusSchema = z.enum(["ACTIVE", "INACTIVE", "DEACTIVATED"]);
+/**
+ * The lifecycle status of a parking site.
+ *
+ * Matches the `SiteStatus` enum in the database (`specs/data/schema.md` §3.4)
+ * and the admin contract (`docs/admin-api-contract.md` §4). A site is never
+ * deleted, only deactivated.
+ */
+export const SiteStatusSchema = z.enum(["active", "deactivated"]);
 export type SiteStatus = z.infer<typeof SiteStatusSchema>;
 
 /** The status of a parking site within the platform. */
@@ -107,12 +113,21 @@ export type ReviewStatus = z.infer<typeof ReviewStatusSchema>;
 export const SiteRoleSchema = z.enum(["guard", "manager"]);
 export type SiteRole = z.infer<typeof SiteRoleSchema>;
 
+/**
+ * How a session was opened (ADR-014): a member's SmartPass, a guest's entry
+ * QR, or the guard typing the plate (the Day 6 path and the no-phone
+ * fallback).
+ */
+export const SessionEntryMethodSchema = z.enum(["SMARTPASS", "GUEST_QR", "GUARD_MANUAL"]);
+export type SessionEntryMethod = z.infer<typeof SessionEntryMethodSchema>;
+
 /** A parking session. */
 export const ParkingSessionSchema = z.object({
   id: UuidSchema,
   siteId: UuidSchema,
   plateIdOriginal: PlateIdSchema,
   plateIdNormalized: PlateIdSchema,
+  entryMethod: SessionEntryMethodSchema,
   status: SessionStatusSchema,
   entryAt: IsoDateTimeSchema.nullable(),
   exitAt: IsoDateTimeSchema.nullable(),

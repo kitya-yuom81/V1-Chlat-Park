@@ -22,7 +22,7 @@ const LOCALE_LABEL_KEYS = {
  * A visitor who lands on `/en` has to be able to reach the Khmer page, so
  * the switch sits in the header of every page. It is a **client component**
  * because the current path is only known in the browser: the switch has to
- * keep it, so `/en/ticket/claim` links to `/km/ticket/claim` and not to the
+ * keep it, so `/en/me/pass` links to `/km/me/pass` and not to the
  * locale root.
  *
  * `usePathname` is next-intl's, not Next's: it returns the path **without**

@@ -1,29 +1,29 @@
 # Authorization (RBAC) — Tasks
 
-**Status:** In progress
+**Status:** In progress — Phase A is done (the tables in the Day 2 migration), and the MVP check path is done (T-B2–T-B5, Day 5); see `design.md` §8
 **Requirement IDs:** RBAC-001 … RBAC-016
 
 ---
 
 ## Phase A — Catalogue and models
 
-- [ ] **T-A1 — Permission catalogue in `@chlat/contracts`.**
+- [x] **T-A1 — Permission catalogue in `@chlat/contracts`.**
   Satisfies: RBAC-001.
   Files: `packages/contracts/src/permissions.ts`, `packages/contracts/src/index.ts`.
   Notes: every key from `specs/architecture/rbac-design.md` §3 with a description and a catalogue
   scope kind; `as const satisfies` so a typo is a compile error; export the `PermissionKey` union.
 
-- [ ] **T-A2 — Prisma models for `permissions`, `role_permissions`, `user_permission_grants`.**
+- [x] **T-A2 — Prisma models for `permissions`, `role_permissions`, `user_permission_grants`.**
   Satisfies: RBAC-001, RBAC-009, RBAC-014.
   Files: `apps/api/prisma/schema.prisma`, `apps/api/prisma/migrations/`.
 
-- [ ] **T-A3 — Seed script.**
+- [x] **T-A3 — Seed script.**
   Satisfies: RBAC-009.
   Files: `apps/api/prisma/seed.ts`.
   Notes: insert the catalogue, the role sets from `design.md` §2.1, and a super admin with the full
   grant set. The seed must be idempotent.
 
-- [ ] **T-A4 — `ScopeKind` and `authzVersion` on `users`.**
+- [x] **T-A4 — `ScopeKind` and `authzVersion` on `users`.**
   Satisfies: RBAC-006, RBAC-011.
   Files: `apps/api/prisma/schema.prisma`, `apps/api/prisma/migrations/`.
 
@@ -35,22 +35,22 @@
   Notes: effective-set computation; the 30 s cache keyed by `${userId}:${authzVersion}`; expired
   grants treated as absent; `REVOKE` beats the role grant; fail closed on a DB error.
 
-- [ ] **T-B2 — `ScopeResolver`.**
+- [x] **T-B2 — `ScopeResolver`.**
   Satisfies: RBAC-005, RBAC-006, RBAC-007, RBAC-016.
   Files: `apps/api/src/modules/authorization/scope-resolver.service.ts`, `.spec.ts`.
   Notes: union of owned + assigned; `platform` matches every site; `self` matches no site; the
   target-site resolution order (route param → loaded session → resource).
 
-- [ ] **T-B3 — `PermissionGuard` (global `APP_GUARD`).**
+- [x] **T-B3 — `PermissionGuard` (global `APP_GUARD`).**
   Satisfies: RBAC-002, RBAC-003, RBAC-007, RBAC-008.
   Files: `apps/api/src/common/guards/permission.guard.ts`, `.spec.ts`.
   Notes: no metadata → deny; `@Public()` → skip; distinct 403 codes for permission vs scope.
 
-- [ ] **T-B4 — Decorators `@RequirePermissions`, `@Public`.**
+- [x] **T-B4 — Decorators `@RequirePermissions`, `@Public`.**
   Satisfies: RBAC-002, RBAC-004.
   Files: `packages/contracts/src/decorators.ts`, `apps/api/src/common/decorators/`.
 
-- [ ] **T-B5 — `SiteContext` helper for target-site resolution.**
+- [x] **T-B5 — `SiteContext` helper for target-site resolution.**
   Satisfies: RBAC-005.
   Files: `apps/api/src/modules/authorization/site-context.ts`.
   Notes: resolve from `:siteId`; when the route has no `:siteId`, load the resource and use its

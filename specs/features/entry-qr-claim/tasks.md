@@ -1,29 +1,31 @@
 # Entry QR and Guest Claim — Tasks
 
-**Status:** In progress
+**Status:** In progress — issuance is done (Day 6: T-A3, T-B1, T-B2, T-B4, T-E1; the tables came with the Day 3 migration); the claim itself (Phase C) arrives on Day 7
 **Requirement IDs:** CLAIM-001 … CLAIM-014
 
 ---
 
 ## Phase A — Data
 
-- [ ] **T-A1 — `entry_claims` model and migration.**
+- [x] **T-A1 — `entry_claims` model and migration.**
   Satisfies: CLAIM-002, CLAIM-004, CLAIM-011, CLAIM-012.
   Files: `apps/api/prisma/schema.prisma`, `apps/api/prisma/migrations/`.
   Notes: `claimTokenHash` unique and indexed; `expiresAt`, `claimedAt`, `revokedAt`,
   `revokedReason`; the index on `expiresAt` supports the sweeper.
 
-- [ ] **T-A2 — `tickets` model and migration, with the unique session constraint.**
+- [x] **T-A2 — `tickets` model and migration, with the unique session constraint.**
   Satisfies: CLAIM-007.
   Files: `apps/api/prisma/schema.prisma`, `apps/api/prisma/migrations/`.
   Notes: `sessionId @unique`; `publicReference @unique`; `tokenHash @unique`; `plateDigest`;
   `TicketStatus` enum.
 
-- [ ] **T-A3 — Token generator and hasher.**
+- [x] **T-A3 — Token generator and hasher.**
   Satisfies: CLAIM-001, CLAIM-002.
   Files: `apps/api/src/modules/entry-claims/claim-token.service.ts`, `.spec.ts`.
   Notes: `crypto.randomBytes(32)` → base64url (43 chars); `sha256Hex(token)`; a unit test that
   1000 tokens are unique and that the hash is stable.
+  Done as `apps/api/src/common/crypto/opaque-token.ts` (`newOpaqueToken`, `hashOpaqueToken`) and
+  its `.test.ts` — in `common/` because the e-ticket token (Day 7) uses the same two functions.
 
 - [ ] **T-A4 — Public reference generator.**
   Satisfies: CLAIM-007.
@@ -33,13 +35,13 @@
 
 ## Phase B — Issuance
 
-- [ ] **T-B1 — Issue the claim inside the session-creation transaction.**
+- [x] **T-B1 — Issue the claim inside the session-creation transaction.**
   Satisfies: CLAIM-002, CLAIM-004.
   Files: `apps/api/src/modules/parking-sessions/parking-sessions.service.ts`,
   `apps/api/src/modules/entry-claims/entry-claims.service.ts`.
   Notes: the TTL comes from `site.settingsJson.entryClaimTtlSeconds`.
 
-- [ ] **T-B2 — Return the raw token exactly once.**
+- [x] **T-B2 — Return the raw token exactly once.**
   Satisfies: CLAIM-002, CLAIM-003.
   Files: `apps/api/src/modules/parking-sessions/parking-sessions.service.ts`.
   Notes: the raw token is present in the creation response and in no other response, ever.
@@ -51,7 +53,7 @@
   Notes: `POST /parking-sessions/:sessionId/entry-claim` with `site.entry_qr.reissue`; revoke the
   old claim with reason `reissued` and issue a new one; only for a `PENDING_CLAIM` session.
 
-- [ ] **T-B4 — Revoke on cancellation.**
+- [x] **T-B4 — Revoke on cancellation.**
   Satisfies: CLAIM-012.
   Files: `apps/api/src/modules/parking-sessions/parking-sessions.service.ts`.
   Notes: same transaction as the status change.
@@ -109,7 +111,7 @@
 
 ## Phase E — Verification
 
-- [ ] **T-E1 — Token service unit tests.**
+- [x] **T-E1 — Token service unit tests.**
   Satisfies: CLAIM-001, CLAIM-002.
   Files: `apps/api/src/modules/entry-claims/claim-token.service.spec.ts`.
 

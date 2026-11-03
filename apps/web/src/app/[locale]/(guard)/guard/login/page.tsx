@@ -1,64 +1,70 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { Icon } from "@/components/guard/icon";
+import { Brand, StatusPill } from "@/components/guard/ui";
+import { safeNextPath } from "@/lib/auth/cookie-options";
+
+import GuardLoginForm from "./login-form";
+
 /**
- * The guard sign-in page.
+ * The guard sign-in (Figma "Guard Login"): Guard ID and password.
  *
- * The form will post to `POST /auth/login`. The API answers with the access
- * token and sets it as an HttpOnly cookie; the page then redirects to the
- * guard's site.
- *
- * The error message is uniform: "Invalid email or password" whether the
- * address is unknown or the password is wrong. The API never says which.
+ * The form posts to a server action that calls `POST /auth/login` with the
+ * Guard ID; the tokens go into HttpOnly cookies and the tablet opens. One
+ * message for every failure — the API never says whether a Guard ID exists.
  */
-export default async function GuardLoginPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function GuardLoginPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ next?: string }>;
+}) {
   const { locale } = await params;
-
   setRequestLocale(locale);
-
   const t = await getTranslations({ locale, namespace: "guard.login" });
+  const { next } = await searchParams;
+  const target = safeNextPath(next ?? `/${locale}/guard`, locale);
 
   return (
-    <main className="mx-auto max-w-md px-4 py-12">
-      <div className="surface p-6">
-        <h1 className="text-xl font-bold tracking-tight text-ink-950">{t("title")}</h1>
-        <p className="mt-1 text-sm text-ink-600">{t("subtitle")}</p>
-
-        <form className="mt-6 space-y-4" action="#" method="post">
-          <div>
-            <label htmlFor="email" className="block text-sm font-medium text-ink-700">
-              {t("email")}
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              autoComplete="username"
-              required
-              className="mt-1 w-full rounded-md border border-ink-300 px-3 py-2 text-sm"
-            />
-          </div>
-
-          <div>
-            <label htmlFor="password" className="block text-sm font-medium text-ink-700">
-              {t("password")}
-            </label>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              required
-              className="mt-1 w-full rounded-md border border-ink-300 px-3 py-2 text-sm"
-            />
-          </div>
-
-          <button type="submit" className="btn btn-primary w-full" disabled>
-            {t("submit")}
-          </button>
-        </form>
-
-        <p className="mt-4 text-xs text-ink-400">{t("comingSoonDescription")}</p>
+    <div className="login-screen">
+      <div className="login-hero">
+        <div className="hero-overlay" />
+        <div className="hero-top">
+          <Brand light />
+          <StatusPill tone="neutral">
+            <Icon name="shield" size={14} /> {t("secure")}
+          </StatusPill>
+        </div>
+        <div className="hero-copy">
+          <span className="hero-kicker">{t("kicker")}</span>
+          <h1>
+            {t("heroTitle")}
+            <br />
+            {t("heroTitle2")}
+          </h1>
+          <p>{t("heroBody")}</p>
+        </div>
       </div>
-    </main>
+      <GuardLoginForm
+        locale={locale}
+        next={target.startsWith(`/${locale}/guard`) ? target : `/${locale}/guard`}
+        labels={{
+          eyebrow: t("eyebrow"),
+          title: t("title"),
+          guardId: t("guardId"),
+          password: t("password"),
+          show: t("show"),
+          hide: t("hide"),
+          submit: t("submit"),
+          submitting: t("submitting"),
+          invalid: t("invalid"),
+          suspended: t("suspended"),
+          rateLimited: t("rateLimited"),
+          unavailable: t("unavailable"),
+          staffLink: t("staffLink"),
+        }}
+      />
+    </div>
   );
 }

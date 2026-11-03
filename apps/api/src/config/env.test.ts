@@ -22,6 +22,7 @@ function validEnv(overrides: Record<string, string> = {}): NodeJS.ProcessEnv {
     JWT_REFRESH_TTL: "7d",
     PLATE_PEPPER: "c".repeat(48),
     ENCRYPTION_KEY: "d".repeat(48),
+    SMARTPASS_SECRET: "e".repeat(48),
     API_PORT: "3001",
     CORS_ORIGINS: "http://localhost:3000",
     RATE_LIMIT_TTL_MS: "60000",
@@ -50,6 +51,23 @@ describe("validateEnv", () => {
 
   it("rejects a DATABASE_URL that is not a postgres connection string", () => {
     expect(() => validateEnv(validEnv({ DATABASE_URL: "mysql://localhost/db" }))).toThrow(
+      EnvValidationError,
+    );
+  });
+
+  it("rejects a missing or short SMARTPASS_SECRET", () => {
+    const source = validEnv();
+    delete source["SMARTPASS_SECRET"];
+
+    expect(() => validateEnv(source)).toThrow(EnvValidationError);
+    expect(() => validateEnv(validEnv({ SMARTPASS_SECRET: "x".repeat(31) }))).toThrow(
+      EnvValidationError,
+    );
+  });
+
+  it("defaults PAYMENT_PROVIDER to the test bank and refuses anything else", () => {
+    expect(validateEnv(validEnv()).PAYMENT_PROVIDER).toBe("test-bank");
+    expect(() => validateEnv(validEnv({ PAYMENT_PROVIDER: "real-bank" }))).toThrow(
       EnvValidationError,
     );
   });

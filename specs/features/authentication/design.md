@@ -200,3 +200,60 @@ Metrics: `auth_login_total{outcome}`, `auth_refresh_total{outcome}`,
 | Local storage for tokens | Readable by any injected script; defeats the HttpOnly requirement. |
 | Argon2id vs bcrypt vs scrypt | Argon2id is the current OWASP first choice and is memory-hard, which raises the cost of GPU cracking. |
 | `SameSite=Strict` | Breaks the Telegram deep link return flow and cross-site entry from a QR scan landing page. `Lax` plus an explicit CSRF token is the chosen balance. |
+
+## 8. Implementation notes (MVP, Day 4)
+
+What the code does today, and where it differs from the design above. Each difference is a
+deliberate MVP choice, listed so a reviewer does not have to find it in the code.
+
+**Where the code lives**
+
+| Piece | File |
+|---|---|
+| Routes `login`, `refresh`, `logout`, `me` | `apps/api/src/modules/auth/auth.controller.ts` |
+| The rules (AUTH-001…010, 012) | `apps/api/src/modules/auth/auth.service.ts` |
+| Argon2id hash / verify / dummy verify | `apps/api/src/modules/auth/password.service.ts` |
+| Access JWT, refresh token, rotation, role caps | `apps/api/src/modules/auth/token.service.ts` |
+| Sign-in rate limit (per IP, per email) | `apps/api/src/modules/auth/login-rate-limiter.ts` |
+| Cookies and the CSRF token | `apps/api/src/common/auth/cookies.ts` |
+| Token from Bearer **or** `chlat_at` cookie + CSRF check | `apps/api/src/common/guards/jwt-auth.guard.ts` |
+| Account status, `authzVersion`, open session (database) | `apps/api/src/common/guards/active-session.guard.ts` |
+| `@SelfScoped()` for `me` and `logout` | `apps/api/src/common/decorators/self-scoped.decorator.ts` |
+| Audit writer | `apps/api/src/modules/audit/audit.service.ts` |
+
+**Guard order.** `JwtAuthGuard → PermissionsGuard → ActiveSessionGuard`. The database check
+runs last so that the deny-by-default rule (a route with no permission metadata) is decided
+without a query, and the e2e suite can prove it without a database. Every *allow* still passes
+through all three.
+
+**Differences from the design**
+
+| Design | Code today | Why |
+|---|---|---|
+| Payload claim `av` | Claim `authzVersion` | The foundation already used that name in `AccessTokenPayload`; renaming it buys nothing. |
+| `Secure` on every cookie | `Secure` in production only | Local development runs on plain `http://localhost`, where Safari drops `Secure` cookies. |
+| CSRF token "bound to the session id" | `HMAC-SHA256(JWT_REFRESH_SECRET, "csrf:" + sid)` | Bound to the session and checkable without storing anything. `sid` is the refresh-token family id. |
+| CSRF check in a separate guard / middleware (T-C2) | Inside `JwtAuthGuard` | The guard already knows whether the token came from a cookie or a Bearer header. |
+| Rate-limit guard (T-C3) | `LoginRateLimiter`, in-memory | One API instance in the MVP. Move the counters to Redis or Postgres before running two. |
+| `auth.refresh` audit row (optional) | Not written | Optional in §6; a refresh every 15 minutes per guard would flood the log. |
+| `GET /auth/me` returns `reauthAt` | Not returned | Re-authentication (AUTH-011, T-B5, T-B6) is not in the MVP: no MVP route is a sensitive action yet. |
+| Logout revokes the presented token | Revokes the caller's **whole session** (and the presented token's family, if it is the caller's) | Logging out of a session should end every access token of that session at once, not 15 minutes later. |
+
+**Session caps (AUTH-012).** A refresh never extends a session: the rotated token inherits
+the old token's `expiresAt`. Caps: super admin 4 h, owner 8 h, guard 12 h, rider account
+`JWT_REFRESH_TTL` (7 d).
+
+**`siteIds` in `GET /auth/me`.** A guard: active assignments at active sites. An owner: the
+business's active sites. A super admin: an empty list — `scopeKind = platform` already means
+every site.
+
+**How it was verified.** Unit tests in `apps/api/src/modules/auth/auth.test.ts` (Argon2id
+parameters, rate limiter, token helpers, CSRF binding). The flows were run against the local
+stack with the seeded demo accounts: wrong password and unknown email (same 401), unknown body
+key (400), login (3 cookies, no `passwordHash`), `me` by Bearer and by cookie, tampered token
+(`AUTH_TOKEN_INVALID`), refresh, replay (`AUTH_REFRESH_REPLAYED`, whole family dead), cookie
+logout without / with a wrong / with the right CSRF token (403, 403, 204), access token dead
+after logout, 6th attempt for one email (429 + `Retry-After`), `authzVersion` bump
+(`AUTH_TOKEN_STALE`), suspension (existing token and refresh both refused, every refresh token
+revoked, the suspension only revealed after the right password), and the role caps in
+`refresh_tokens`.

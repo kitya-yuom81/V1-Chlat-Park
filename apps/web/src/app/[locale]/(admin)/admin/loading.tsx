@@ -1,34 +1,15 @@
-"use client";
+import { getTranslations } from "next-intl/server";
 
-import { useTranslations } from "next-intl";
+import { PageSkeleton } from "@/components/admin/ui";
 
 /**
- * The console's loading state.
+ * What every admin page shows while the server fetches its numbers.
  *
- * Every panel is a server-rendered report, so a slow API would otherwise leave
- * the operator looking at the previous page with no sign that anything is
- * happening. Next renders this skeleton while the segment's data resolves, and
- * `aria-busy` plus a status message make the wait audible to a screen reader.
+ * Next.js shows this file at once, inside the admin frame, and swaps in the
+ * page when it is ready — so a slow report never leaves a blank screen. The
+ * side navigation stays usable while it loads.
  */
-export default function AdminLoading() {
-  const t = useTranslations("common");
-
-  return (
-    <main className="mx-auto max-w-6xl px-4 py-10" aria-busy="true">
-      <p role="status" className="sr-only">
-        {t("loading")}
-      </p>
-
-      <div className="h-8 w-56 animate-pulse rounded bg-ink-200" />
-      <div className="mt-3 h-4 w-96 max-w-full animate-pulse rounded bg-ink-100" />
-
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {[0, 1, 2, 3].map((card) => (
-          <div key={card} className="h-32 animate-pulse rounded-card bg-ink-100" />
-        ))}
-      </div>
-
-      <div className="mt-8 h-72 animate-pulse rounded-card bg-ink-100" />
-    </main>
-  );
+export default async function AdminLoading() {
+  const t = await getTranslations("admin.state");
+  return <PageSkeleton label={t("loading")} />;
 }

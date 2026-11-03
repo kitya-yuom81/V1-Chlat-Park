@@ -230,3 +230,65 @@ error code and the current state where it is safe to include it.
 | The client supplies `entryAt` | Client clocks are wrong, and a client could shorten a stay. |
 | `SELECT … FOR UPDATE` only, no `row_version` | Row locks do not protect against a non-locking writer. The optimistic counter catches that. |
 | A global unique index on the plate | A bike may park at two sites at once. The constraint belongs at the site level (PARK-008). |
+
+## 8. Implementation notes (MVP, Day 6)
+
+What the code does today, and where it differs from the design above.
+
+**Where the code lives**
+
+| Piece | File |
+|---|---|
+| The transition table (SESSION-008) | `apps/api/src/modules/parking-sessions/session-state-machine.ts` |
+| Create, read, activate, cancel, list | `apps/api/src/modules/parking-sessions/parking-sessions.service.ts` |
+| The routes | `apps/api/src/modules/parking-sessions/parking-sessions.controller.ts` |
+| The claim token: 256 random bits, SHA-256 stored | `apps/api/src/common/crypto/opaque-token.ts` |
+| The plate (original, normalized, digest) | `apps/api/src/modules/plates/plate.service.ts` (Day 5) |
+
+**Creation (`POST /parking-sessions`).** One transaction writes the session (`PENDING_CLAIM`,
+`entryAt` null, the pricing policy id and version in force, the creating guard's profile, the plate
+three ways), its entry claim (only `SHA-256(token)`, expiry from the site's
+`entryClaimTtlSeconds`, clamped to 1–60 minutes, default 5) and a `session.created` audit row.
+The raw claim token is in the response once and nowhere else — not in the database, not in the
+audit row.
+
+**The duplicate-plate check (PARK-008).** Before looking for an open session (`PENDING_CLAIM`,
+`ACTIVE`, `EXIT_PENDING`) with the same normalized plate at the same site, the transaction takes a
+transaction-scoped advisory lock on `siteId:plate` (`pg_advisory_xact_lock`). The design's
+`SELECT … FOR UPDATE` locks only rows that exist, so two simultaneous first entries of a new plate
+would both pass it; the advisory lock makes the second wait for the first and then see it. Verified:
+six simultaneous creations of one new plate produce exactly one session. The 409 names the
+blocking session (`details.sessionId`, its status and times) so the guard can act on it.
+
+**Activation and cancellation.** Both are a single conditional update — "set the new status where
+the session is still `PENDING_CLAIM`" — so two guards acting at once cannot both win; the loser gets
+the state machine's 409 for the state the session is really in. Cancellation revokes the live entry
+claim in the same transaction (`revokedReason = session_cancelled`). Manual activation sets
+`entryAt` from the server clock and leaves the claim alone: a later claim meets a session that is
+no longer pending and is refused (Day 7, ADR-008 §9). Both write an audit row with the actor and the
+mandatory reason.
+
+**Differences from the design and the spec**
+
+| Spec / design | Code today | Why |
+|---|---|---|
+| Error code `SESSION_INVALID_TRANSITION` (SESSION-008) | `PARK_INVALID_TRANSITION`, 409 | That is the code in `@chlat/contracts` and in the API's error catalogue; the spec's name never reached the contract. |
+| 409 `PARK_SITE_DEACTIVATED` | 409 `PARK_INVALID_TRANSITION` with `details.reason = site-deactivated` | The code is not in the contract. Guards and owners never reach it: a deactivated site is outside their scope (403). |
+| — (a site with no pricing policy) | 409 `PARK_INVALID_TRANSITION` with `details.reason = no-pricing-policy` | SESSION-013 requires the policy version at creation; a session that cannot be priced must not open. |
+| `plateIdOriginal` keeps surrounding spaces (`" ab-123 "`) | Kept without the surrounding spaces (`"ab-123"`) | The contract's `PlateIdSchema` trims the input before the API sees it. Inner spaces and hyphens are kept. |
+| Optional cancel reason (§4.3, web T-D3) | The reason is required for cancel and activate | The contract's `CancelSessionRequestSchema` requires it. |
+| `note` on the session | Stored in the `session.created` audit row's metadata | `parking_sessions` has no note column. |
+| — | An unknown body field is reported at its own path (`status`), not at `(root)` | The shared `ZodValidationPipe` now splits Zod's `unrecognized_keys` issue per key (SESSION-003: "the field is named"). |
+
+**How it was verified.** Unit tests: `session-state-machine.test.ts` (all 36 transition pairs, the
+terminal states, the 409 shape) and `common/crypto/opaque-token.test.ts`. Against the local stack
+with the seeded accounts: create (status, null `entryAt`, both plate forms, frozen price version,
+a 43-character token, a 5-minute expiry, no digest in the response, only the SHA-256 in the
+database, the token in no audit row, the creating guard recorded); the same bike typed differently
+→ 409 naming the blocking session; Guard A at Building B → 403; the same plate at another site →
+201; a client-sent `status` or `entryAt` → 400 naming the field; `---` → 400; read own / other
+site / unknown → 200 / 403 / 404; cancel without a reason → 400, by the other site's guard → 403,
+then 200 with the claim revoked, twice → 409; activate a cancelled one → 409; the same plate again
+after a cancel → 201; activate → 200 with `entryAt` set, twice → 409, cancel an active one → 409
+naming `ACTIVE → CANCELLED`; a duplicate while active → 409; six simultaneous creations → one
+session; the audit rows and the cancel reason are recorded.

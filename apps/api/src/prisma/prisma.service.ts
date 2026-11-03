@@ -4,6 +4,9 @@ import { PrismaClient } from "../generated/prisma/client.js";
 
 import { getEnv } from "../config/env.js";
 
+/** Run every connection in UTC, whatever the server's default is. */
+export const PG_SESSION_OPTIONS = "-c TimeZone=UTC";
+
 /**
  * The Prisma service.
  *
@@ -12,7 +15,14 @@ import { getEnv } from "../config/env.js";
  * from `DATABASE_URL` and hands it to the client.
  *
  * There is no `@nestjs/prisma` package for NestJS 12 (it still targets
- * NestJS 10/11), so the service is written by hand. It is deliberately thin:
+ * NestJS 10/11), so the service is written by hand.
+ *
+ * **Every connection runs in UTC** (`TimeZone=UTC`). The `pg` adapter sends
+ * dates as UTC wall-clock values; a database whose default time zone is not
+ * UTC (a Postgres installed on a laptop in Phnom Penh is `+07`) would read
+ * them as local time and store every `expiresAt` 7 hours early, while
+ * `DEFAULT CURRENT_TIMESTAMP` columns stay right. Pinning the session to UTC
+ * makes both agree on any server. It is deliberately thin:
  * connect on init, disconnect on destroy, expose the client as `prisma`.
  *
  * ```ts
@@ -26,7 +36,7 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
     const env = getEnv();
 
     super({
-      adapter: new PrismaPg({ connectionString: env.DATABASE_URL }),
+      adapter: new PrismaPg({ connectionString: env.DATABASE_URL, options: PG_SESSION_OPTIONS }),
     });
   }
 

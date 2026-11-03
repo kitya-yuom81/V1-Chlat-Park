@@ -1,10 +1,14 @@
 import "reflect-metadata";
+// Must stay above every other local import: it loads `.env` before
+// `app.module.ts` reads the environment. See `load-env.ts`.
+import "./load-env.js";
 
 import { ValidationPipe } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
 import type { NestExpressApplication } from "@nestjs/platform-express";
+import { apiReference } from "@scalar/nestjs-api-reference";
 
-import { API_PREFIX } from "@chlat/contracts";
+import { API_PREFIX, buildOpenApiDocument } from "@chlat/contracts";
 
 import { AppModule } from "./app.module.js";
 import { getEnv } from "./config/env.js";
@@ -12,12 +16,13 @@ import { getEnv } from "./config/env.js";
 /**
  * The API's entrypoint.
  *
- * The bootstrap does four things and nothing else:
+ * The bootstrap does five things and nothing else:
  *
  * 1. Validates the environment (and refuses to start when it is invalid).
  * 2. Mounts every route under `/api/v1`.
- * 3. Installs the global validation pipe and the CORS policy.
- * 4. Listens.
+ * 3. Outside production, serves the API reference at `/api/v1/docs`.
+ * 4. Installs the global validation pipe and the CORS policy.
+ * 5. Listens.
  *
  * The global prefix is `api/v1` and **only** `api/v1` — a controller must
  * never write `api/v1/` into its own `@Controller()` path, or the route
@@ -39,6 +44,15 @@ async function bootstrap(): Promise<void> {
 
   app.setGlobalPrefix(API_PREFIX);
 
+  // The API reference at /api/v1/docs: every route, its permission, its
+  // request and its answer, with a "Test Request" button. It is built from
+  // the same contract as `specs/api/openapi.yaml`, so it can never drift.
+  // It is plain Express middleware, outside the Nest guards — which is why it
+  // is switched off in production: a public route map is free reconnaissance.
+  if (env.NODE_ENV !== "production") {
+    app.use(`${API_PREFIX}/docs`, apiReference({ content: buildOpenApiDocument() }));
+  }
+
   app.useGlobalPipes(
     new ValidationPipe({
       // A request that carries a field the contract does not define is a 400,
@@ -55,7 +69,14 @@ async function bootstrap(): Promise<void> {
     origin: env.CORS_ORIGINS,
     credentials: true,
     methods: ["GET", "HEAD", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization", "X-Request-Id", "Idempotency-Key"],
+    allowedHeaders: [
+      "Content-Type",
+      "Authorization",
+      "X-Request-Id",
+      "Idempotency-Key",
+      // The CSRF token a cookie-authenticated mutation must echo (AUTH-013).
+      "X-CSRF-Token",
+    ],
     exposedHeaders: ["X-Request-Id"],
     maxAge: 600,
   });

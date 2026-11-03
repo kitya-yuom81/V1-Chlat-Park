@@ -6,6 +6,7 @@ import { ACTOR_HEADER, type ActorContext } from "../auth/actor.js";
 import { AuthorizationService } from "../authorization/authorization.service.js";
 import { IS_PUBLIC_KEY } from "../decorators/public.decorator.js";
 import { REQUIRE_PERMISSIONS_KEY } from "../decorators/require-permissions.decorator.js";
+import { IS_SELF_SCOPED_KEY } from "../decorators/self-scoped.decorator.js";
 import { ApiException } from "../errors/api-exception.js";
 
 /**
@@ -18,7 +19,9 @@ import { ApiException } from "../errors/api-exception.js";
  * > returns **403**.
  *
  * There is no implicit-allow path. A developer who adds a controller and
- * forgets the decorator gets a 403, not an open door.
+ * forgets the decorator gets a 403, not an open door. The one other marker
+ * is `@SelfScoped()`, for a route that only touches the caller's own data;
+ * it still requires a signed-in actor.
  *
  * The guard is registered globally (`APP_GUARD`), so it runs for every route.
  * It runs **after** the JWT guard, which is why the actor is expected to be
@@ -43,6 +46,17 @@ export class PermissionsGuard implements CanActivate {
       return true;
     }
 
+    // A `@SelfScoped()` route needs a signed-in actor and nothing else: it
+    // only ever touches the caller's own data (`GET /auth/me`).
+    if (this.isSelfScoped(handler, controller)) {
+      if (!this.actorOf(context)) {
+        throw new ApiException("AUTH_UNAUTHENTICATED", undefined, {
+          route: describeRoute(context),
+        });
+      }
+      return true;
+    }
+
     const required = this.requiredPermissions(handler, controller);
 
     // Deny by default: no metadata means no allow.
@@ -54,9 +68,7 @@ export class PermissionsGuard implements CanActivate {
       );
     }
 
-    const actor = context.switchToHttp().getRequest<{ [ACTOR_HEADER]?: ActorContext }>()[
-      ACTOR_HEADER
-    ];
+    const actor = this.actorOf(context);
 
     if (!actor) {
       throw new ApiException("AUTH_UNAUTHENTICATED", undefined, {
@@ -88,6 +100,21 @@ export class PermissionsGuard implements CanActivate {
         controller as Type,
       ]) === true
     );
+  }
+
+  /** Is the route marked `@SelfScoped()`? */
+  private isSelfScoped(handler: object, controller: object): boolean {
+    return (
+      this.reflector.getAllAndOverride<boolean>(IS_SELF_SCOPED_KEY, [
+        handler as Type,
+        controller as Type,
+      ]) === true
+    );
+  }
+
+  /** The actor the JWT guard attached, if any. */
+  private actorOf(context: ExecutionContext): ActorContext | undefined {
+    return context.switchToHttp().getRequest<{ [ACTOR_HEADER]?: ActorContext }>()[ACTOR_HEADER];
   }
 
   /**

@@ -34,7 +34,7 @@ rule. (See [`specs/README.md`](specs/README.md) §1, rules 4 and 5.)
 
 | Tool | Version | Notes |
 |---|---|---|
-| Node.js | **≥ 22.12** | The `engines` field pins this. |
+| Node.js | **22.12+ (or 24+)** | The `engines` field pins ≥ 22.12. **Not Node 23**: Prisma 7 supports only 20.19+, 22.12+ and 24+, so `pnpm install` fails on 23. |
 | pnpm | **11.9.0** | Pinned by `packageManager`. Install with `npm i -g pnpm@11.9.0`. |
 | Docker | any recent | For the PostgreSQL 18 database only. |
 | PostgreSQL | 18 | Optional — `docker compose up -d db` provides it. |
@@ -50,6 +50,8 @@ pnpm install
 ```bash
 cp .env.example .env
 ```
+
+Both the Prisma CLI and the API read this root `.env` when run locally.
 
 `.env.example` is the **template** for every variable the stack needs. It contains placeholder
 values, not real secrets — replace them before doing anything that matters. See
@@ -67,8 +69,13 @@ The database is published on `127.0.0.1:5433` only (the host port; 5432 is often
 
 ```bash
 pnpm db:deploy
+pnpm exec turbo run build --filter=@chlat/api...
 pnpm db:seed
 ```
+
+The build step is required before the first seed: `prisma/seed.ts` imports the compiled
+`@chlat/contracts` package and the generated Prisma client from `apps/api/dist/`. Run it again
+after changing the schema or the contracts.
 
 `db:deploy` applies the migrations with `prisma migrate deploy` (never `migrate dev` against a
 shared database). `db:seed` materialises the permission catalogue and the role grants from
@@ -80,10 +87,38 @@ The seed also creates the first super admin, but only when **both** `SEED_ADMIN_
 `SEED_ADMIN_PASSWORD` are set in `.env` (at least 12 characters; it is hashed with Argon2id
 and never logged). Without them, no account is created and the seed only loads the catalogue.
 
-> The schema in `apps/api/prisma/schema.prisma` is currently the **foundation** schema: the
-> `User`, `Permission` and `RolePermission` models only, plus the `20261021185256_init_foundation`
-> migration. The full domain schema is the backend developer's first task, and its migrations are
-> written alongside it.
+Outside production, setting `SEED_DEMO_PASSWORD` (at least 12 characters) also creates a demo
+world for local development, every account with that password:
+
+| Account | Guard ID | Role | Sites |
+|---|---|---|---|
+| `owner@chlatpark.local` | — | owner | owns all three demo sites |
+| `guard@chlatpark.local` | `GRD-0194` | guard | `aupp-main-gate` (flat 2,000 KHR) and `aupp-building-a` (flat 1,000 KHR) |
+| `guard2@chlatpark.local` | `GRD-0195` | guard | `aupp-building-b` (flat 1,500 KHR) |
+
+The first guard works at two sites, so the tablet's location switch has something to switch
+between. The second guard works only at Building B, so you can check locally that a guard is
+refused at a site they are not assigned to (`AUTHZ_SCOPE_DENIED`).
+
+The same step creates three demo **members** (V1 riders). Members have **no password and no
+PIN** (ADR-014 §1): a member types their phone number once, when they register, and the browser
+stays signed in. To try a member, either register a new one, or open "Sign in on this phone" with
+one of the numbers below and approve the device QR as a guard (Guard ID `GRD-0194`):
+
+| Phone | Member | Motorcycle | Registration |
+|---|---|---|---|
+| `+85512345678` | Sokha Chann | `1AB-2345` Honda Beat, black | approved (primary) |
+| `+85596221904` | Dara Vannak | `1AC-5678` Honda Dream, blue | pending (primary) |
+| `+85510882115` | Srey Mom | shares Sokha's `1AB-2345` | pending (additional) |
+
+> The domain schema in `apps/api/prisma/schema.prisma` was built in four migrations: **part 1**
+> (`20261029045349_domain_part1`: users and refresh tokens, the permission catalogue and per-user
+> grants, parking owners and sites, security guards and their site assignments, pricing policies),
+> **part 2** (`20261029100359_domain_part2`: parking sessions, entry claims, tickets, payments,
+> review cases, the audit log), **part 3** (`v1_riders`: the V1 rider flow of ADR-014 — rider
+> profiles, motorcycles, rider–motorcycle authorizations, exit passes, Guard IDs) and **part 4**
+> (`v1_device_links`: the new-phone sign-in and the SmartPass version). Every migration
+> and its rollback is logged in `specs/data/migrations.md` §11.
 
 ### 5. Run the app
 
@@ -97,7 +132,7 @@ That starts everything through Turborepo:
 |---|---|
 | The web app | http://localhost:3000 |
 | The API | http://localhost:3001/api/v1 |
-| The API reference (Scalar) | http://localhost:3001/api/v1/docs |
+| The API reference (Scalar) | http://localhost:3001/api/v1/docs — every route in the contract, with a "Test Request" button. Served outside production only. |
 | The database | `postgresql://chlat:chlat@localhost:5433/chlat_park` |
 
 The health probes are public:
@@ -163,26 +198,25 @@ chlat-park/
 
 ## Who works on what
 
-There are exactly two developers on this project, and the split is by **authorization surface**,
-not by file.
+**Since 29 October 2026, kitya owns every surface**, including the super admin console that
+vireaboth started (the admin shell and the placeholder panels under `(admin)/` are his work).
+vireaboth reviews kitya's pull requests, so no change is merged without a second reader.
 
-| | **vireaboth** | **kitya** |
+| | **kitya** | **vireaboth** |
 |---|---|---|
-| **Role** | Frontend engineer | Full-stack engineer |
-| **Owns** | The **super admin console** (`/admin/*`) | The **NestJS API** (everything) + every **non-admin** web surface |
-| **Builds** | The revenue dashboard, the adoption/users dashboard, the platform site/user/owner management, the platform audit viewer | The guard dashboard, the guest ticket flow, the owner dashboard — and the whole API behind them |
-| **Does not touch** | `apps/api/**`, the `(guest)` / `(guard)` / `(owner)` route groups, the Prisma schema, the permission catalogue | `apps/web/src/app/[locale]/(admin)/**` and the admin console's components |
+| **Role** | Full-stack engineer | Reviewer |
+| **Owns** | The **NestJS API** (everything), every web surface (`(guest)`, `(guard)`, `(owner)`, `(admin)`), the Prisma schema, the permission catalogue | — |
+| **Reviews** | — | Every pull request into `main` |
 
-**The contract between them** is [`docs/admin-api-contract.md`](docs/admin-api-contract.md): it
-specifies, for every admin endpoint, the method, the path, the required permission, the query
-parameters, the request body, the response shape and the error cases. The API side is implemented
-by kitya; the console side is built by vireaboth against that document.
+The admin console is still built against [`docs/admin-api-contract.md`](docs/admin-api-contract.md):
+it specifies, for every admin endpoint, the method, the path, the required permission, the query
+parameters, the request body, the response shape and the error cases.
 
-**The full working agreement** — the responsibility table, the git branching strategy, the
-recommended order of work for each person, and the per-person definition of done — is in
-[`docs/TEAM-WORKFLOW.md`](docs/TEAM-WORKFLOW.md). Read it before you start.
+The original two-developer agreement (the branching strategy, the order of work and the
+per-person definition of done) is in [`docs/TEAM-WORKFLOW.md`](docs/TEAM-WORKFLOW.md); its
+ownership split is superseded by the table above.
 
-Two rules the split depends on:
+Two rules still apply:
 
 - **`packages/contracts` is the integration point.** A contract change lands in `main` first;
   both branches then rebase onto it. A branch that changes a contract *and* its consumer in one
@@ -434,7 +468,7 @@ pnpm --filter @chlat/api run db:deploy   # the same as pnpm db:deploy
 | Know why a decision was made | [`specs/decisions/`](specs/decisions/) |
 | Know what is tested | [`specs/testing/test-matrix.md`](specs/testing/test-matrix.md) |
 | Work on this repository as an agent | [`AGENTS.md`](AGENTS.md) |
-| Know who owns what | [`docs/TEAM-WORKFLOW.md`](docs/TEAM-WORKFLOW.md) |
+| Know who owns what | [Who works on what](#who-works-on-what) (above) |
 | Build the admin console | [`docs/admin-api-contract.md`](docs/admin-api-contract.md) |
 | Deploy it | [`docs/deployment.md`](docs/deployment.md) |
 | Train a guard | [`docs/guard-training.md`](docs/guard-training.md) |

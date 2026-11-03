@@ -84,6 +84,29 @@ export const ErrorCode = {
   SEC_RATE_LIMITED: "SEC_RATE_LIMITED",
   SEC_REQUEST_TOO_LARGE: "SEC_REQUEST_TOO_LARGE",
   SEC_UNSUPPORTED_MEDIA_TYPE: "SEC_UNSUPPORTED_MEDIA_TYPE",
+
+  // --- V1: the guard's scan results (ADR-014 §5.6) ------------------------
+  SCAN_QR_INVALID: "SCAN_QR_INVALID",
+  SCAN_QR_EXPIRED: "SCAN_QR_EXPIRED",
+  SCAN_ALREADY_CHECKED_IN: "SCAN_ALREADY_CHECKED_IN",
+  SCAN_ALREADY_CHECKED_OUT: "SCAN_ALREADY_CHECKED_OUT",
+  SCAN_MOTORCYCLE_NOT_VERIFIED: "SCAN_MOTORCYCLE_NOT_VERIFIED",
+  SCAN_UNPAID_FEE: "SCAN_UNPAID_FEE",
+  SCAN_MOTORCYCLE_MISMATCH: "SCAN_MOTORCYCLE_MISMATCH",
+  SCAN_RIDER_NOT_AUTHORIZED: "SCAN_RIDER_NOT_AUTHORIZED",
+  SCAN_EXIT_PASS_LOST: "SCAN_EXIT_PASS_LOST",
+
+  // --- V1: members and registrations -------------------------------------
+  MEMBER_PHONE_TAKEN: "MEMBER_PHONE_TAKEN",
+  MOTORCYCLE_ALREADY_REGISTERED: "MOTORCYCLE_ALREADY_REGISTERED",
+  MOTORCYCLE_NOT_FOUND: "MOTORCYCLE_NOT_FOUND",
+  REGISTRATION_NOT_FOUND: "REGISTRATION_NOT_FOUND",
+  REGISTRATION_ALREADY_REVIEWED: "REGISTRATION_ALREADY_REVIEWED",
+  UPLOAD_INVALID_IMAGE: "UPLOAD_INVALID_IMAGE",
+
+  // --- V1: guests and payments --------------------------------------------
+  GUEST_CREDENTIAL_INVALID: "GUEST_CREDENTIAL_INVALID",
+  PAYMENT_PROVIDER_FAILED: "PAYMENT_PROVIDER_FAILED",
 } as const;
 
 /** A literal union of every error code the API can emit. */
@@ -146,6 +169,26 @@ export const ERROR_STATUS: Record<ErrorCode, number> = {
   SEC_RATE_LIMITED: 429,
   SEC_REQUEST_TOO_LARGE: 413,
   SEC_UNSUPPORTED_MEDIA_TYPE: 415,
+
+  SCAN_QR_INVALID: 400,
+  SCAN_QR_EXPIRED: 410,
+  SCAN_ALREADY_CHECKED_IN: 409,
+  SCAN_ALREADY_CHECKED_OUT: 409,
+  SCAN_MOTORCYCLE_NOT_VERIFIED: 409,
+  SCAN_UNPAID_FEE: 409,
+  SCAN_MOTORCYCLE_MISMATCH: 409,
+  SCAN_RIDER_NOT_AUTHORIZED: 403,
+  SCAN_EXIT_PASS_LOST: 409,
+
+  MEMBER_PHONE_TAKEN: 409,
+  MOTORCYCLE_ALREADY_REGISTERED: 409,
+  MOTORCYCLE_NOT_FOUND: 404,
+  REGISTRATION_NOT_FOUND: 404,
+  REGISTRATION_ALREADY_REVIEWED: 409,
+  UPLOAD_INVALID_IMAGE: 400,
+
+  GUEST_CREDENTIAL_INVALID: 401,
+  PAYMENT_PROVIDER_FAILED: 502,
 };
 
 /** The default human-readable message for each error code. */
@@ -205,4 +248,24 @@ export const ERROR_MESSAGE: Record<ErrorCode, string> = {
   SEC_RATE_LIMITED: "Too many requests.",
   SEC_REQUEST_TOO_LARGE: "The request body is too large.",
   SEC_UNSUPPORTED_MEDIA_TYPE: "The content type is not supported.",
+
+  SCAN_QR_INVALID: "This QR code cannot be used for this scan.",
+  SCAN_QR_EXPIRED: "This QR code has expired. Ask the rider for a new one.",
+  SCAN_ALREADY_CHECKED_IN: "This motorcycle already has an active parking session.",
+  SCAN_ALREADY_CHECKED_OUT: "This exit pass has already been used.",
+  SCAN_MOTORCYCLE_NOT_VERIFIED: "This motorcycle is not verified yet. Registration check required.",
+  SCAN_UNPAID_FEE: "The parking fee is not paid yet.",
+  SCAN_MOTORCYCLE_MISMATCH: "The motorcycle does not match. Do not release it.",
+  SCAN_RIDER_NOT_AUTHORIZED: "This rider is not authorized for this motorcycle.",
+  SCAN_EXIT_PASS_LOST: "This exit pass was replaced or reported lost. Supervisor review required.",
+
+  MEMBER_PHONE_TAKEN: 'This phone number is already registered. Use "Sign in on this phone".',
+  MOTORCYCLE_ALREADY_REGISTERED: "This motorcycle is already registered. Ask to share it instead.",
+  MOTORCYCLE_NOT_FOUND: "The motorcycle does not exist.",
+  REGISTRATION_NOT_FOUND: "The registration does not exist.",
+  REGISTRATION_ALREADY_REVIEWED: "This registration has already been reviewed.",
+  UPLOAD_INVALID_IMAGE: "The photo must be a JPEG or PNG image.",
+
+  GUEST_CREDENTIAL_INVALID: "This parking could not be found. Recover it with your recovery code.",
+  PAYMENT_PROVIDER_FAILED: "The payment could not be started. Try again.",
 };

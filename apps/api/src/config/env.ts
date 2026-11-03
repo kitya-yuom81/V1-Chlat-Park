@@ -62,6 +62,11 @@ export const EnvSchema = z
     // --- secrets ---------------------------------------------------------
     PLATE_PEPPER: z.string().min(16, "must be at least 16 characters long"),
     ENCRYPTION_KEY: z.string().min(16, "must be at least 16 characters long"),
+    // Signs every SmartPass QR (`SP1.<id>.<version>.<mac>`, ADR-014 §3). The
+    // QR stays the same until the member taps "Change QR", so the server must
+    // be able to compute it again: it is signed, never stored. Changing this
+    // secret changes every member's SmartPass at once.
+    SMARTPASS_SECRET: z.string().min(32, "must be at least 32 characters long"),
 
     // --- http ------------------------------------------------------------
     API_PORT: z.coerce.number().int().min(1).max(65535).default(3001),
@@ -72,6 +77,18 @@ export const EnvSchema = z
     RATE_LIMIT_LIMIT: z.coerce.number().int().min(1).default(120),
     RATE_LIMIT_LOGIN_TTL_MS: z.coerce.number().int().min(100).default(900_000),
     RATE_LIMIT_LOGIN_LIMIT: z.coerce.number().int().min(1).default(10),
+
+    // --- uploads (V1, ADR-014) ---------------------------------------------
+    // Where member and motorcycle photos are kept: a folder on the API's disk
+    // in development, relative to the API's working directory. The photos are
+    // personal data and are never served as public files.
+    UPLOAD_DIR: z.string().trim().min(1).default("var/uploads"),
+
+    // --- payments (V1, ADR-014 §5) -----------------------------------------
+    // Who takes the riders' KHQR payments. The MVP has one: `test-bank`, a
+    // stand-in that lets a demo mark a payment paid or failed. Its confirm
+    // route never answers in production. The real provider is added later.
+    PAYMENT_PROVIDER: z.enum(["test-bank"]).default("test-bank"),
   })
   .superRefine((env, ctx) => {
     if (env.JWT_ACCESS_SECRET === env.JWT_REFRESH_SECRET) {

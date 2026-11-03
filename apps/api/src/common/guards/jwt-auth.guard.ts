@@ -3,8 +3,19 @@ import { Reflector } from "@nestjs/core";
 import { JwtService } from "@nestjs/jwt";
 
 import { ACTOR_HEADER, type AccessTokenPayload, type ActorContext } from "../auth/actor.js";
+import {
+  ACCESS_COOKIE,
+  CSRF_COOKIE,
+  CSRF_HEADER,
+  csrfTokenFor,
+  parseCookies,
+  safeEqual,
+} from "../auth/cookies.js";
 import { IS_PUBLIC_KEY } from "../decorators/public.decorator.js";
 import { ApiException } from "../errors/api-exception.js";
+
+/** Methods that never change state, so they need no CSRF token. */
+const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 
 /**
  * The authentication guard.
@@ -13,6 +24,17 @@ import { ApiException } from "../errors/api-exception.js";
  * permission guard's job. The two are separate on purpose: an
  * authentication failure (401) and an authorization failure (403) are
  * different answers, and a client needs to be able to tell them apart.
+ *
+ * The token is read from the `Authorization: Bearer` header first, then from
+ * the `chlat_at` cookie the browser sends. A cookie is sent by the browser
+ * automatically — even when another website triggers the request — so a
+ * **cookie-authenticated mutation** must also carry the CSRF token in the
+ * `X-CSRF-Token` header (AUTH-013). A Bearer token is never sent
+ * automatically, so it needs no CSRF token.
+ *
+ * This guard is stateless: it checks the token's signature and expiry only.
+ * Whether the account is still active is checked against the database by
+ * `ActiveSessionGuard`, which runs after the permission guard.
  *
  * The guard is registered globally (`APP_GUARD`) and honours `@Public()`:
  * a public route is passed through untouched.
@@ -33,11 +55,15 @@ export class JwtAuthGuard implements CanActivate {
     }
 
     const request = context.switchToHttp().getRequest<{
+      method: string;
       headers: Record<string, string | string[] | undefined>;
       [ACTOR_HEADER]?: ActorContext;
     }>();
 
-    const token = extractToken(request.headers);
+    const cookies = parseCookies(request.headers["cookie"]);
+    const bearer = extractBearerToken(request.headers);
+    const token = bearer ?? cookies[ACCESS_COOKIE];
+
     if (!token) {
       throw new ApiException("AUTH_TOKEN_MISSING");
     }
@@ -53,6 +79,12 @@ export class JwtAuthGuard implements CanActivate {
       throw new ApiException("AUTH_TOKEN_INVALID", "Only an access token is accepted.");
     }
 
+    // The CSRF check: only for a cookie-authenticated, state-changing request.
+    const fromCookie = bearer === undefined;
+    if (fromCookie && !SAFE_METHODS.has(request.method.toUpperCase())) {
+      assertCsrf(request.headers, cookies, payload.sid);
+    }
+
     const actor: ActorContext = {
       userId: payload.sub,
       role: payload.role,
@@ -60,6 +92,7 @@ export class JwtAuthGuard implements CanActivate {
       ownerProfileId: payload.ownerProfileId ?? null,
       guardProfileId: payload.guardProfileId ?? null,
       authzVersion: payload.authzVersion ?? 0,
+      sessionId: payload.sid ?? null,
     };
 
     request[ACTOR_HEADER] = actor;
@@ -69,11 +102,40 @@ export class JwtAuthGuard implements CanActivate {
 }
 
 /**
+ * The double-submit CSRF check (AUTH-013).
+ *
+ * The header must equal the cookie (proof the page could read this site's
+ * cookies), and both must equal the token derived from the session id in the
+ * access token (proof the CSRF token belongs to *this* session).
+ *
+ * @internal
+ */
+function assertCsrf(
+  headers: Record<string, string | string[] | undefined>,
+  cookies: Record<string, string>,
+  sessionId: string | undefined,
+): void {
+  const raw = headers[CSRF_HEADER];
+  const header = Array.isArray(raw) ? raw[0] : raw;
+  const cookie = cookies[CSRF_COOKIE];
+
+  if (!header || !cookie || !sessionId) {
+    throw new ApiException("AUTH_CSRF_INVALID");
+  }
+
+  if (!safeEqual(header, cookie) || !safeEqual(header, csrfTokenFor(sessionId))) {
+    throw new ApiException("AUTH_CSRF_INVALID");
+  }
+}
+
+/**
  * Read the bearer token from the `Authorization` header.
  *
  * @internal
  */
-function extractToken(headers: Record<string, string | string[] | undefined>): string | undefined {
+function extractBearerToken(
+  headers: Record<string, string | string[] | undefined>,
+): string | undefined {
   const header = headers["authorization"] ?? headers["Authorization"];
   const value = Array.isArray(header) ? header[0] : header;
 

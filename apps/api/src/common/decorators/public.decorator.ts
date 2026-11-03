@@ -12,14 +12,17 @@ export const IS_PUBLIC_KEY = "chlat:isPublic";
  * `@chlat/contracts` (`PUBLIC_ROUTE_ALLOWLIST`), and the route-audit test
  * fails the build when it does not.
  *
- * The public surface is exactly:
+ * The public surface is the allowlist itself. In short:
  *
  * | Route | Why |
  * |---|---|
- * | `POST /auth/login` | There is no session yet. |
- * | `POST /auth/refresh` | The access token is expired by definition. |
- * | `POST /entry-claims/claim` | The claim token *is* the credential. |
- * | `GET /health/live` | A liveness probe. |
- * | `GET /health/ready` | A readiness probe. |
+ * | `POST /auth/login`, `POST /auth/refresh` | There is no session yet, or it has expired. |
+ * | `GET /health/live`, `GET /health/ready` | Probes. |
+ * | `POST /members/register`, `/members/device-link*` | A member has no account yet, or a new phone. |
+ * | `POST /guest/*` | A guest has no account; the guest credential in the body is the proof. |
+ * | `GET /public/sites/{siteCode}` | The poster page: site name and price only. |
+ * | `POST /payments/test-bank/{paymentId}/confirm` | The test bank; 404 in production. |
+ *
+ * Every public route with a body has its own rate-limit bucket.
  */
 export const Public = (): MethodDecorator & ClassDecorator => SetMetadata(IS_PUBLIC_KEY, true);

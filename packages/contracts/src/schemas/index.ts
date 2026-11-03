@@ -11,3 +11,4 @@ export * from "./parking.js";
 export * from "./ticket.js";
 export * from "./payment.js";
 export * from "./admin.js";
+export * from "./rider.js";

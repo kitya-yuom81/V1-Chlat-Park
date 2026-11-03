@@ -82,6 +82,23 @@ describe("the role map", () => {
     expect(ROLE_PERMISSIONS.owner).toContain("site.pricing.manage");
   });
 
+  it("lets a guard and an owner verify riders, but never a member", () => {
+    expect(ROLE_PERMISSIONS.guard).toContain("site.riders.verify");
+    expect(ROLE_PERMISSIONS.owner).toContain("site.riders.verify");
+    expect(ROLE_PERMISSIONS.user).not.toContain("site.riders.verify");
+  });
+
+  it("gives a member the V1 self-service permissions (ADR-014)", () => {
+    for (const key of [
+      "account.profile.manage",
+      "account.motorcycles.manage",
+      "account.sessions.read",
+      "account.payments.create",
+    ] as const) {
+      expect(ROLE_PERMISSIONS.user).toContain(key);
+    }
+  });
+
   it("gives a registered user only self-scoped permissions", () => {
     for (const key of ROLE_PERMISSIONS.user) {
       expect(PERMISSIONS[key].scopeKind).toBe("self");
