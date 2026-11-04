@@ -13,7 +13,7 @@ export function Logo({ light = false }: { light?: boolean }) {
   return (
     <div className={`logo ${light ? "logo-light" : ""}`}>
       {/* A plain <img>: a small static logo. */}
-      <img src="/rider/chlatpark-logo.png" alt="ChlatPark" width={172} height={39} />
+      <img src="/rider/chlatpark-logo.svg" alt="ChlatPark" width={172} height={39} />
     </div>
   );
 }

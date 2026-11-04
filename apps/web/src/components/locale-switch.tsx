@@ -68,8 +68,8 @@ export function LocaleSwitch() {
                 aria-current={isCurrent ? "page" : undefined}
                 className={
                   isCurrent
-                    ? "block rounded-full bg-surface px-2.5 py-1 text-[13px] font-semibold text-ink-950 shadow-sm"
-                    : "block rounded-full px-2.5 py-1 text-[13px] font-medium text-ink-600 transition-colors hover:bg-surface hover:text-ink-950"
+                    ? "block rounded-full bg-surface px-2 py-1 text-[13px] font-semibold text-ink-950 shadow-sm"
+                    : "block rounded-full px-2 py-1 text-[13px] font-medium text-ink-600 transition-colors hover:bg-surface hover:text-ink-950"
                 }
               >
                 {t(LOCALE_LABEL_KEYS[locale])}

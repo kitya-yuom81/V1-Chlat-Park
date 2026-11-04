@@ -66,7 +66,11 @@ export default async function AdminRevenuePage({
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-      <PageHeader eyebrow={t("revenue")} title="Revenue" subtitle="Platform-wide revenue and payment exceptions." />
+      <PageHeader
+        eyebrow={t("revenue")}
+        title="Revenue"
+        subtitle="Platform-wide revenue and payment exceptions."
+      />
 
       <PeriodFilter action={base} from={from ?? ""} to={to ?? ""} />
 

@@ -76,6 +76,29 @@ test.describe("the landing page", () => {
 });
 
 test.describe("the navigation", () => {
+  /**
+   * The four destinations must be reachable at every width.
+   *
+   * They were briefly hidden behind a width breakpoint, which left a visitor
+   * on a phone with no way to reach the owner or admin surfaces except by
+   * typing the URL. This test is the guard against that coming back.
+   */
+  for (const width of [320, 390, 768, 1440] as const) {
+    test(`shows every destination at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/en");
+
+      const header = page.getByRole("banner");
+
+      for (const name of ["Park here", "Guard dashboard", "Owner dashboard", "Admin dashboard"]) {
+        await expect(
+          header.getByRole("link", { name, exact: true }),
+          `"${name}" must be visible at ${width}px`,
+        ).toBeVisible();
+      }
+    });
+  }
+
   for (const locale of LOCALES) {
     test(`the header links keep the ${locale} prefix`, async ({ page }) => {
       await page.goto(`/${locale}`);
@@ -147,8 +170,11 @@ test.describe("the placeholder pages", () => {
       expect(response?.status()).toBe(200);
 
       // Every page of the app opens with a heading, and so does every
-      // placeholder page.
-      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      // placeholder page. The rider surfaces carry a top-bar title and a
+      // content title, both level 1, so the first one is the one asserted;
+      // the point of this test is that the page mounted, not the heading
+      // count.
+      await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
 
       // A page that failed to mount is replaced by the Next.js error
       // overlay; the app's own chrome is gone with it.
