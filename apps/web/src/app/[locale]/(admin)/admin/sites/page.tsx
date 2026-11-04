@@ -32,6 +32,7 @@ export default async function AdminSitesPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const te = await getTranslations({ locale, namespace: "admin.empty" });
+  const t = await getTranslations({ locale, namespace: "admin.eyebrows" });
   const requested = await searchParams;
 
   const search = (requested.search ?? "").trim().slice(0, 120);
@@ -64,15 +65,16 @@ export default async function AdminSitesPage({
   const sites = result.ok ? result.data.sites : [];
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10">
+    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <PageHeader
+        eyebrow={t("sites")}
         title="Platform sites"
         subtitle="Every parking site, its owner, status and current activity."
       />
 
       <form
         method="GET"
-        className="surface mt-6 grid gap-4 rounded-lg p-4 sm:grid-cols-2 lg:grid-cols-[1fr_180px_1fr_120px_auto_auto] lg:items-end"
+        className="surface mt-6 grid gap-4 rounded-xl p-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1fr_180px_1fr_120px_auto_auto] xl:items-end"
       >
         <label className="flex flex-col gap-1 text-sm text-ink-700">
           Site name or code
@@ -121,7 +123,7 @@ export default async function AdminSitesPage({
         </label>
         <button
           type="submit"
-          className="h-10 rounded-md bg-ink-950 px-4 text-sm font-medium text-white hover:opacity-90"
+          className="h-10 rounded-md admin-btn-primary px-4 text-sm font-medium"
         >
           Apply
         </button>

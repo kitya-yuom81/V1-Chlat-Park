@@ -43,7 +43,7 @@ export function PeriodFilter({
       action={action}
       onSubmit={check}
       noValidate
-      className="surface mt-6 rounded-lg p-4"
+      className="surface mt-6 rounded-xl p-4"
     >
       <div className="flex flex-wrap items-end gap-4">
         <label className="flex flex-col gap-1 text-sm text-ink-700">
@@ -71,7 +71,7 @@ export function PeriodFilter({
         {children}
         <button
           type="submit"
-          className="rounded-md bg-ink-950 px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+          className="admin-btn-primary rounded-md px-4 py-2 text-sm font-medium"
         >
           {t("apply")}
         </button>

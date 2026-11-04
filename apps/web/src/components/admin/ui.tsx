@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 
 import type { PeriodProblem } from "@/lib/admin/period";
 import { API_UNAVAILABLE, type AdminLoadError } from "@/lib/admin/server";
+import { Link } from "@/lib/i18n/navigation";
 
 /**
  * Small building blocks shared by the admin pages. Server components only:
@@ -12,11 +13,31 @@ import { API_UNAVAILABLE, type AdminLoadError } from "@/lib/admin/server";
  * access (`Forbidden`).
  */
 
-export function PageHeader({ title, subtitle }: { title: string; subtitle?: string }) {
+export function PageHeader({
+  title,
+  subtitle,
+  eyebrow,
+  action,
+}: {
+  title: string;
+  subtitle?: string;
+  eyebrow?: string;
+  action?: React.ReactNode;
+}) {
   return (
-    <header>
-      <h1 className="text-2xl font-bold tracking-tight text-ink-950">{title}</h1>
-      {subtitle && <p className="mt-1 text-ink-600">{subtitle}</p>}
+    <header className="flex flex-wrap items-end justify-between gap-4">
+      <div className="max-w-2xl">
+        {eyebrow && (
+          <p className="admin-eyebrow text-[11.5px] font-semibold tracking-[0.14em] uppercase">
+            {eyebrow}
+          </p>
+        )}
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink-950 sm:text-[1.75rem]">
+          {title}
+        </h1>
+        {subtitle && <p className="mt-2 text-ink-600">{subtitle}</p>}
+      </div>
+      {action}
     </header>
   );
 }
@@ -34,12 +55,74 @@ export function StatCard({
 }) {
   return (
     <article
-      className={`surface rounded-lg p-5 ${tone === "warning" ? "border border-amber-300 bg-amber-50" : ""}`}
+      className={`admin-stat surface rounded-xl p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_rgba(15,23,42,0.08)] ${
+        tone === "warning"
+          ? "border-amber-300 bg-amber-50 dark:border-amber-500/40 dark:bg-amber-500/10"
+          : ""
+      }`}
     >
       <p className="text-sm font-medium text-ink-600">{label}</p>
       <p className="mt-3 text-2xl font-semibold tabular-nums text-ink-950">{value}</p>
       {note && <p className="mt-2 text-xs text-ink-500">{note}</p>}
     </article>
+  );
+}
+
+/**
+ * A section title with the console's accent rule.
+ *
+ * Every report uses the same shape: a short rule, the title, and — when the
+ * section leads somewhere — a quiet link with an arrow that moves on hover.
+ */
+export function SectionHeading({
+  title,
+  description,
+  href,
+  linkLabel,
+}: {
+  title: string;
+  description?: string;
+  href?:
+    | "/admin"
+    | "/admin/revenue"
+    | "/admin/adoption"
+    | "/admin/owners"
+    | "/admin/sites"
+    | "/admin/audit";
+  linkLabel?: string;
+}) {
+  return (
+    <div className="flex flex-wrap items-end justify-between gap-3 border-b border-ink-200 pb-3">
+      <div>
+        <h2 className="flex items-center gap-2.5 text-lg font-semibold tracking-tight text-ink-900">
+          <span className="admin-accent-bar h-4 w-1 rounded-full" aria-hidden="true" />
+          {title}
+        </h2>
+        {description && <p className="mt-1 text-sm text-ink-600">{description}</p>}
+      </div>
+      {href && linkLabel && (
+        <Link
+          href={href}
+          className="group inline-flex items-center gap-1 text-sm font-medium text-ink-600 transition-colors hover:text-ink-950"
+        >
+          {linkLabel}
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className="transition-transform duration-150 group-hover:translate-x-0.5"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </Link>
+      )}
+    </div>
   );
 }
 
@@ -53,9 +136,12 @@ export function Panel({
   children: React.ReactNode;
 }) {
   return (
-    <section className="surface mt-8 overflow-hidden rounded-lg">
-      <div className="border-b border-ink-100 px-5 py-4">
-        <h2 className="text-lg font-semibold text-ink-900">{title}</h2>
+    <section className="surface mt-6 overflow-hidden rounded-xl">
+      <div className="border-b border-ink-200 px-5 py-4">
+        <h2 className="flex items-center gap-2.5 text-base font-semibold tracking-tight text-ink-900">
+          <span className="admin-accent-bar h-4 w-1 rounded-full" aria-hidden="true" />
+          {title}
+        </h2>
         {description && <p className="mt-1 text-sm text-ink-600">{description}</p>}
       </div>
       {children}
@@ -84,7 +170,10 @@ export function DataTable({
         <thead className="bg-ink-50">
           <tr>
             {headers.map((header) => (
-              <th key={header} className="px-5 py-3 font-medium text-ink-600">
+              <th
+                key={header}
+                className="px-5 py-3 text-[11px] font-semibold tracking-[0.06em] text-ink-500 uppercase"
+              >
                 {header}
               </th>
             ))}
@@ -135,12 +224,12 @@ export async function ErrorNotice({
   return (
     <div
       role="alert"
-      className="mt-6 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-900"
+      className="mt-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900 dark:border-red-500/40 dark:bg-red-500/10 dark:text-red-200"
     >
       <p className="font-medium">{title ?? t("loadFailed")}</p>
       <p className="mt-1">{body}</p>
       {error.kind === "invalid" && error.message && (
-        <p className="mt-1 text-xs text-red-800">{error.message}</p>
+        <p className="mt-1 text-xs text-red-800 dark:text-red-300">{error.message}</p>
       )}
       <div className="mt-3 flex flex-wrap gap-3">
         {error.kind === "unavailable" && (
@@ -161,7 +250,7 @@ export async function ErrorNotice({
         )}
       </div>
       {error.requestId && (
-        <p className="mt-3 text-xs text-red-700">
+        <p className="mt-3 text-xs text-red-700 dark:text-red-300">
           {t("requestId")}: {error.requestId}
         </p>
       )}
@@ -182,7 +271,7 @@ export async function FilterProblem({
   return (
     <div
       role="alert"
-      className="mt-6 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950"
+      className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-100"
     >
       <p className="font-medium">{ts("filterTitle")}</p>
       <p className="mt-1">{t(problem)}</p>
@@ -199,7 +288,7 @@ export async function FilterProblem({
 /** Nothing to show yet — not an error. */
 export function EmptyState({ title, body }: { title: string; body?: string }) {
   return (
-    <div role="status" className="surface mt-6 rounded-lg p-8 text-center">
+    <div role="status" className="surface mt-6 rounded-xl p-8 text-center">
       <p className="font-medium text-ink-900">{title}</p>
       {body && <p className="mt-1 text-sm text-ink-600">{body}</p>}
     </div>
@@ -226,13 +315,13 @@ export function PageSkeleton({ label }: { label: string }) {
       <Bone className="mt-3 h-4 w-96 max-w-full" />
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[0, 1, 2, 3].map((key) => (
-          <div key={key} className="surface rounded-lg p-5">
+          <div key={key} className="surface rounded-xl p-5">
             <Bone className="h-4 w-24" />
             <Bone className="mt-4 h-7 w-32" />
           </div>
         ))}
       </div>
-      <div className="surface mt-8 rounded-lg p-5">
+      <div className="surface mt-8 rounded-xl p-5">
         <Bone className="h-5 w-40" />
         {[0, 1, 2, 3, 4].map((key) => (
           <Bone key={key} className="mt-4 h-4 w-full" />
@@ -246,7 +335,7 @@ export function Notice({ children }: { children: React.ReactNode }) {
   return (
     <div
       role="status"
-      className="mt-6 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950"
+      className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-100"
     >
       {children}
     </div>
@@ -308,7 +397,9 @@ export function StatusBadge({ active, on, off }: { active: boolean; on: string; 
   return (
     <span
       className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium ${
-        active ? "bg-green-50 text-green-700" : "bg-ink-100 text-ink-700"
+        active
+          ? "bg-green-50 text-green-700 dark:bg-emerald-500/15 dark:text-emerald-300"
+          : "bg-ink-100 text-ink-700"
       }`}
     >
       {active ? on : off}

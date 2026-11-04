@@ -21,7 +21,9 @@
     "comingSoon": "Coming soon",
     "comingSoonDescription": "This surface is part of the platform build-out. It is not implemented yet.",
     "signIn": "Sign in",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode"
   },
   "nav": {
     "home": "Home",
@@ -39,6 +41,51 @@
     "guardCta": "I am the guard — open the dashboard",
     "ownerCta": "I own a parking site",
     "adminCta": "Platform administration",
+    "eyebrow": "Smart motorcycle parking",
+    "heroTitle": "Parking, without the paper ticket.",
+    "lead": "Chlat Park replaces the paper ticket with a digital QR pass and verifies every motorcycle by its plate — faster entry, safer exits.",
+    "parkCta": "Park here",
+    "guardShort": "Guard dashboard",
+    "heroMeta": "No app to install — it works from your phone camera.",
+    "ticketActive": "Active",
+    "ticketPlate": "Plate",
+    "ticketSite": "Site",
+    "ticketEntry": "Entry",
+    "ticketVerified": "Verified at exit by plate",
+    "whyTitle": "Why Chlat Park",
+    "whySubtitle": "One digital pass, checked against the plate on record.",
+    "why1Title": "Digital QR pass",
+    "why1Body": "The entry QR becomes an e-ticket on the rider's phone. Nothing to print, nothing to lose.",
+    "why2Title": "Plate verification",
+    "why2Body": "Every exit is matched to the motorcycle's plate, so the right bike leaves.",
+    "why3Title": "Faster at the gate",
+    "why3Body": "A guard scans once and the system confirms the payment and the release.",
+    "stepsSubtitle": "Three steps, from the gate to the exit.",
+    "staffTitle": "For parking teams",
+    "staffBody": "Running a site or the whole platform? Use the same system the guards use.",
+    "staffOwner": "Owner dashboard",
+    "staffAdmin": "Admin dashboard",
+    "facebookTitle": "Follow Chlat Park",
+    "facebookBody": "Product updates, new sites, and parking tips.",
+    "facebookCta": "Facebook",
+    "sections": {
+      "label": "On this page",
+      "overview": "Overview",
+      "why": "Why Chlat Park",
+      "how": "How it works",
+      "teams": "For parking teams",
+      "follow": "Stay in touch"
+    },
+    "whyEyebrow": "The difference",
+    "howEyebrow": "The flow",
+    "teamsEyebrow": "For staff",
+    "followEyebrow": "Stay in touch",
+    "teamGuardTitle": "Guard dashboard",
+    "teamGuardBody": "Open the gate tablet: registrations, entry, exit and device pairing.",
+    "teamOwnerTitle": "Owner dashboard",
+    "teamOwnerBody": "See your sites, sessions and revenue in one place.",
+    "teamAdminTitle": "Admin dashboard",
+    "teamAdminBody": "Platform revenue, adoption, sites, owners and the audit log.",
     "howItWorks": {
       "title": "How it works",
       "step1": {
@@ -433,6 +480,7 @@
   },
   "admin": {
     "dashboard": {
+      "eyebrow": "Platform overview",
       "title": "Platform administration",
       "subtitle": "The last 30 days at a glance.",
       "revenue": "Revenue",
@@ -466,7 +514,8 @@
       "sites": "Sites",
       "audit": "Audit log",
       "signedInAs": "Signed in as",
-      "signOut": "Sign out"
+      "signOut": "Sign out",
+      "viewSite": "View site"
     },
     "forbidden": {
       "title": "No access",
@@ -512,10 +561,33 @@
       "ownersFiltered": "No owners match these filters.",
       "auditNone": "Nothing was recorded in this period.",
       "auditFiltered": "No entries match these filters."
+    },
+    "eyebrows": {
+      "revenue": "Money",
+      "adoption": "Usage",
+      "owners": "Businesses",
+      "sites": "Locations",
+      "audit": "Accountability"
     }
   },
   "footer": {
-    "built": "Chlat-Park — E-Ticket Parking"
+    "built": "Chlat-Park — E-Ticket Parking",
+    "tagline": "Smart motorcycle parking — a digital QR pass and plate verification instead of a paper ticket.",
+    "product": "Product",
+    "explore": "Explore",
+    "follow": "Follow",
+    "parkHere": "Park here",
+    "guard": "Guard dashboard",
+    "owner": "Owner dashboard",
+    "admin": "Admin dashboard",
+    "overview": "Overview",
+    "why": "Why Chlat Park",
+    "how": "How it works",
+    "teams": "Parking teams",
+    "followCta": "Chlat Park on Facebook",
+    "followNote": "Product updates and new parking sites.",
+    "rights": "© {year} Chlat Park. All rights reserved.",
+    "backToTop": "Back to top"
   },
   "login": {
     "title": "Staff sign in",

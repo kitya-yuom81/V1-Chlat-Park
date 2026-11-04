@@ -11,7 +11,17 @@
  * and one accent for the primary action. A parking gate is a utilitarian
  * place; the interface has to be readable in daylight, on a phone, by
  * someone who is in a hurry.
+ *
+ * ## The theme
+ *
+ * Light is the default. `.dark` on `<html>` flips the neutral scale — the ink
+ * ramp is re-pointed so every existing `text-ink-900` / `bg-ink-50` /
+ * `border-ink-200` utility keeps its meaning — and swaps the paper tokens.
+ * That is why no page has to be written twice: a component says "this text is
+ * ink-900", not "this text is #0f172a".
  */
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   /* --- Colour --------------------------------------------------------- */
@@ -26,6 +36,10 @@
   --color-ink-800: oklch(0.24 0.018 250);
   --color-ink-900: oklch(0.17 0.02 250);
   --color-ink-950: oklch(0.11 0.022 250);
+
+  /* The paper the pages sit on, and the card that sits on the paper. */
+  --color-canvas: oklch(0.98 0.002 250);
+  --color-surface: oklch(1 0 0);
 
   --color-accent-400: oklch(0.72 0.16 155);
   --color-accent-500: oklch(0.63 0.17 155);
@@ -46,20 +60,53 @@
 }
 
 /*
+ * The dark theme.
+ *
+ * The ink ramp is mirrored: 50 becomes the deepest paper, 950 the brightest
+ * ink. A component that asks for `text-ink-600` therefore gets a light grey
+ * in dark mode without a `dark:` variant. Accent-700 is lifted because a
+ * green that reads on white is too dim on near-black.
+ */
+:root.dark {
+  color-scheme: dark;
+
+  --color-canvas: oklch(0.145 0.012 250);
+  --color-surface: oklch(0.19 0.014 250);
+
+  --color-ink-50: oklch(0.14 0.014 250);
+  --color-ink-100: oklch(0.18 0.015 250);
+  --color-ink-200: oklch(0.25 0.016 250);
+  --color-ink-300: oklch(0.33 0.016 250);
+  --color-ink-400: oklch(0.44 0.014 250);
+  --color-ink-500: oklch(0.58 0.012 250);
+  --color-ink-600: oklch(0.68 0.01 250);
+  --color-ink-700: oklch(0.76 0.008 250);
+  --color-ink-800: oklch(0.86 0.006 250);
+  --color-ink-900: oklch(0.93 0.004 250);
+  --color-ink-950: oklch(0.97 0.002 250);
+
+  --color-accent-700: oklch(0.78 0.14 155);
+}
+
+/*
  * The base layer. `font-sans` is set on the body so Khmer text picks up a
  * Khmer-capable face, and the language attribute drives the fallback.
  */
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
   }
 
   body {
-    background-color: var(--color-ink-50);
+    background-color: var(--color-canvas);
     color: var(--color-ink-900);
     font-family: var(--font-sans);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease;
   }
 
   :lang(km) {
@@ -72,11 +119,26 @@
     outline: 2px solid var(--color-accent-600);
     outline-offset: 2px;
   }
+
+  /* A theme change should not make the whole page flash. Only the surfaces
+     that carry a colour transition need it. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
 @layer components {
   .surface {
-    background-color: white;
+    background-color: var(--color-surface);
     border: 1px solid var(--color-ink-200);
     border-radius: var(--radius-card);
   }
@@ -93,7 +155,12 @@
     line-height: 1.25rem;
     transition:
       background-color 120ms ease,
-      border-color 120ms ease;
+      border-color 120ms ease,
+      transform 120ms ease;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
   }
 
   .btn-primary {
@@ -106,7 +173,7 @@
   }
 
   .btn-secondary {
-    background-color: white;
+    background-color: var(--color-surface);
     color: var(--color-ink-800);
     border: 1px solid var(--color-ink-300);
   }
@@ -119,5 +186,73 @@
     color: var(--color-accent-700);
     text-decoration: underline;
     text-underline-offset: 2px;
+  }
+
+  /*
+   * A header navigation link: the hover state is a line that grows from the
+   * left, so the bar stays calm until the pointer is on a destination.
+   */
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.25rem;
+    color: var(--color-ink-700);
+    transition: color 140ms ease;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 160ms ease;
+  }
+
+  .nav-link:hover {
+    color: var(--color-ink-950);
+  }
+
+  .nav-link:hover::after,
+  .nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  .nav-link[aria-current="page"] {
+    color: var(--color-ink-950);
+  }
+}
+
+/*
+ * Scroll reveal. Pure CSS: browsers that support view timelines animate a
+ * section in as it enters the viewport; every other browser shows it at
+ * once. No JavaScript, no hydration cost, and `prefers-reduced-motion` turns
+ * it off.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes chlat-rise {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .reveal {
+      animation: chlat-rise linear both;
+      animation-timeline: view();
+      /* Finish as the element comes into view, not half-way up the page:
+         a button at the bottom edge must not look disabled. */
+      animation-range: entry 0% entry 75%;
+    }
   }
 }

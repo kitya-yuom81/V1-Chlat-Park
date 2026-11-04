@@ -25,14 +25,9 @@ const LOCALE_LABEL_KEYS = {
  * keep it, so `/en/me/pass` links to `/km/me/pass` and not to the
  * locale root.
  *
- * `usePathname` is next-intl's, not Next's: it returns the path **without**
- * the locale prefix, and `Link` puts the prefix of the target locale back
- * on. The path therefore survives the switch, and a link can never produce
- * a URL without a locale.
- *
- * It is deliberately **not** a `navigation` landmark. The site's own
- * navigation is the `nav` element in the header, and this is a control of
- * the chrome rather than a link into the site map.
+ * It is drawn as a segmented control: a globe, then the two languages in one
+ * pill, with the current one raised. It stays compact enough for a 360px
+ * phone, where an explicit "Language" label would not fit.
  */
 export function LocaleSwitch() {
   const t = useTranslations("common");
@@ -40,9 +35,27 @@ export function LocaleSwitch() {
   const pathname = usePathname();
 
   return (
-    <div className="ml-auto flex items-center gap-2 text-sm">
-      <span className="text-ink-500">{t("language")}</span>
-      <ul className="flex items-center gap-1" aria-label={t("language")}>
+    <div className="flex shrink-0 items-center gap-2">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        className="hidden text-ink-400 lg:block"
+      >
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+      </svg>
+
+      <ul
+        aria-label={t("language")}
+        className="flex items-center gap-0.5 rounded-full border border-ink-200 bg-ink-50 p-0.5"
+      >
         {locales.map((locale) => {
           const isCurrent = locale === currentLocale;
 
@@ -55,8 +68,8 @@ export function LocaleSwitch() {
                 aria-current={isCurrent ? "page" : undefined}
                 className={
                   isCurrent
-                    ? "rounded px-2 py-1 font-semibold text-ink-900 underline decoration-accent-600 decoration-2 underline-offset-4"
-                    : "rounded px-2 py-1 text-ink-600 hover:bg-ink-100 hover:text-ink-950"
+                    ? "block rounded-full bg-surface px-2.5 py-1 text-[13px] font-semibold text-ink-950 shadow-sm"
+                    : "block rounded-full px-2.5 py-1 text-[13px] font-medium text-ink-600 transition-colors hover:bg-surface hover:text-ink-950"
                 }
               >
                 {t(LOCALE_LABEL_KEYS[locale])}
