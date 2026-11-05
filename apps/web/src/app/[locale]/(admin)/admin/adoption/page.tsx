@@ -38,6 +38,7 @@ export default async function AdminAdoptionPage({
   setRequestLocale(locale);
   const tp = await getTranslations({ locale, namespace: "admin.period" });
   const te = await getTranslations({ locale, namespace: "admin.empty" });
+  const t = await getTranslations({ locale, namespace: "admin.eyebrows" });
   const { from, to, granularity: requested } = await searchParams;
   const granularity: Granularity = (GRANULARITIES as readonly string[]).includes(requested ?? "")
     ? (requested as Granularity)
@@ -58,8 +59,9 @@ export default async function AdminAdoptionPage({
       });
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10">
+    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <PageHeader
+        eyebrow={t("adoption")}
         title="Adoption"
         subtitle="How the platform is used: members, guests, and the parking funnel."
       />

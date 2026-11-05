@@ -1,6 +1,40 @@
+import { execSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
 import createNextIntlPlugin from "next-intl/plugin";
 
 import type { NextConfig } from "next";
+
+/**
+ * The workspace packages are consumed from their built `dist/` (their
+ * `package.json` `exports` point there). Turbo builds them before `dev`, but
+ * starting Next from this package (`npx next dev`) skips that step, and the
+ * app then fails with:
+ *
+ *   Module not found: Can't resolve '@chlat/contracts/prefix'
+ *
+ * which takes down every page that uses the session helper — the admin layout
+ * included. Build the missing output here, once, so the app boots either way.
+ */
+function ensureWorkspaceBuilds(): void {
+  const repoRoot = fileURLToPath(new URL("../..", import.meta.url));
+  const packages = [
+    { name: "@chlat/contracts", dir: "contracts" },
+    { name: "@chlat/api-client", dir: "api-client" },
+  ];
+  const missing = packages.filter(
+    (pkg) => !existsSync(join(repoRoot, "packages", pkg.dir, "dist", "index.js")),
+  );
+
+  if (missing.length === 0) return;
+
+  const filters = missing.map((pkg) => `--filter ${pkg.name}`).join(" ");
+  execSync(`pnpm ${filters} build`, { cwd: repoRoot, stdio: "inherit" });
+}
+
+ensureWorkspaceBuilds();
 
 /**
  * The Next.js configuration.

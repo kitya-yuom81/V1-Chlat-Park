@@ -47,6 +47,7 @@ export default async function AdminAuditPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const te = await getTranslations({ locale, namespace: "admin.empty" });
+  const t = await getTranslations({ locale, namespace: "admin.eyebrows" });
   const requested = await searchParams;
 
   const action = requested.action?.trim().slice(0, 80) || undefined;
@@ -90,15 +91,16 @@ export default async function AdminAuditPage({
       });
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10">
+    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
       <PageHeader
+        eyebrow={t("audit")}
         title="Audit log"
         subtitle="Who did what, where and when. The last 7 days unless you pick dates."
       />
 
       <form
         method="GET"
-        className="surface mt-6 grid gap-4 rounded-lg p-4 sm:grid-cols-2 lg:grid-cols-4"
+        className="surface mt-6 grid gap-4 rounded-xl p-4 sm:grid-cols-2 lg:grid-cols-4"
       >
         <label className="flex flex-col gap-1 text-sm text-ink-700">
           From
@@ -170,7 +172,7 @@ export default async function AdminAuditPage({
         <div className="flex items-end gap-2">
           <button
             type="submit"
-            className="h-10 rounded-md bg-ink-950 px-4 text-sm font-medium text-white hover:opacity-90"
+            className="h-10 rounded-md admin-btn-primary px-4 text-sm font-medium"
           >
             Apply
           </button>

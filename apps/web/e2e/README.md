@@ -20,6 +20,8 @@ starts, restarts or stops anything. It only talks to what is already running.
 | -------------- | ----------------------- | ------------------------------------------------------- |
 | `E2E_BASE_URL` | `http://127.0.0.1:3000` | The web app's origin                                    |
 | `E2E_API_URL`  | `http://127.0.0.1:3001` | The API's origin                                        |
+| `E2E_ADMIN_EMAIL` | unset | The super admin the admin-console spec signs in as |
+| `E2E_ADMIN_PASSWORD` | unset | That account's password; without both, the admin spec skips |
 | `CI`           | unset                   | Switches the reporter, the retries and the worker count |
 
 Useful flags:
@@ -47,6 +49,12 @@ suite therefore covers exactly what exists:
   pages (`/login`, `/guard/login`, `/owner/sites`, `/admin`, `/p/aupp-main-gate`, `/join`) mount with
   a heading and without a Next.js error overlay, and an unknown route answers
   `404`.
+- **`admin-console.spec.ts`** — the super admin console stays one design:
+  every page renders the same frame (navigation, signed-in identity), the
+  same page header (an eyebrow plus the title), the same content column, the
+  correct active navigation item, stat cards on one grid, and no horizontal
+  overflow at 390, 768 and 1440 px. It signs in with `E2E_ADMIN_EMAIL` /
+  `E2E_ADMIN_PASSWORD`; the compose `migrate` service seeds that account.
 - **`api-health.spec.ts`** — the API answers the success envelope
   `{ success: true, data: { status: "ok" }, … }` on both health endpoints.
 

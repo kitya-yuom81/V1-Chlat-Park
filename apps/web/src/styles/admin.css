@@ -1,0 +1,78 @@
+/*
+ * The admin console's accent.
+ *
+ * The console used the site's ink and green. It now uses the product blue,
+ * the same accent as the landing page and the guard tablet, while the global
+ * theme (and every other surface) stays untouched. Everything is scoped under
+ * `.admin-shell`, so only the console changes.
+ */
+
+.admin-shell {
+  --a-blue: #2563eb;
+  --a-blue-dark: #1d4ed8;
+  --a-blue-soft: #eff6ff;
+  --a-blue-ring: rgba(37, 99, 235, 0.35);
+}
+
+:root.dark .admin-shell {
+  --a-blue: #60a5fa;
+  --a-blue-dark: #93c5fd;
+  --a-blue-soft: rgba(37, 99, 235, 0.16);
+  --a-blue-ring: rgba(96, 165, 250, 0.45);
+}
+
+.admin-shell :focus-visible {
+  outline-color: var(--a-blue);
+}
+
+/* A navigation item: the current page is a soft blue pill, not a black one. */
+.admin-shell .admin-nav-active {
+  background-color: var(--a-blue-soft);
+  color: var(--a-blue);
+  box-shadow: inset 3px 0 0 var(--a-blue);
+}
+
+.admin-shell .admin-nav-link:hover {
+  background-color: var(--a-blue-soft);
+  color: var(--a-blue);
+}
+
+/* On a phone the list is horizontal, so the marker moves to the bottom. */
+@media (max-width: 767px) {
+  .admin-shell .admin-nav-active {
+    box-shadow: inset 0 -3px 0 var(--a-blue);
+  }
+}
+
+/* The small label above a page title. */
+.admin-shell .admin-eyebrow {
+  color: var(--a-blue);
+}
+
+/* The rule beside a section title on the dashboard. */
+.admin-shell .admin-accent-bar {
+  background-color: var(--a-blue);
+}
+
+/* A stat card lifts, and its border warms to the console accent. */
+.admin-shell .admin-stat:hover {
+  border-color: color-mix(in oklab, var(--a-blue) 45%, transparent);
+}
+
+/* The primary action: Apply, Try again. */
+.admin-shell .admin-btn-primary {
+  background-color: var(--a-blue);
+  color: #fff;
+  transition:
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.admin-shell .admin-btn-primary:hover {
+  background-color: var(--a-blue-dark);
+  box-shadow: 0 8px 18px var(--a-blue-ring);
+}
+
+:root.dark .admin-shell .admin-btn-primary {
+  color: #0b1120;
+}

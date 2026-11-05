@@ -1,5 +1,8 @@
 import { getTranslations } from "next-intl/server";
 
+import "@/styles/admin.css";
+
+import { AdminNav } from "@/components/admin/nav";
 import { adminActor } from "@/lib/admin/server";
 import { signOutAction } from "@/lib/auth/actions";
 import { Link } from "@/lib/i18n/navigation";
@@ -11,16 +14,11 @@ import { Link } from "@/lib/i18n/navigation";
  * page knows its own address to come back to after signing in. The links are
  * the locale-aware `Link`, so `/admin/revenue` keeps the `/en` or `/km`
  * prefix.
+ *
+ * On a phone the side bar becomes a header strip and the navigation scrolls
+ * across; from `md` up it is a fixed column that stays in view while a long
+ * report scrolls.
  */
-const NAVIGATION = [
-  { key: "dashboard", href: "/admin" },
-  { key: "revenue", href: "/admin/revenue" },
-  { key: "adoption", href: "/admin/adoption" },
-  { key: "owners", href: "/admin/owners" },
-  { key: "sites", href: "/admin/sites" },
-  { key: "audit", href: "/admin/audit" },
-] as const;
-
 export default async function AdminLayout({
   children,
   params,
@@ -33,33 +31,36 @@ export default async function AdminLayout({
   const actor = await adminActor();
 
   return (
-    <div className="min-h-screen md:flex">
-      <aside className="w-full border-b border-ink-200 p-4 md:w-56 md:border-b-0 md:border-r">
-        <h2 className="mb-4 text-lg font-bold">{t("title")}</h2>
+    <div className="admin-shell min-h-screen md:flex">
+      <aside className="border-b border-ink-200 bg-surface px-4 py-4 md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0 md:overflow-y-auto md:border-r md:border-b-0 md:px-5 md:py-6">
+        <div className="flex items-center justify-between gap-3 md:block">
+          <h2 className="text-lg font-bold tracking-tight text-ink-950">{t("title")}</h2>
+          <Link
+            href="/"
+            className="text-xs font-medium text-ink-500 transition-colors hover:text-ink-950 md:mt-1 md:inline-block"
+          >
+            {t("viewSite")}
+          </Link>
+        </div>
 
         {actor?.role === "super_admin" && (
-          <nav aria-label={t("title")} className="flex flex-wrap gap-3 md:flex-col">
-            {NAVIGATION.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-sm text-ink-600 hover:text-ink-950"
-              >
-                {t(item.key)}
-              </Link>
-            ))}
-          </nav>
+          <div className="mt-4 md:mt-6">
+            <AdminNav />
+          </div>
         )}
 
         {actor && (
-          <div className="mt-6 border-t border-ink-100 pt-4 text-xs text-ink-500">
+          <div className="mt-5 border-t border-ink-200 pt-4 text-xs text-ink-500 md:mt-6">
             <p>{t("signedInAs")}</p>
-            <p className="mt-0.5 break-all font-medium text-ink-800">
+            <p className="mt-0.5 truncate font-medium text-ink-800">
               {actor.displayName ?? actor.email}
             </p>
             <form action={signOutAction} className="mt-3">
               <input type="hidden" name="locale" value={locale} />
-              <button type="submit" className="text-sm text-ink-600 underline hover:text-ink-950">
+              <button
+                type="submit"
+                className="rounded-md text-sm text-ink-600 underline underline-offset-2 transition-colors hover:text-ink-950"
+              >
                 {t("signOut")}
               </button>
             </form>
