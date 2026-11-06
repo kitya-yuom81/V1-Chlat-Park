@@ -45,6 +45,9 @@ services:
       SMARTPASS_SECRET: ${SMARTPASS_SECRET:?set SMARTPASS_SECRET}
       SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:?set SEED_ADMIN_EMAIL}
       SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:?set SEED_ADMIN_PASSWORD}
+      # Pilot only: also create the demo site, owner and guard accounts.
+      SEED_PILOT_DATA: ${SEED_PILOT_DATA:-false}
+      SEED_DEMO_PASSWORD: ${SEED_DEMO_PASSWORD:-}
     depends_on:
       db:
         condition: service_healthy

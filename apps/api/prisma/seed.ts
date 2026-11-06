@@ -231,7 +231,10 @@ const DEMO_GUARDS = [
 async function seedDemoData(): Promise<void> {
   const password = process.env["SEED_DEMO_PASSWORD"];
 
-  if (process.env["NODE_ENV"] === "production") {
+  // A pilot server (friends testing, no real money) may opt in with
+  // SEED_PILOT_DATA=true. Never set it on a server that takes real money.
+  const pilot = process.env["SEED_PILOT_DATA"] === "true";
+  if (process.env["NODE_ENV"] === "production" && !pilot) {
     console.log("[seed] NODE_ENV is production — no demo data created.");
     return;
   }
