@@ -61,6 +61,7 @@ jobs:
           ENCRYPTION_KEY
           SMARTPASS_SECRET
           PAYMENT_PROVIDER
+          ALLOW_TEST_BANK
           NEXT_PUBLIC_API_URL
           API_URL
           API_PORT

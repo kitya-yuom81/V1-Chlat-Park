@@ -89,6 +89,14 @@ export const EnvSchema = z
     // stand-in that lets a demo mark a payment paid or failed. Its confirm
     // route never answers in production. The real provider is added later.
     PAYMENT_PROVIDER: z.enum(["test-bank"]).default("test-bank"),
+
+    // A pilot server (friends testing, a demo) runs in production mode but has
+    // no real bank yet. `true` lets its test bank answer there; leave it unset
+    // (false) on a server that takes real money.
+    ALLOW_TEST_BANK: z
+      .enum(["true", "false"])
+      .default("false")
+      .transform((value) => value === "true"),
   })
   .superRefine((env, ctx) => {
     if (env.JWT_ACCESS_SECRET === env.JWT_REFRESH_SECRET) {

@@ -241,7 +241,8 @@ export class PaymentsService {
    * The test bank's callback: `PAID` or `FAILED` for a pending payment.
    *
    * Answers only while `PAYMENT_PROVIDER` is `test-bank`, and never in
-   * production (a 404, as if the route did not exist). Applying the same
+   * production (a 404, as if the route did not exist) unless a pilot server
+   * says so with `ALLOW_TEST_BANK=true`. Applying the same
    * result twice changes nothing; changing a settled result is refused.
    */
   async confirmTestBank(
@@ -249,7 +250,8 @@ export class PaymentsService {
     input: TestBankConfirmRequest,
   ): Promise<PaymentStatusResponse> {
     const env = getEnv();
-    if (env.NODE_ENV === "production" || env.PAYMENT_PROVIDER !== "test-bank") {
+    const testBankOn = env.NODE_ENV !== "production" || env.ALLOW_TEST_BANK;
+    if (!testBankOn || env.PAYMENT_PROVIDER !== "test-bank") {
       throw new ApiException("NOT_FOUND");
     }
 

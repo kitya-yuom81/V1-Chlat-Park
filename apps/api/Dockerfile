@@ -173,6 +173,10 @@ COPY --from=prod-deps --chown=node:node /app/packages/contracts/node_modules /ap
 COPY --from=build --chown=node:node /app/packages/contracts/dist /app/packages/contracts/dist
 COPY --from=build --chown=node:node /app/packages/contracts/package.json /app/packages/contracts/package.json
 
+# The private photo folder (UPLOAD_DIR). Created here, owned by `node`, so a
+# volume mounted on it on a server is writable by the API.
+RUN mkdir -p /app/apps/api/var/uploads && chown -R node:node /app/apps/api/var
+
 USER node
 
 EXPOSE 3001
