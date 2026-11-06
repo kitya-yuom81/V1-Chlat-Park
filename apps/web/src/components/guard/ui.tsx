@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { Icon, type IconName } from "./icon";
+import { LangToggle } from "../lang-toggle";
 
 /**
  * The guard tablet's building blocks, from the Figma prototype: the brand,
@@ -113,7 +114,10 @@ export function AppHeader({
           <strong>{title}</strong>
         </div>
       </div>
-      {trailing && <div className="header-tools">{trailing}</div>}
+      <div className="header-tools">
+        <LangToggle />
+        {trailing}
+      </div>
     </header>
   );
 }

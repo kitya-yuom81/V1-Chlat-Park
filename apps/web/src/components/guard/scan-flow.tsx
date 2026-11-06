@@ -151,7 +151,13 @@ export function ScanFlow({
   // --- the screens after a scan ------------------------------------------
   if (step.name === "entryDone") {
     return (
-      <EntryDone result={step.result} time={time} dashboardHref={dashboardHref} onNext={scanNext} />
+      <EntryDone
+        result={step.result}
+        siteId={site.id}
+        time={time}
+        dashboardHref={dashboardHref}
+        onNext={scanNext}
+      />
     );
   }
   if (step.name === "guestCheck" || step.name === "guestDone") {
@@ -179,6 +185,7 @@ export function ScanFlow({
     return (
       <ExitCheck
         step={step}
+        siteId={site.id}
         locale={locale}
         time={time}
         dashboardHref={dashboardHref}
@@ -201,6 +208,7 @@ export function ScanFlow({
     return (
       <DeviceCheck
         step={step}
+        siteId={site.id}
         dashboardHref={dashboardHref}
         onBack={scanNext}
         onNext={scanNext}
@@ -478,11 +486,13 @@ function ConfirmationHeader({ dashboardHref }: { dashboardHref: string }) {
 
 function EntryDone({
   result,
+  siteId,
   time,
   dashboardHref,
   onNext,
 }: {
   result: SmartPassEntry;
+  siteId: string;
   time: (value: string | Date | null) => string;
   dashboardHref: string;
   onNext: () => void;
@@ -501,9 +511,16 @@ function EntryDone({
             <StatusPill>{t("parked")}</StatusPill>
           </div>
           <div className="entry-session-primary">
-            <span className="entry-avatar" aria-hidden="true">
-              <Icon name="id" size={30} />
-            </span>
+            <RiderPhoto
+              siteId={siteId}
+              registrationId={rider.hasPhoto ? rider.registrationId : null}
+              alt={rider.fullName ?? ""}
+              fallback={
+                <span className="entry-avatar" aria-hidden="true">
+                  <Icon name="id" size={30} />
+                </span>
+              }
+            />
             <div className="entry-rider-block">
               <small>{t("rider")}</small>
               <strong>{rider.fullName ?? "—"}</strong>
@@ -666,6 +683,7 @@ function GuestEntry({
 
 function ExitCheck({
   step,
+  siteId,
   locale,
   time,
   dashboardHref,
@@ -677,6 +695,7 @@ function ExitCheck({
   onCloseError,
 }: {
   step: Extract<Step, { name: "exitCheck" | "exitDone" }>;
+  siteId: string;
   locale: string;
   time: (value: string | Date | null) => string;
   dashboardHref: string;
@@ -776,6 +795,15 @@ function ExitCheck({
               <Icon name={guest ? "users" : "id"} size={17} />
               {t("rider")}
             </div>
+            {!guest && (
+              <RiderPhoto
+                siteId={siteId}
+                registrationId={rider.hasPhoto ? rider.registrationId : null}
+                alt={rider.fullName ?? ""}
+                large
+                fallback={<p className="gate-photo-missing">{t("noPhoto")}</p>}
+              />
+            )}
             <div className="identity-primary">
               <div>
                 <small>{guest ? t("guest") : t("member")}</small>
@@ -883,6 +911,7 @@ function ExitCheck({
 
 function DeviceCheck({
   step,
+  siteId,
   dashboardHref,
   onBack,
   onNext,
@@ -892,6 +921,7 @@ function DeviceCheck({
   onCloseError,
 }: {
   step: Extract<Step, { name: "deviceCheck" | "deviceDone" }>;
+  siteId: string;
   dashboardHref: string;
   onBack: () => void;
   onNext: () => void;
@@ -957,6 +987,13 @@ function DeviceCheck({
               <h2>{member.fullName}</h2>
             </div>
           </div>
+          <RiderPhoto
+            siteId={siteId}
+            registrationId={step.result.photoRegistrationId}
+            alt={member.fullName}
+            large
+            fallback={<p className="gate-photo-missing">{t("noPhoto")}</p>}
+          />
           <div className="rider-detail-grid">
             <span>
               <small>{t("phone")}</small>
@@ -1033,5 +1070,36 @@ function DeviceCheck({
       </main>
       <InlineError error={error} onClose={onCloseError} />
     </div>
+  );
+}
+
+/**
+ * The member's registered photo, so the guard compares the face with the
+ * person at the gate. Served through `/api/guard/photo` with the guard's
+ * session (never a public address); the API checks the site and audits it.
+ */
+function RiderPhoto({
+  siteId,
+  registrationId,
+  alt,
+  large = false,
+  fallback,
+}: {
+  siteId: string;
+  registrationId: string | null;
+  alt: string;
+  large?: boolean;
+  fallback: React.ReactNode;
+}) {
+  const [failed, setFailed] = useState(false);
+  if (!registrationId || failed) return <>{fallback}</>;
+  return (
+    // A plain <img>: the photo is private and uncached, not for next/image.
+    <img
+      className={large ? "gate-rider-photo gate-rider-photo-large" : "gate-rider-photo"}
+      src={`/api/guard/photo?registration=${registrationId}&kind=rider&site=${siteId}`}
+      alt={alt}
+      onError={() => setFailed(true)}
+    />
   );
 }

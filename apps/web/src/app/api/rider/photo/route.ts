@@ -81,3 +81,34 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     );
   }
 }
+
+/**
+ * A member sees their own photo: `GET /api/rider/photo?kind=me` or
+ * `?kind=motorcycle&registration=…`. The image is passed through with
+ * `private, no-store`, so no shared cache (the campus Wi-Fi) keeps a face.
+ */
+export async function GET(request: NextRequest): Promise<NextResponse> {
+  const token = request.cookies.get(ACCESS_COOKIE)?.value;
+  const kind = request.nextUrl.searchParams.get("kind");
+  const registrationId = request.nextUrl.searchParams.get("registration") ?? "";
+  const noStore = { "Cache-Control": "private, no-store" };
+  if (!token) return new NextResponse(null, { status: 401, headers: noStore });
+  if (kind !== "me" && !(kind === "motorcycle" && isUuid(registrationId))) {
+    return new NextResponse(null, { status: 400, headers: noStore });
+  }
+  const path =
+    kind === "me" ? "/members/me/photo" : `/members/me/registrations/${registrationId}/photo`;
+  try {
+    const answer = await fetch(`${internalApiUrl()}${API_PREFIX}${path}`, {
+      headers: { Authorization: `Bearer ${token}` },
+      cache: "no-store",
+    });
+    if (!answer.ok) return new NextResponse(null, { status: answer.status, headers: noStore });
+    const type = answer.headers.get("content-type") ?? "image/jpeg";
+    return new NextResponse(await answer.arrayBuffer(), {
+      headers: { ...noStore, "Content-Type": type, "X-Content-Type-Options": "nosniff" },
+    });
+  } catch {
+    return new NextResponse(null, { status: 503, headers: noStore });
+  }
+}

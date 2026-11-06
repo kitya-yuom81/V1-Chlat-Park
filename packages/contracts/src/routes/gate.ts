@@ -8,6 +8,8 @@ import {
   ExitScanResultSchema,
   GateScanRequestSchema,
   GateTodayQuerySchema,
+  GateListQuerySchema,
+  GateListSchema,
   GateTodaySchema,
 } from "../schemas/rider.js";
 import { createRoute } from "./route.js";
@@ -64,11 +66,13 @@ export const confirmGuestEntryRoute = createRoute({
 export const scanExitRoute = createRoute({
   method: "post",
   path: "/gate/exit/scan",
-  summary: "Scan a rider's exit pass",
+  summary: "Scan a rider's QR at the exit",
   description:
-    "Shows the rider, the motorcycle, the duration, the fee and the payment status. Refusals: " +
-    "SCAN_QR_INVALID, SCAN_QR_EXPIRED, SCAN_ALREADY_CHECKED_OUT, SCAN_UNPAID_FEE, " +
-    "SCAN_EXIT_PASS_LOST.",
+    "The same QR as at the entry: a member's SmartPass or a guest's QR (an older exit pass is " +
+    "still accepted). Shows the rider (with their photo for a member), the motorcycle, the " +
+    "duration, the fee and the payment status. Refusals: SCAN_QR_INVALID, SCAN_QR_EXPIRED, " +
+    "SCAN_ALREADY_CHECKED_OUT, SCAN_UNPAID_FEE, SCAN_EXIT_PASS_LOST, " +
+    "SCAN_RIDER_NOT_AUTHORIZED, EXIT_NOT_ACTIVE, EXIT_PAYMENT_PENDING.",
   tags: ["gate"],
   permissions: ["site.ticket.verify"],
   body: GateScanRequestSchema,
@@ -115,6 +119,24 @@ export const gateTodayRoute = createRoute({
   query: GateTodayQuerySchema,
   responses: {
     "200": { description: "Today at the site", schema: GateTodaySchema },
+    "400": errorResponse,
+    "403": errorResponse,
+  },
+});
+
+export const gateListRoute = createRoute({
+  method: "get",
+  path: "/gate/list",
+  summary: "The motorcycles inside, or the guests waiting (the guard dashboard lists)",
+  description:
+    "`view=inside`: every motorcycle inside now, oldest first, with paid or not. " +
+    "`view=waiting`: guests who made an entry QR in the last 24 hours and were not checked in. " +
+    "Plates and member/guest only — no names.",
+  tags: ["gate"],
+  permissions: ["site.sessions.read"],
+  query: GateListQuerySchema,
+  responses: {
+    "200": { description: "The list", schema: GateListSchema },
     "400": errorResponse,
     "403": errorResponse,
   },

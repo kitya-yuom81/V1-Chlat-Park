@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+
 import { Injectable } from "@nestjs/common";
 import type {
   AddMotorcycleRequest,
@@ -271,6 +273,41 @@ export class MembersService {
    * the registration is `PENDING`: once a guard has checked the motorcycle
    * against its photo, the photo must not change under them.
    */
+  /**
+   * `GET /members/me/photo` and `GET /members/me/registrations/{id}/photo` —
+   * the member's own photos, to show back to them. Only the member's own:
+   * the rider photo of this account, or the motorcycle of a registration
+   * this account holds (a shared rider sees the shared motorcycle's photo).
+   */
+  async ownPhoto(
+    actor: ActorContext,
+    registrationId: string | null,
+  ): Promise<{ bytes: Buffer; contentType: string }> {
+    let key: string | null | undefined;
+    if (registrationId === null) {
+      const profile = await this.prisma.riderProfile.findUnique({
+        where: { userId: actor.userId },
+        select: { photoKey: true },
+      });
+      key = profile?.photoKey;
+    } else {
+      const registration = await this.prisma.motorcycleRider.findFirst({
+        where: { id: registrationId, riderUserId: actor.userId },
+        select: { motorcycle: { select: { photoKey: true } } },
+      });
+      key = registration?.motorcycle.photoKey;
+    }
+    if (!key) {
+      throw new ApiException("NOT_FOUND", "No photo was uploaded.");
+    }
+    try {
+      const bytes = await readFile(this.photos.pathOf(key));
+      return { bytes, contentType: key.endsWith(".png") ? "image/png" : "image/jpeg" };
+    } catch {
+      throw new ApiException("NOT_FOUND", "No photo was uploaded.");
+    }
+  }
+
   async setMotorcyclePhoto(
     actor: ActorContext,
     registrationId: string,

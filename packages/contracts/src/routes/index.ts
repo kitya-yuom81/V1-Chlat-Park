@@ -25,7 +25,9 @@ import {
   startDeviceLinkRoute,
   updateMemberRoute,
   uploadMemberPhotoRoute,
+  getMemberPhotoRoute,
   uploadMotorcyclePhotoRoute,
+  getMotorcyclePhotoRoute,
 } from "./members.js";
 import {
   approveDeviceLinkRoute,
@@ -41,6 +43,7 @@ import {
   approveExitRoute,
   confirmGuestEntryRoute,
   gateTodayRoute,
+  gateListRoute,
   scanEntryRoute,
   scanExitRoute,
 } from "./gate.js";
@@ -54,7 +57,13 @@ import {
   recoverGuestRoute,
   renewGuestEntryQrRoute,
 } from "./guest.js";
-import { confirmTestBankPaymentRoute, getPublicSiteRoute } from "./public.js";
+import {
+  confirmTestBankPaymentRoute,
+  getPlatePaymentRoute,
+  getPublicSiteRoute,
+  lookupPlateParkingRoute,
+  payByPlateRoute,
+} from "./public.js";
 import {
   adminAdoptionRoute,
   adminAuditRoute,
@@ -101,8 +110,10 @@ export const ROUTES: readonly Route[] = [
   getMemberDashboardRoute,
   updateMemberRoute,
   uploadMemberPhotoRoute,
+  getMemberPhotoRoute,
   addMotorcycleRoute,
   uploadMotorcyclePhotoRoute,
+  getMotorcyclePhotoRoute,
   renewRegistrationQrRoute,
   listSmartPassesRoute,
   changeSmartPassRoute,
@@ -129,6 +140,7 @@ export const ROUTES: readonly Route[] = [
   scanExitRoute,
   approveExitRoute,
   gateTodayRoute,
+  gateListRoute,
 
   // --- V1: guests ----------------------------------------------------------
   createGuestEntryRoute,
@@ -143,6 +155,9 @@ export const ROUTES: readonly Route[] = [
   // --- V1: public ----------------------------------------------------------
   getPublicSiteRoute,
   confirmTestBankPaymentRoute,
+  lookupPlateParkingRoute,
+  payByPlateRoute,
+  getPlatePaymentRoute,
 
   // The admin console's read endpoints (docs/admin-api-contract.md).
   adminRevenueRoute,
@@ -185,6 +200,10 @@ export const PUBLIC_ROUTE_ALLOWLIST: readonly string[] = [
   "POST /guest/exit-pass",
   "GET /public/sites/{siteCode}",
   "POST /payments/test-bank/{paymentId}/confirm",
+  // The "Pay here" wall poster (Day 19): site + plate, rate-limited.
+  "POST /pay-by-plate/lookup",
+  "POST /pay-by-plate/pay",
+  "POST /pay-by-plate/status",
 ] as const;
 
 /** A route's stable identifier, e.g. `POST /parking-sessions`. */

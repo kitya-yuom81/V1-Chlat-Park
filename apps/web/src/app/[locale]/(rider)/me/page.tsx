@@ -7,6 +7,8 @@ import { Badge, MotorcycleCard, NoticeCard } from "@/components/rider/ui";
 import { formatMoney, formatTime, partOfDay } from "@/lib/guard/format";
 import { sessionStatusKey, statusTone } from "@/lib/rider/codes";
 import { memberGet, requireMember } from "@/lib/rider/server";
+import { LangToggle } from "@/components/lang-toggle";
+import { OwnPhoto } from "@/components/rider/own-photo";
 
 const TIME_ZONE = "Asia/Phnom_Penh";
 
@@ -65,7 +67,10 @@ export default async function MemberHomePage({ params }: { params: Promise<{ loc
             title: t("pendingTitle"),
             body: t("pendingBody"),
             href: `/${locale}/me/registration/${pending.id}`,
-            cta: t("pendingCta"),
+            cta:
+              !me.member.hasPhoto || (pending.role === "PRIMARY" && !pending.motorcycle.hasPhoto)
+                ? t("pendingPhotosCta")
+                : t("pendingCta"),
             icon: "qr" as const,
             ready: false,
           }
@@ -80,16 +85,28 @@ export default async function MemberHomePage({ params }: { params: Promise<{ loc
           };
 
   return (
-    <RiderShell locale={locale} nav="home">
+    <RiderShell locale={locale} nav="home" langToggle={false}>
       <div className="dashboard">
         <div className="dashboard-header">
           <div>
             <span className="muted">{t(partOfDay(new Date(), TIME_ZONE))}</span>
             <h1 className="dashboard-title">{t("hello", { name: firstName })}</h1>
           </div>
-          <a className="avatar-button" href={`/${locale}/me/profile`} aria-label={t("profile")}>
-            {initials(me.member.fullName)}
-          </a>
+          <div className="dashboard-actions">
+            <LangToggle />
+            <a className="avatar-button" href={`/${locale}/me/profile`} aria-label={t("profile")}>
+              {me.member.hasPhoto ? (
+                <OwnPhoto
+                  kind="me"
+                  alt={me.member.fullName}
+                  className="avatar-photo"
+                  fallback={initials(me.member.fullName)}
+                />
+              ) : (
+                initials(me.member.fullName)
+              )}
+            </a>
+          </div>
         </div>
 
         <div className="status-hero">
@@ -125,6 +142,7 @@ export default async function MemberHomePage({ params }: { params: Promise<{ loc
           >
             <MotorcycleCard
               compact
+              photoRegistrationId={registration.motorcycle.hasPhoto ? registration.id : null}
               plate={registration.motorcycle.plateIdOriginal}
               model={`${registration.motorcycle.brand} ${registration.motorcycle.model}`}
               colour={registration.motorcycle.colour}

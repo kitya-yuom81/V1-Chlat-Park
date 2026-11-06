@@ -336,6 +336,25 @@ browser only ever sees the QR values it must show. Photos go through `/api/rider
 never public. The test bank buttons appear only when the API says the provider is `test-bank`.
 The old ticket/claim page is removed.
 
+### One QR for entry and exit, and pay by plate (Day 19)
+
+The separate 15-minute exit pass on the phone is gone. At the exit the guard scans the **same QR as
+at the entry**:
+
+- a member's **SmartPass**, which lasts until the member taps "Change QR" (the old one is then
+  refused at both gates);
+- a guest's **QR**, which lasts from check-in until check-out, and moves to the new phone after a
+  recovery (the old phone's QR is refused).
+
+The exit scan is refused while the fee is unpaid. When it is paid, the server records the exit pass
+itself (`exit_passes` still holds the payment, the guard and the time), and the guard approves as
+before. Because a long-lived QR can be screenshotted, the guard tablet now shows the **member's
+registered photo** on Entry, Exit and New phone, and the guard compares the face.
+
+A "Pay here" poster on the wall opens `/pay?site=…`: the rider types the plate, sees the fee (no name,
+no phone) and pays by KHQR (`/pay-by-plate/lookup|pay|status`, public, rate-limited). Paying only
+settles the fee; leaving still needs the rider's own QR and the guard.
+
 ## Consequences
 
 ### Positive

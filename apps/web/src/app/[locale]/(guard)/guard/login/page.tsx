@@ -5,6 +5,7 @@ import { Brand, StatusPill } from "@/components/guard/ui";
 import { safeNextPath } from "@/lib/auth/cookie-options";
 
 import GuardLoginForm from "./login-form";
+import { LangToggle } from "@/components/lang-toggle";
 
 /**
  * The guard sign-in (Figma "Guard Login"): Guard ID and password.
@@ -32,9 +33,12 @@ export default async function GuardLoginPage({
         <div className="hero-overlay" />
         <div className="hero-top">
           <Brand light />
-          <StatusPill tone="neutral">
-            <Icon name="shield" size={14} /> {t("secure")}
-          </StatusPill>
+          <div className="hero-tools">
+            <StatusPill tone="neutral">
+              <Icon name="shield" size={14} /> {t("secure")}
+            </StatusPill>
+            <LangToggle className="lang-toggle lang-toggle-dark" />
+          </div>
         </div>
         <div className="hero-copy">
           <span className="hero-kicker">{t("kicker")}</span>

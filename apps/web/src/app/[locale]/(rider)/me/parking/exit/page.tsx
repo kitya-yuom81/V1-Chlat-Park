@@ -1,12 +1,16 @@
+import type { SmartPass } from "@chlat/contracts";
 import type { Route } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
 
-import { ExitPassView } from "@/components/rider/exit-pass-view";
+import { ExitQrView } from "@/components/rider/exit-qr-view";
 import { RiderProblem, RiderShell } from "@/components/rider/shell";
-import { requireMember } from "@/lib/rider/server";
+import { memberGet, requireMember } from "@/lib/rider/server";
 
-/** The member's exit pass for the active parking. */
+/**
+ * The member's QR for the exit: the same SmartPass they showed at the entry
+ * (ADR-014, one QR). The guard scans it and lets them out once the fee is paid.
+ */
 export default async function MemberExitPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -18,11 +22,24 @@ export default async function MemberExitPage({ params }: { params: Promise<{ loc
   if (!session) redirect(`/${locale}/me/history` as Route);
   const t = await getTranslations({ locale, namespace: "rider.exit" });
 
+  const passes = await memberGet<{ data: SmartPass[] }>(
+    access.token,
+    locale,
+    path,
+    "/members/me/smartpass",
+  );
+  if (!passes.ok) return <RiderProblem locale={locale} kind="unavailable" retryHref={path} />;
+  const pass = passes.data.data.find(
+    (p) => p.motorcycle.plateIdOriginal === session.plateIdOriginal,
+  );
+
   return (
     <RiderShell locale={locale} title={t("title")} backHref={`/${locale}/me/parking`}>
-      <ExitPassView
+      <ExitQrView
         mode="member"
+        qr={pass?.qrPayload ?? null}
         sessionId={session.id}
+        paid={null}
         name={access.me.member.fullName}
         plate={session.plateIdOriginal}
         payHref={`/${locale}/me/parking/pay`}

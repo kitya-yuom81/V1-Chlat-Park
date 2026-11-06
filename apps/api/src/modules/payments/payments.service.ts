@@ -312,9 +312,27 @@ export class PaymentsService {
    *         but the bank has not confirmed yet), `SCAN_UNPAID_FEE`.
    */
   async issueExitPass(sessionId: string, actorUserId: string | null): Promise<ExitPass> {
+    const issued = await this.createExitPass(sessionId, actorUserId);
+    return { sessionId, pass: { token: issued.token, expiresAt: issued.expiresAt } };
+  }
+
+  /**
+   * Records an exit pass for a session whose fee is settled, and returns it.
+   *
+   * The rider's phone used to show this pass; with one QR for entry and exit
+   * (ADR-014), the gate calls this when the guard scans the rider's own QR,
+   * and the guard's approval then uses the pass up. Any earlier unused pass
+   * of the session stops working.
+   *
+   * @throws {ApiException} `EXIT_PAYMENT_PENDING`, `SCAN_UNPAID_FEE`.
+   */
+  async createExitPass(
+    sessionId: string,
+    actorUserId: string | null,
+  ): Promise<{ id: string; token: string; expiresAt: Date }> {
     const token = newOpaqueToken();
 
-    const expiresAt = await this.prisma.$transaction(async (tx) => {
+    const { id, expiresAt } = await this.prisma.$transaction(async (tx) => {
       await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`pay:${sessionId}`}, 0))`;
 
       const session = await tx.parkingSession.findUniqueOrThrow({
@@ -360,10 +378,10 @@ export class PaymentsService {
         tx,
       );
 
-      return passExpiresAt;
+      return { id: pass.id, expiresAt: passExpiresAt };
     });
 
-    return { sessionId, pass: { token, expiresAt } };
+    return { id, token, expiresAt };
   }
 
   // -------------------------------------------------------------------------

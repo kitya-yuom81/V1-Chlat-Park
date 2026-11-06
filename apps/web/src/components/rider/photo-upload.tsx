@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 
@@ -40,6 +41,7 @@ export function PhotoUpload({
   hint,
   initiallyDone = false,
   onDone,
+  refreshOnDone = false,
 }: {
   kind: "me" | "motorcycle";
   registrationId?: string;
@@ -47,10 +49,13 @@ export function PhotoUpload({
   hint: string;
   initiallyDone?: boolean;
   onDone?: () => void;
+  /** Re-render the server page after a successful upload. */
+  refreshOnDone?: boolean;
 }) {
   const t = useTranslations("rider.photo");
   const te = useTranslations("rider.errors");
   const input = useRef<HTMLInputElement>(null);
+  const router = useRouter();
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">(
     initiallyDone ? "done" : "idle",
   );
@@ -74,6 +79,9 @@ export function PhotoUpload({
         setPreview(URL.createObjectURL(blob));
         setState("done");
         onDone?.();
+        // Server pages (the registration page) show what changed — the QR
+        // appears once every photo is in.
+        if (refreshOnDone) router.refresh();
         return;
       }
       if (payload?.code === SIGNED_OUT) {

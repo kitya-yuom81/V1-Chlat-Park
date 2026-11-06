@@ -18,6 +18,8 @@ import { ApiException } from "../errors/api-exception.js";
  * | `guest` | 600 per 15 min | The guest's page refreshes its status while parked. |
  * | `guest-recover` | 5 per 15 min | Recovery guesses a code: kept strict (ADR-014 §4). |
  * | `test-bank` | 60 per 15 min | The demo's "pay" button. Development only. |
+ * | `plate-lookup` | 30 per 15 min | The wall poster: a rider types their plate once or twice. Kept low so plates cannot be listed. |
+ * | `plate-pay` | 600 per 15 min | The wall page checks the payment every few seconds. |
  *
  * The campus Wi-Fi puts many students behind one IP, which is why the
  * numbers are generous. They stop a script, not a crowd.
@@ -30,6 +32,8 @@ export const PUBLIC_RATE_LIMITS = {
   guest: { limit: 600, windowMs: 15 * 60 * 1000 },
   "guest-recover": { limit: 5, windowMs: 15 * 60 * 1000 },
   "test-bank": { limit: 60, windowMs: 15 * 60 * 1000 },
+  "plate-lookup": { limit: 30, windowMs: 15 * 60 * 1000 },
+  "plate-pay": { limit: 600, windowMs: 15 * 60 * 1000 },
 } as const;
 
 export type PublicRateLimitBucket = keyof typeof PUBLIC_RATE_LIMITS;

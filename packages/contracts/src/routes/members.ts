@@ -145,6 +145,22 @@ export const uploadMemberPhotoRoute = createRoute({
   },
 });
 
+/** The member's own photo, to show on their profile (Day 19). */
+export const getMemberPhotoRoute = createRoute({
+  method: "get",
+  path: "/members/me/photo",
+  summary: "The member's own photo",
+  description:
+    "Returns the image (`image/jpeg` or `image/png`), only to the member it belongs to. " +
+    "Never cached by a shared cache.",
+  tags: ["members"],
+  permissions: ["account.profile.manage"],
+  responses: {
+    "200": { description: "The image" },
+    "404": errorResponse,
+  },
+});
+
 // --- motorcycles and registrations -----------------------------------------
 
 export const addMotorcycleRoute = createRoute({
@@ -178,6 +194,23 @@ export const uploadMotorcyclePhotoRoute = createRoute({
     "404": errorResponse,
     "413": errorResponse,
     "415": errorResponse,
+  },
+});
+
+/** The photo of a motorcycle the member rides, to show on their card (Day 19). */
+export const getMotorcyclePhotoRoute = createRoute({
+  method: "get",
+  path: "/members/me/registrations/{registrationId}/photo",
+  summary: "The photo of the member's motorcycle",
+  description:
+    "Returns the image (`image/jpeg` or `image/png`) for a registration of this member. " +
+    "Never cached by a shared cache.",
+  tags: ["members"],
+  permissions: ["account.motorcycles.manage"],
+  params: registrationIdParams,
+  responses: {
+    "200": { description: "The image" },
+    "404": errorResponse,
   },
 });
 

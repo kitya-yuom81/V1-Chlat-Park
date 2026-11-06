@@ -145,7 +145,7 @@ export class DeviceLinksService {
       this.prisma.motorcycleRider.findMany({
         where: { riderUserId: link.userId, status: { in: ["PENDING", "APPROVED"] } },
         orderBy: { createdAt: "asc" },
-        select: { motorcycle: { select: MOTORCYCLE_SELECT } },
+        select: { id: true, motorcycle: { select: MOTORCYCLE_SELECT } },
       }),
     ]);
     if (!member?.phone || !member.riderProfile) {
@@ -155,6 +155,8 @@ export class DeviceLinksService {
     return {
       deviceLinkId: link.id,
       member: toMemberProfile(member),
+      // The rider photo belongs to the member; any of their registrations serves it.
+      photoRegistrationId: member.riderProfile.photoKey ? (rides[0]?.id ?? null) : null,
       motorcycles: rides.map((ride) => toMotorcycle(ride.motorcycle)),
       expiresAt: link.expiresAt,
     };

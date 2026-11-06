@@ -169,35 +169,27 @@ export class GuestsService {
   }
 
   /**
-   * `POST /guest/entries/qr` — a new entry QR, for a guest not checked in yet
-   * whose QR ran out. The previous QR stops working.
+   * `POST /guest/entries/qr` — a new guest QR; the previous one stops working.
+   *
+   * - Before check-in: a new entry QR, for a guest whose QR ran out.
+   * - After check-in: a new QR for the exit, for a guest who lost theirs (the
+   *   guest's QR lasts until check-out, so this is rare).
    */
   async renewEntryQr(credential: string): Promise<{ entryQr: IssuedQr }> {
     const sessionId = await this.sessionIdFor(credential);
-    const entryQr = newEntryQr();
 
-    await this.prisma.$transaction(async (tx) => {
+    return this.prisma.$transaction(async (tx) => {
       const session = await tx.parkingSession.findUniqueOrThrow({
         where: { id: sessionId },
         select: { status: true, siteId: true },
       });
-      if (session.status === "ACTIVE" || session.status === "EXIT_PENDING") {
-        throw new ApiException("SCAN_ALREADY_CHECKED_IN", "You are already checked in.");
-      }
-      if (session.status !== "PENDING_CLAIM") {
+      if (!OPEN_SESSION_STATUSES.includes(session.status)) {
         throw new ApiException("PARK_INVALID_TRANSITION", "This parking session has ended.", {
           from: session.status,
         });
       }
 
-      const now = new Date();
-      await tx.entryClaim.updateMany({
-        where: { sessionId, claimedAt: null, revokedAt: null },
-        data: { revokedAt: now, revokedReason: "reissued" },
-      });
-      await tx.entryClaim.create({
-        data: { sessionId, claimTokenHash: entryQr.hash, expiresAt: entryQr.issued.expiresAt },
-      });
+      const entryQr = await this.replaceGuestQr(tx, sessionId, session.status);
 
       await this.audit.write(
         {
@@ -206,13 +198,40 @@ export class GuestsService {
           entityId: sessionId,
           siteId: session.siteId,
           actorUserId: null,
-          metadata: {},
+          metadata: { checkedIn: session.status !== "PENDING_CLAIM" },
         },
         tx,
       );
+      return { entryQr };
     });
+  }
 
-    return { entryQr: entryQr.issued };
+  /**
+   * Replaces a guest's QR: every QR still in force for the session stops
+   * working, and a new one is issued.
+   *
+   * Before check-in the new QR is an entry QR with the usual short life.
+   * After check-in it is born already checked in: it opens nothing at the
+   * entry and is valid at the exit until check-out (ADR-014, one QR).
+   */
+  private async replaceGuestQr(tx: Tx, sessionId: string, status: string): Promise<IssuedQr> {
+    const now = new Date();
+    const checkedIn = status !== "PENDING_CLAIM";
+    const entryQr = newEntryQr(now.getTime());
+
+    await tx.entryClaim.updateMany({
+      where: { sessionId, revokedAt: null, ...(checkedIn ? {} : { claimedAt: null }) },
+      data: { revokedAt: now, revokedReason: "reissued" },
+    });
+    await tx.entryClaim.create({
+      data: {
+        sessionId,
+        claimTokenHash: entryQr.hash,
+        expiresAt: checkedIn ? now : entryQr.issued.expiresAt,
+        ...(checkedIn ? { claimedAt: now } : {}),
+      },
+    });
+    return checkedIn ? { token: entryQr.issued.token, expiresAt: now } : entryQr.issued;
   }
 
   /**
@@ -259,11 +278,13 @@ export class GuestsService {
       throw new ApiException("GUEST_CREDENTIAL_INVALID");
     }
 
-    await this.prisma.$transaction(async (tx) => {
+    const entryQr = await this.prisma.$transaction(async (tx) => {
       await tx.ticket.update({
         where: { id: ticket.id },
         data: { tokenHash: hashOpaqueToken(credential) },
       });
+      // The QR moves to the new phone too: the old phone's QR stops working.
+      const issued = await this.replaceGuestQr(tx, session.id, session.status);
       await this.audit.write(
         {
           action: "guest.recovered",
@@ -275,9 +296,10 @@ export class GuestsService {
         },
         tx,
       );
+      return issued;
     });
 
-    return { session: await this.view(session.id), guestCredential: credential };
+    return { session: await this.view(session.id), guestCredential: credential, entryQr };
   }
 
   // -------------------------------------------------------------------------

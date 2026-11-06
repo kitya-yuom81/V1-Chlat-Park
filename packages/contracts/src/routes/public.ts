@@ -1,7 +1,11 @@
 import { z } from "zod";
 import { ErrorResponseSchema, SlugSchema, UuidSchema } from "../schemas/common.js";
 import {
+  KhqrIntentSchema,
   PaymentStatusResponseSchema,
+  PlateParkingSchema,
+  PlatePaymentLookupSchema,
+  PlatePaymentStatusRequestSchema,
   PublicSiteSchema,
   TestBankConfirmRequestSchema,
 } from "../schemas/rider.js";
@@ -51,6 +55,68 @@ export const confirmTestBankPaymentRoute = createRoute({
     "200": { description: "The payment", schema: PaymentStatusResponseSchema },
     "404": errorResponse,
     "409": errorResponse,
+    "429": errorResponse,
+  },
+});
+
+// ---------------------------------------------------------------------------
+// Pay by plate: the "Pay here" poster on the wall
+// ---------------------------------------------------------------------------
+
+export const lookupPlateParkingRoute = createRoute({
+  method: "post",
+  path: "/pay-by-plate/lookup",
+  summary: "Find a parked motorcycle by its plate",
+  description:
+    "For the wall poster: the site and the plate find the motorcycle parked there right now, " +
+    "with its fee. Nothing private is returned. Rate-limited, so plates cannot be listed.",
+  tags: ["public"],
+  permissions: [],
+  public: true,
+  rateLimitBucket: "plate-lookup",
+  body: PlatePaymentLookupSchema,
+  responses: {
+    "200": { description: "The parking and its fee", schema: PlateParkingSchema },
+    "400": errorResponse,
+    "404": errorResponse,
+    "429": errorResponse,
+  },
+});
+
+export const payByPlateRoute = createRoute({
+  method: "post",
+  path: "/pay-by-plate/pay",
+  summary: "Pay a parked motorcycle's fee by KHQR",
+  description:
+    "Paying only settles the fee; leaving still needs the rider's QR and the guard. " +
+    "Asking again while a payment is pending returns the same intent.",
+  tags: ["public"],
+  permissions: [],
+  public: true,
+  rateLimitBucket: "plate-lookup",
+  idempotent: true,
+  body: PlatePaymentLookupSchema,
+  responses: {
+    "201": { description: "The KHQR to scan", schema: KhqrIntentSchema },
+    "404": errorResponse,
+    "409": errorResponse,
+    "429": errorResponse,
+    "502": errorResponse,
+  },
+});
+
+export const getPlatePaymentRoute = createRoute({
+  method: "post",
+  path: "/pay-by-plate/status",
+  summary: "The state of a payment started from the wall",
+  tags: ["public"],
+  permissions: [],
+  public: true,
+  rateLimitBucket: "plate-pay",
+  body: PlatePaymentStatusRequestSchema,
+  responses: {
+    "200": { description: "The payment", schema: PaymentStatusResponseSchema },
+    "404": errorResponse,
     "429": errorResponse,
   },
 });

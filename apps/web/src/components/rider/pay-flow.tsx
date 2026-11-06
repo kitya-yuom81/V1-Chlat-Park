@@ -9,6 +9,8 @@ import {
   guestPaymentStatusAction,
   memberPayAction,
   memberPaymentStatusAction,
+  platePayAction,
+  platePaymentStatusAction,
   testBankAction,
 } from "@/lib/rider/actions";
 import { formatMoney } from "@/lib/guard/format";
@@ -38,14 +40,17 @@ type Phase =
 export function PayFlow({
   mode,
   sessionId,
+  siteCode = null,
   locale,
   plate,
   siteName,
   exitHref,
   backHref,
 }: {
-  mode: "member" | "guest";
+  /** `plate`: paid from the wall poster by typing the plate (no account, no credential). */
+  mode: "member" | "guest" | "plate";
   sessionId: string | null;
+  siteCode?: string | null;
   locale: string;
   plate: string;
   siteName: string | null;
@@ -80,13 +85,17 @@ export function PayFlow({
   const start = useCallback(async () => {
     setPhase({ name: "starting" });
     const result =
-      mode === "member" ? await memberPayAction(sessionId ?? "") : await guestPayAction();
+      mode === "member"
+        ? await memberPayAction(sessionId ?? "")
+        : mode === "plate"
+          ? await platePayAction(siteCode ?? "", plate)
+          : await guestPayAction();
     const intent = handle(result);
     if (intent && result.ok) {
       const expiresAt = onPhoneClock(String(intent.expiresAt), result.serverTime);
       setPhase({ name: "waiting", intent: { ...intent, expiresAt: new Date(expiresAt) } });
     }
-  }, [mode, sessionId, handle]);
+  }, [mode, sessionId, siteCode, plate, handle]);
 
   useEffect(() => {
     if (started.current) return;
@@ -101,7 +110,9 @@ export function PayFlow({
       const result =
         mode === "member"
           ? await memberPaymentStatusAction(intent.paymentId)
-          : await guestPaymentStatusAction(intent.paymentId);
+          : mode === "plate"
+            ? await platePaymentStatusAction(siteCode ?? "", plate, intent.paymentId)
+            : await guestPaymentStatusAction(intent.paymentId);
       if (!result.ok) return;
       if (result.data.status === "PAID" || result.data.status === "EXEMPT") {
         setPhase({ name: "paid", intent, status: result.data });
@@ -112,7 +123,7 @@ export function PayFlow({
       }
     }, 2500);
     return () => window.clearInterval(timer);
-  }, [phase, mode, t]);
+  }, [phase, mode, siteCode, plate, t]);
 
   async function playBank(result: "PAID" | "FAILED") {
     if (phase.name !== "waiting") return;
@@ -155,10 +166,14 @@ export function PayFlow({
           />
         </div>
         <div className="grow" />
-        <a className="button button-primary" href={exitHref}>
-          <RiderIcon name="shield" size={18} />
-          <span>{t("getExitPass")}</span>
-        </a>
+        {mode === "plate" ? (
+          <NoticeCard icon="shield">{t("showQrAtExit")}</NoticeCard>
+        ) : (
+          <a className="button button-primary" href={exitHref}>
+            <RiderIcon name="shield" size={18} />
+            <span>{t("getExitPass")}</span>
+          </a>
+        )}
       </div>
     );
   }
