@@ -119,6 +119,7 @@ export default async function AdminOwnersPage({
           <DataTable
             headers={["Owner", "Email", "Sites", "Status", "Created"]}
             empty={filtered ? te("ownersFiltered") : te("ownersNone")}
+            emptyAction={filtered ? { href: base, label: te("clearFilters") } : undefined}
             rows={owners.map((owner) => [
               <span key="n" className="font-medium text-ink-900">
                 {owner.displayName ?? "—"}

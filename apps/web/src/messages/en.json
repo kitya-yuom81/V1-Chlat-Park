@@ -521,7 +521,8 @@
     "forbidden": {
       "title": "No access",
       "body": "Only a platform administrator can open the admin console.",
-      "home": "Go to the home page"
+      "home": "Go to the home page",
+      "switchAccount": "Sign in with another account"
     },
     "period": {
       "from": "From",
@@ -549,7 +550,10 @@
       "filterTitle": "Check the dates",
       "errorTitle": "Something went wrong",
       "errorBody": "This page stopped while loading. Your data is safe. Try again, or go back to the dashboard.",
-      "backToDashboard": "Back to the dashboard"
+      "backToDashboard": "Back to the dashboard",
+      "offlineTitle": "You are offline.",
+      "offlineBody": "The last numbers shown may be out of date. This page updates itself when the connection returns.",
+      "slowHint": "Still loading — the server is taking longer than usual."
     },
     "empty": {
       "revenueTitle": "No payments in this period",
@@ -561,7 +565,9 @@
       "ownersNone": "No owners yet.",
       "ownersFiltered": "No owners match these filters.",
       "auditNone": "Nothing was recorded in this period.",
-      "auditFiltered": "No entries match these filters."
+      "auditFiltered": "No entries match these filters.",
+      "clearFilters": "Clear filters",
+      "widenPeriod": "Widen the period"
     },
     "eyebrows": {
       "revenue": "Money",

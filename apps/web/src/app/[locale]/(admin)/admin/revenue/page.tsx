@@ -82,7 +82,11 @@ export default async function AdminRevenuePage({
         <RevenueBody
           data={result.data}
           locale={locale}
-          empty={{ title: te("revenueTitle"), body: te("revenueBody") }}
+          empty={{
+            title: te("revenueTitle"),
+            body: te("revenueBody"),
+            action: from || to ? { href: base, label: te("widenPeriod") } : undefined,
+          }}
         />
       )}
     </main>
@@ -96,7 +100,7 @@ function RevenueBody({
 }: {
   data: AdminRevenue;
   locale: string;
-  empty: { title: string; body: string };
+  empty: { title: string; body: string; action?: { href: string; label: string } };
 }) {
   const money = (minor: number, currency: string) => formatMoney(minor, currency, locale);
 
@@ -108,7 +112,9 @@ function RevenueBody({
       </p>
 
       {/* A period with no money at all is one message, not three empty tables. */}
-      {data.totals.length === 0 && <EmptyState title={empty.title} body={empty.body} />}
+      {data.totals.length === 0 && (
+        <EmptyState title={empty.title} body={empty.body} action={empty.action} />
+      )}
       {data.totals.length > 0 && (
         <>
           {data.totals.map((total) => (

@@ -196,6 +196,7 @@ export default async function AdminAuditPage({
             minWidth={980}
             headers={["When", "Action", "Outcome", "Actor", "Target", "Site", "From"]}
             empty={filtered ? te("auditFiltered") : te("auditNone")}
+            emptyAction={filtered ? { href: base, label: te("clearFilters") } : undefined}
             rows={result.data.entries.map((entry) => [
               <span key="w" className="whitespace-nowrap">
                 {formatDateTime(entry.createdAt, locale)}

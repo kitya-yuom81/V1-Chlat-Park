@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 
 import "@/styles/admin.css";
 
+import { ConnectionStatus } from "@/components/admin/connection-status";
 import { AdminNav } from "@/components/admin/nav";
 import { adminActor } from "@/lib/admin/server";
 import { signOutAction } from "@/lib/auth/actions";
@@ -68,7 +69,10 @@ export default async function AdminLayout({
         )}
       </aside>
 
-      <div className="min-w-0 flex-1">{children}</div>
+      <div className="min-w-0 flex-1">
+        <ConnectionStatus />
+        {children}
+      </div>
     </div>
   );
 }

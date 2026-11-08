@@ -89,7 +89,11 @@ export default async function AdminAdoptionPage({
         result && <ErrorNotice error={result.error} retryHref={path} resetHref={base} />
       ) : result.data.funnel.sessionsCreated === 0 && result.data.registeredUserCount === 0 ? (
         // Nothing at all happened: one message instead of a page of zeros.
-        <EmptyState title={te("adoptionTitle")} body={te("adoptionBody")} />
+        <EmptyState
+          title={te("adoptionTitle")}
+          body={te("adoptionBody")}
+          action={from || to ? { href: base, label: te("widenPeriod") } : undefined}
+        />
       ) : (
         <AdoptionBody data={result.data} locale={locale} />
       )}

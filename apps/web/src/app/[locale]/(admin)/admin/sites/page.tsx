@@ -168,6 +168,7 @@ export default async function AdminSitesPage({
               "Created",
             ]}
             empty={filtered ? te("sitesFiltered") : te("sitesNone")}
+            emptyAction={filtered ? { href: base, label: te("clearFilters") } : undefined}
             rows={sites.map((site) => [
               <div key="s">
                 <p className="font-medium text-ink-900">{site.name}</p>
