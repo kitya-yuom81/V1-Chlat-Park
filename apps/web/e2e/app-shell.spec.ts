@@ -42,7 +42,9 @@ async function navigationHrefs(page: Page): Promise<string[]> {
  * "ភាសា" in Khmer — and the suite must not depend on the copy.
  */
 function localeLink(page: Page, locale: string): Locator {
-  return page.getByRole("banner").locator(`a[lang="${locale}"]`);
+  // `:visible` because the mobile menu renders a second switch that is
+  // hidden on a desktop viewport; only one is on screen at a time.
+  return page.getByRole("banner").locator(`a[lang="${locale}"]:visible`);
 }
 
 test.describe("the landing page", () => {
@@ -89,6 +91,16 @@ test.describe("the navigation", () => {
       await page.goto("/en");
 
       const header = page.getByRole("banner");
+      const menu = header.getByRole("button", { name: "Open menu" });
+
+      // Narrow screens keep the destinations behind the three-line button;
+      // wide ones show them on the bar. Either way they must be reachable.
+      if (await menu.isVisible()) {
+        await menu.click();
+        await expect(menu).toHaveAttribute("aria-expanded", "true");
+      } else {
+        await expect(menu).toBeHidden();
+      }
 
       for (const name of ["Park here", "Guard dashboard", "Owner dashboard", "Admin dashboard"]) {
         await expect(
@@ -98,6 +110,30 @@ test.describe("the navigation", () => {
       }
     });
   }
+
+  test("the menu button opens and closes the destinations", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/en");
+
+    const header = page.getByRole("banner");
+    const menu = header.getByRole("button", { name: "Open menu" });
+    const panel = page.locator("#site-nav-menu");
+
+    await expect(panel).toBeHidden();
+    await menu.click();
+    await expect(panel).toBeVisible();
+
+    // Escape closes it and puts focus back on the button that opened it.
+    await page.keyboard.press("Escape");
+    await expect(panel).toBeHidden();
+    await expect(menu).toBeFocused();
+
+    // Following a destination closes the panel.
+    await menu.click();
+    await panel.getByRole("link", { name: "Owner dashboard", exact: true }).click();
+    await expect(page).toHaveURL(/\/en\/owner\/sites$/);
+    await expect(panel).toBeHidden();
+  });
 
   for (const locale of LOCALES) {
     test(`the header links keep the ${locale} prefix`, async ({ page }) => {

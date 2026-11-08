@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 
 import { Brand } from "@/components/brand";
 import { LocaleSwitch } from "@/components/locale-switch";
+import { MobileNav } from "@/components/mobile-nav";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Link } from "@/lib/i18n/navigation";
 
@@ -12,25 +13,32 @@ import { Link } from "@/lib/i18n/navigation";
  * that decides what the navigation looks like. The links are the
  * locale-aware `Link`, so the locale prefix is always present.
  *
- * Every destination is always in the bar, at every width. On a phone the
- * brand, the theme switch and the language switch share the first line and
- * the four links wrap onto their own line; from 800px up the bar is one line.
- * Nothing is hidden behind a width breakpoint: a visitor on a phone must be
- * able to reach the guard, owner and admin surfaces without knowing the URL.
+ * The four destinations are always reachable, but how they are shown
+ * depends on the width:
+ *
+ * - from 800px up there is room on the bar, so they are inline;
+ * - below 800px they move behind the three-line button, which drops them
+ *   down when tapped (`MobileNav`).
+ *
+ * Nothing is dropped at any width: a visitor on a phone must be able to
+ * reach the guard, owner and admin surfaces without knowing the URL.
  */
 export async function SiteHeader({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: "nav" });
 
   return (
     <header id="top" className="border-b border-ink-200 bg-surface">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3">
+      {/* `flex-wrap` is the last line of defence on a 320px screen: the
+          brand and the controls cannot share one row there, so the controls
+          drop to their own row instead of pushing the bar sideways. */}
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
         <Link href="/" aria-label={t("home")} className="shrink-0">
           <Brand />
         </Link>
 
         <nav
           aria-label={t("home")}
-          className="order-3 grid w-full grid-cols-2 items-center gap-x-4 gap-y-1.5 text-sm min-[640px]:flex min-[640px]:flex-wrap min-[800px]:order-none min-[800px]:w-auto min-[800px]:flex-nowrap min-[800px]:gap-y-1"
+          className="hidden items-center gap-x-5 text-sm min-[800px]:flex"
         >
           <Link href="/p/aupp-main-gate" className="nav-link">
             {t("ticket")}
@@ -47,8 +55,13 @@ export async function SiteHeader({ locale }: { locale: string }) {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <ThemeToggle />
-          <LocaleSwitch />
+          {/* On a phone the theme and language controls do not fit beside
+              the brand; they move into the menu panel (see `MobileNav`). */}
+          <div className="hidden items-center gap-2 min-[640px]:flex">
+            <ThemeToggle />
+            <LocaleSwitch />
+          </div>
+          <MobileNav />
         </div>
       </div>
     </header>

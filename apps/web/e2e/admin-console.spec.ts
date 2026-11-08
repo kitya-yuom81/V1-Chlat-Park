@@ -137,11 +137,16 @@ test.describe("the admin console", () => {
   });
 
   test("does not overflow at any width", async ({ page }) => {
+    // Three widths across six pages is eighteen visits; a cold dev server
+    // compiles each page on its first hit, which is slower than the default
+    // per-test budget allows. The assertions themselves are instant.
+    test.setTimeout(120_000);
+
     for (const width of [390, 768, 1440] as const) {
       await page.setViewportSize({ width, height: 900 });
 
       for (const item of PAGES) {
-        await page.goto(item.href);
+        await page.goto(item.href, { waitUntil: "domcontentloaded" });
 
         // A page that scrolls sideways has a layout bug: a fixed minimum
         // width, a filter form that cannot wrap, or a table that escaped its

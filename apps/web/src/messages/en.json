@@ -31,7 +31,8 @@
     "guard": "Guard dashboard",
     "owner": "Owner dashboard",
     "admin": "Admin dashboard",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "menu": "Open menu"
   },
   "home": {
     "title": "Parking, without the paper ticket",
