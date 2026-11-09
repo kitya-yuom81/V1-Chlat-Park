@@ -22,19 +22,21 @@ import { Link } from "@/lib/i18n/navigation";
  * - from 800px up there is room for the four destinations inline;
  * - below that they move behind the three-line button (`MobileNav`).
  *
- * The theme and language controls are always on screen. On a phone they wrap
- * onto a second row of their own rather than being tucked into the menu, so
- * changing language or theme is a single tap.
+ * The theme and language controls are always on screen and always on the
+ * brand's row: on a phone they shrink (and the language switch shows short
+ * labels) rather than being tucked into the menu or wrapping away.
  */
 export async function SiteHeader({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: "nav" });
 
   return (
-    <header
-      id="top"
-      className="sticky top-0 z-40 border-b border-ink-200/70 bg-surface/75 backdrop-blur-xl backdrop-saturate-150 supports-[not(backdrop-filter:blur(0))]:bg-surface"
-    >
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5">
+    <header id="top" className="site-header sticky top-0 z-40">
+      {/*
+        One row at every width. The controls are sized down on a phone and
+        the language switch uses short labels, so the brand and the three
+        controls share the bar instead of wrapping onto a second line.
+      */}
+      <div className="mx-auto flex max-w-5xl items-center gap-x-2 px-3 py-2 sm:gap-x-4 sm:px-4 sm:py-2.5">
         <Link href="/" aria-label={t("home")} className="shrink-0">
           <Brand />
         </Link>
@@ -57,9 +59,7 @@ export async function SiteHeader({ locale }: { locale: string }) {
           </Link>
         </nav>
 
-        {/* `ms-auto` + wrapping: on a 320px phone this group drops to its own
-            row and stays fully visible; from 390px it shares the first row. */}
-        <div className="ms-auto flex items-center gap-2">
+        <div className="ms-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
           <ThemeToggle />
           <LocaleSwitch />
           <MobileNav />

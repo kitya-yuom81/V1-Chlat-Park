@@ -23,7 +23,9 @@
     "signIn": "Sign in",
     "signOut": "Sign out",
     "switchToLight": "Switch to light mode",
-    "switchToDark": "Switch to dark mode"
+    "switchToDark": "Switch to dark mode",
+    "englishShort": "EN",
+    "khmerShort": "ខ្មែរ"
   },
   "nav": {
     "home": "Home",

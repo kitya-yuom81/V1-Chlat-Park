@@ -11,7 +11,7 @@ export function Brand({ tone = "dark" }: { tone?: "dark" | "light" }) {
   return (
     <span className="inline-flex items-center gap-2.5">
       <span
-        className="grid size-9 shrink-0 place-items-center rounded-[11px] bg-[#2563eb] text-white shadow-[0_6px_16px_rgba(37,99,235,0.25)]"
+        className="grid size-8 shrink-0 place-items-center rounded-[10px] bg-[#2563eb] text-white shadow-[0_6px_16px_rgba(37,99,235,0.25)] sm:size-9 sm:rounded-[11px]"
         aria-hidden="true"
       >
         <svg
@@ -29,7 +29,7 @@ export function Brand({ tone = "dark" }: { tone?: "dark" | "light" }) {
         </svg>
       </span>
       <span
-        className={`text-[1.0625rem] font-bold tracking-tight ${
+        className={`text-[0.9375rem] font-bold tracking-tight sm:text-[1.0625rem] ${
           light ? "text-white" : "text-ink-900"
         }`}
       >

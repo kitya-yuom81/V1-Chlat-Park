@@ -23,7 +23,9 @@
     "signIn": "ចូល",
     "signOut": "ចាកចេញ",
     "switchToLight": "ប្តូរទៅរបៀបភ្លឺ",
-    "switchToDark": "ប្តូរទៅរបៀបងងឹត"
+    "switchToDark": "ប្តូរទៅរបៀបងងឹត",
+    "englishShort": "EN",
+    "khmerShort": "ខ្មែរ"
   },
   "nav": {
     "home": "ទំព័រដើម",

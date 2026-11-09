@@ -42,7 +42,7 @@ export function ThemeToggle() {
       aria-label={label}
       title={label}
       aria-pressed={dark ?? false}
-      className="grid size-9 shrink-0 place-items-center rounded-full border border-ink-200 bg-surface/70 text-ink-600 backdrop-blur-md transition-colors hover:border-ink-300 hover:text-ink-950"
+      className="grid size-8 shrink-0 place-items-center rounded-full border border-ink-200 bg-surface/70 text-ink-600 backdrop-blur-md transition-colors hover:border-ink-300 hover:text-ink-950 sm:size-9"
     >
       {dark === null ? (
         <span className="size-[18px]" />

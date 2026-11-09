@@ -65,7 +65,7 @@ export function MobileNav() {
         aria-controls="site-nav-menu"
         aria-label={t("menu")}
         title={t("menu")}
-        className="grid size-9 place-items-center rounded-full border border-ink-200 bg-surface/70 text-ink-700 backdrop-blur-md transition-colors hover:border-ink-300 hover:text-ink-950"
+        className="grid size-8 place-items-center rounded-full border border-ink-200 bg-surface/70 text-ink-700 backdrop-blur-md transition-colors hover:border-ink-300 hover:text-ink-950 sm:size-9"
       >
         <svg
           width="18"
@@ -82,10 +82,16 @@ export function MobileNav() {
         </svg>
       </button>
 
+      {/*
+        The panel is opaque on purpose. At 85% the page showed through and
+        made the destinations hard to read, which defeats the point of a
+        menu. A solid surface plus a blue border reads cleanly in both
+        themes.
+      */}
       <div
         id="site-nav-menu"
         hidden={!open}
-        className="absolute end-0 top-[calc(100%+8px)] z-50 w-60 overflow-hidden rounded-xl border border-ink-200 bg-surface/85 p-1.5 shadow-[0_20px_48px_rgba(15,23,42,0.18)] backdrop-blur-xl backdrop-saturate-150"
+        className="absolute end-0 top-[calc(100%+8px)] z-50 w-56 overflow-hidden rounded-xl border border-[#2563eb]/20 bg-surface p-1.5 shadow-[0_20px_48px_rgba(15,23,42,0.24)]"
       >
         <nav aria-label={t("home")}>
           <ul className="flex flex-col">
@@ -94,7 +100,7 @@ export function MobileNav() {
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-lg px-3 py-2.5 text-sm font-medium text-ink-700 transition-colors hover:bg-ink-100 hover:text-ink-950"
+                  className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-ink-800 transition-colors hover:bg-[#2563eb]/10 hover:text-[#1d4ed8] dark:hover:text-[#93c5fd]"
                 >
                   {t(item.key)}
                 </Link>

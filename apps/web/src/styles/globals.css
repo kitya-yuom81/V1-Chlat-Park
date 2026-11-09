@@ -226,6 +226,36 @@
   .nav-link[aria-current="page"] {
     color: var(--color-ink-950);
   }
+
+  /*
+   * The site header.
+   *
+   * Deliberately quiet: it takes the page's own canvas colour and separates
+   * itself with a single hairline. A tinted, contrasty bar reads as a
+   * separate band sitting on top of the page — worst in dark mode, where any
+   * lighter fill looks like a black strip above the content. Matching the
+   * canvas means the header disappears into the page and only the line and
+   * the blur say it is there.
+   */
+  .site-header {
+    border-bottom: 1px solid color-mix(in oklab, var(--color-ink-200) 65%, transparent);
+    background-color: color-mix(in oklab, var(--color-canvas) 82%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+    backdrop-filter: blur(14px) saturate(130%);
+  }
+
+  :root.dark .site-header {
+    border-bottom-color: color-mix(in oklab, var(--color-ink-200) 80%, transparent);
+    background-color: color-mix(in oklab, var(--color-canvas) 78%, transparent);
+  }
+
+  /* Without backdrop blur the glass would show the page through itself, so
+     the bar falls back to the flat canvas colour. */
+  @supports not ((backdrop-filter: blur(0px)) or (-webkit-backdrop-filter: blur(0px))) {
+    .site-header {
+      background-color: var(--color-canvas);
+    }
+  }
 }
 
 /*

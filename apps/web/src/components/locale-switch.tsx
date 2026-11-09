@@ -17,6 +17,18 @@ const LOCALE_LABEL_KEYS = {
 } as const satisfies Record<Locale, "english" | "khmer">;
 
 /**
+ * The labels used on a phone.
+ *
+ * "English" and "ភាសាខ្មែរ" do not fit beside the theme and menu buttons on a
+ * 320px screen. The short forms keep the meaning — the endonym is still
+ * there, just abbreviated — and the full label returns from 640px up.
+ */
+const LOCALE_SHORT_KEYS = {
+  en: "englishShort",
+  km: "khmerShort",
+} as const satisfies Record<Locale, "englishShort" | "khmerShort">;
+
+/**
  * The locale switch.
  *
  * A visitor who lands on `/en` has to be able to reach the Khmer page, so
@@ -68,11 +80,12 @@ export function LocaleSwitch() {
                 aria-current={isCurrent ? "page" : undefined}
                 className={
                   isCurrent
-                    ? "block rounded-full bg-surface px-2 py-1 text-[13px] font-semibold text-ink-950 shadow-sm"
-                    : "block rounded-full px-2 py-1 text-[13px] font-medium text-ink-600 transition-colors hover:bg-surface hover:text-ink-950"
+                    ? "block rounded-full bg-surface px-1.5 py-1 text-[12px] font-semibold whitespace-nowrap text-ink-950 shadow-sm sm:px-2 sm:text-[13px]"
+                    : "block rounded-full px-1.5 py-1 text-[12px] font-medium whitespace-nowrap text-ink-600 transition-colors hover:bg-surface hover:text-ink-950 sm:px-2 sm:text-[13px]"
                 }
               >
-                {t(LOCALE_LABEL_KEYS[locale])}
+                <span className="sm:hidden">{t(LOCALE_SHORT_KEYS[locale])}</span>
+                <span className="hidden sm:inline">{t(LOCALE_LABEL_KEYS[locale])}</span>
               </Link>
             </li>
           );
