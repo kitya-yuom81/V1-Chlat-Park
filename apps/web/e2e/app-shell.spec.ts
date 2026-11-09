@@ -169,6 +169,44 @@ test.describe("the navigation", () => {
     }
   });
 
+  test("the chosen theme survives a language switch", async ({ page }) => {
+    // Regression: React re-rendered `<html>` without its class on a language
+    // change, so a dark page turned light. The theme is now rendered by the
+    // server from a cookie, so the class is part of the HTML itself.
+    await page.goto("/en");
+    await page.evaluate(() => {
+      document.cookie = "chlat-theme=dark; path=/; SameSite=Lax";
+    });
+    await page.reload();
+
+    await expect(page.locator("html")).toHaveClass(/dark/);
+
+    await localeLink(page, "km").click();
+
+    await expect(page).toHaveURL(/\/km(\/|$)/);
+    await expect(page.locator("html")).toHaveClass(/dark/);
+  });
+
+  test("the theme and language controls are on screen at every width", async ({ page }) => {
+    for (const width of [320, 390, 1440] as const) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/en");
+
+      const header = page.getByRole("banner");
+
+      // Both controls stay in the bar on a phone: neither is tucked into the
+      // mobile menu, so changing either is a single tap.
+      await expect(
+        header.getByRole("button", { name: /switch to (light|dark) mode/i }),
+        `the theme switch must be visible at ${width}px`,
+      ).toBeVisible();
+      await expect(
+        header.locator('a[lang="km"]:visible'),
+        `the language switch must be visible at ${width}px`,
+      ).toHaveCount(1);
+    }
+  });
+
   test("the current locale is marked in the switch", async ({ page }) => {
     for (const locale of LOCALES) {
       await page.goto(`/${locale}`);

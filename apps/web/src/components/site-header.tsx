@@ -13,25 +13,28 @@ import { Link } from "@/lib/i18n/navigation";
  * that decides what the navigation looks like. The links are the
  * locale-aware `Link`, so the locale prefix is always present.
  *
- * The four destinations are always reachable, but how they are shown
- * depends on the width:
+ * The bar is a floating acrylic strip: it stays at the top while the page
+ * scrolls and a frosted, translucent surface keeps the copy behind it
+ * legible without hiding it.
  *
- * - from 800px up there is room on the bar, so they are inline;
- * - below 800px they move behind the three-line button, which drops them
- *   down when tapped (`MobileNav`).
+ * What is shown depends on the width, but nothing disappears:
  *
- * Nothing is dropped at any width: a visitor on a phone must be able to
- * reach the guard, owner and admin surfaces without knowing the URL.
+ * - from 800px up there is room for the four destinations inline;
+ * - below that they move behind the three-line button (`MobileNav`).
+ *
+ * The theme and language controls are always on screen. On a phone they wrap
+ * onto a second row of their own rather than being tucked into the menu, so
+ * changing language or theme is a single tap.
  */
 export async function SiteHeader({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: "nav" });
 
   return (
-    <header id="top" className="border-b border-ink-200 bg-surface">
-      {/* `flex-wrap` is the last line of defence on a 320px screen: the
-          brand and the controls cannot share one row there, so the controls
-          drop to their own row instead of pushing the bar sideways. */}
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
+    <header
+      id="top"
+      className="sticky top-0 z-40 border-b border-ink-200/70 bg-surface/75 backdrop-blur-xl backdrop-saturate-150 supports-[not(backdrop-filter:blur(0))]:bg-surface"
+    >
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5">
         <Link href="/" aria-label={t("home")} className="shrink-0">
           <Brand />
         </Link>
@@ -54,13 +57,11 @@ export async function SiteHeader({ locale }: { locale: string }) {
           </Link>
         </nav>
 
-        <div className="ml-auto flex items-center gap-2">
-          {/* On a phone the theme and language controls do not fit beside
-              the brand; they move into the menu panel (see `MobileNav`). */}
-          <div className="hidden items-center gap-2 min-[640px]:flex">
-            <ThemeToggle />
-            <LocaleSwitch />
-          </div>
+        {/* `ms-auto` + wrapping: on a 320px phone this group drops to its own
+            row and stays fully visible; from 390px it shares the first row. */}
+        <div className="ms-auto flex items-center gap-2">
+          <ThemeToggle />
+          <LocaleSwitch />
           <MobileNav />
         </div>
       </div>

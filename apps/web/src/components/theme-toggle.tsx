@@ -3,13 +3,15 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
+import { applyStoredTheme, applyTheme, oppositeTheme, persistTheme } from "@/lib/theme";
+
 /**
  * The light/dark switch.
  *
- * The `<html>` class is the source of truth (set by the inline script before
- * paint), so the button reads it rather than keeping a second copy of the
- * state. The first render is a neutral placeholder: the server cannot know
- * the visitor's stored choice, and rendering a guessed icon would flash the
+ * The `<html>` class is the source of truth (set by the boot script before
+ * the first paint), so the button reads it rather than keeping a second copy
+ * of the state. The first render is a neutral placeholder: the server cannot
+ * know the visitor's choice, and rendering a guessed icon would flash the
  * wrong one.
  */
 export function ThemeToggle() {
@@ -17,23 +19,18 @@ export function ThemeToggle() {
   const [dark, setDark] = useState<boolean | null>(null);
 
   useEffect(() => {
+    // The server may have rendered nothing (a first visit), so read the
+    // resolved theme rather than trusting the class alone.
+    applyStoredTheme();
     setDark(document.documentElement.classList.contains("dark"));
   }, []);
 
   function toggle() {
-    const next = !document.documentElement.classList.contains("dark");
-    const root = document.documentElement;
+    const next = oppositeTheme();
 
-    root.classList.toggle("dark", next);
-    root.style.colorScheme = next ? "dark" : "light";
-
-    try {
-      localStorage.setItem("chlat-theme", next ? "dark" : "light");
-    } catch {
-      // A blocked localStorage must not break the switch for this visit.
-    }
-
-    setDark(next);
+    applyTheme(next);
+    persistTheme(next);
+    setDark(next === "dark");
   }
 
   const label = dark ? t("switchToLight") : t("switchToDark");
@@ -45,7 +42,7 @@ export function ThemeToggle() {
       aria-label={label}
       title={label}
       aria-pressed={dark ?? false}
-      className="grid size-9 shrink-0 place-items-center rounded-full border border-ink-200 bg-surface text-ink-600 transition-colors hover:border-ink-300 hover:text-ink-950"
+      className="grid size-9 shrink-0 place-items-center rounded-full border border-ink-200 bg-surface/70 text-ink-600 backdrop-blur-md transition-colors hover:border-ink-300 hover:text-ink-950"
     >
       {dark === null ? (
         <span className="size-[18px]" />

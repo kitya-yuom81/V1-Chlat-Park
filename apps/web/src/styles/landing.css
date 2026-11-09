@@ -12,8 +12,11 @@
  */
 
 .landing {
+  position: relative;
+  isolation: isolate;
   --l-canvas: #f8fafc;
   --l-card: #ffffff;
+  --l-glass: color-mix(in oklab, #ffffff 74%, transparent);
   --l-navy: #0f172a;
   --l-blue: #2563eb;
   --l-blue-dark: #1d4ed8;
@@ -38,6 +41,7 @@
 :root.dark .landing {
   --l-canvas: #0b1120;
   --l-card: #121a2c;
+  --l-glass: color-mix(in oklab, #121a2c 76%, transparent);
   --l-navy: #e8eef7;
   --l-blue: #60a5fa;
   --l-blue-dark: #93c5fd;
@@ -52,6 +56,32 @@
   background:
     radial-gradient(900px 460px at 85% -8%, rgba(37, 99, 235, 0.22), transparent 60%),
     linear-gradient(180deg, #0b1120 0%, #0e1626 52%, #0b1120 100%);
+}
+
+/*
+ * The colour fields behind the page.
+ *
+ * They are what the frosted panels blur. Kept very soft and low-contrast:
+ * the job is depth, not decoration — the copy has to stay the loudest thing
+ * on the screen.
+ */
+.landing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(560px 320px at 8% 10%, rgba(37, 99, 235, 0.16), transparent 70%),
+    radial-gradient(520px 300px at 94% 36%, rgba(99, 102, 241, 0.13), transparent 72%),
+    radial-gradient(640px 360px at 28% 86%, rgba(14, 165, 233, 0.12), transparent 74%);
+}
+
+:root.dark .landing::before {
+  background:
+    radial-gradient(560px 320px at 8% 10%, rgba(37, 99, 235, 0.3), transparent 70%),
+    radial-gradient(520px 300px at 94% 36%, rgba(99, 102, 241, 0.24), transparent 72%),
+    radial-gradient(640px 360px at 28% 86%, rgba(14, 165, 233, 0.2), transparent 74%);
 }
 
 /* The same content width and gutter as the shared site header, so the
@@ -216,7 +246,9 @@
   padding: 20px;
   border: 1px solid var(--l-border);
   border-radius: 20px;
-  background: var(--l-card);
+  background: var(--l-glass);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
   box-shadow: var(--l-shadow);
   transition:
     transform 0.3s ease,
@@ -357,7 +389,7 @@
   border: 1px solid var(--l-border-strong);
   border-radius: 999px;
   padding: 9px 15px;
-  background: color-mix(in oklab, var(--l-card) 88%, transparent);
+  background: color-mix(in oklab, var(--l-card) 72%, transparent);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   color: var(--l-slate);
@@ -397,8 +429,10 @@
   width: min(272px, calc(100vw - 32px));
   border: 1px solid var(--l-border);
   border-radius: 14px;
-  background: var(--l-card);
+  background: var(--l-glass);
   padding: 6px;
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
   box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
   transform-origin: bottom right;
   animation: landing-jump-in 0.16s ease;
@@ -550,7 +584,9 @@
   padding: 22px;
   border: 1px solid var(--l-border);
   border-radius: 16px;
-  background: var(--l-card);
+  background: var(--l-glass);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
   transition:
     transform 0.22s ease,
     box-shadow 0.22s ease,
@@ -655,7 +691,9 @@
   padding: 22px;
   border: 1px solid var(--l-border);
   border-radius: 16px;
-  background: var(--l-card);
+  background: var(--l-glass);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
   transition:
     transform 0.22s ease,
     box-shadow 0.22s ease,
@@ -741,7 +779,9 @@
   padding: 22px;
   border: 1px solid var(--l-border);
   border-radius: 16px;
-  background: var(--l-card);
+  background: var(--l-glass);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
   transition:
     transform 0.2s ease,
     border-color 0.2s ease,
@@ -813,7 +853,9 @@
   padding: 26px;
   border: 1px solid var(--l-border);
   border-radius: 18px;
-  background: linear-gradient(120deg, rgba(37, 99, 235, 0.08), transparent 55%), var(--l-card);
+  background: linear-gradient(120deg, rgba(37, 99, 235, 0.1), transparent 55%), var(--l-glass);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
 }
 
 .landing-social-card p {

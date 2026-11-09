@@ -33,7 +33,9 @@ export default async function AdminLayout({
 
   return (
     <div className="admin-shell min-h-screen md:flex">
-      <aside className="border-b border-ink-200 bg-surface px-4 py-4 md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0 md:overflow-y-auto md:border-r md:border-b-0 md:px-5 md:py-6">
+      {/* `top-14` clears the sticky site header (56px) so the console's own
+          column does not slide underneath it. */}
+      <aside className="border-b border-ink-200 bg-surface px-4 py-4 md:sticky md:top-14 md:h-[calc(100vh-3.5rem)] md:w-60 md:shrink-0 md:overflow-y-auto md:border-r md:border-b-0 md:px-5 md:py-6">
         <div className="flex items-center justify-between gap-3 md:block">
           <h2 className="text-lg font-bold tracking-tight text-ink-950">{t("title")}</h2>
           <Link

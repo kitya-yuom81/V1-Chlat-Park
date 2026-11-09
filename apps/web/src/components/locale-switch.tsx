@@ -54,7 +54,7 @@ export function LocaleSwitch() {
 
       <ul
         aria-label={t("language")}
-        className="flex items-center gap-0.5 rounded-full border border-ink-200 bg-ink-50 p-0.5"
+        className="flex items-center gap-0.5 rounded-full border border-ink-200 bg-ink-50/70 p-0.5 backdrop-blur-md"
       >
         {locales.map((locale) => {
           const isCurrent = locale === currentLocale;
