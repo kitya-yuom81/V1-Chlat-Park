@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
+import { LangToggle } from "../lang-toggle";
 import { BottomNav, SiteHeader, TopBar, type NavKey } from "./ui";
 
 /**
@@ -15,6 +16,7 @@ export async function RiderShell({
   backHref,
   nav,
   bare = false,
+  langToggle = true,
   children,
 }: {
   locale: string;
@@ -24,6 +26,8 @@ export async function RiderShell({
   nav?: NavKey | null;
   /** No header at all (the welcome page draws its own). */
   bare?: boolean;
+  /** `false` when the page puts the language button in its own header. */
+  langToggle?: boolean;
   children: ReactNode;
 }) {
   const t = await getTranslations({ locale, namespace: "rider.common" });
@@ -39,7 +43,21 @@ export async function RiderShell({
     <main className="app-shell">
       <div className="phone-frame">
         {!bare && <SiteHeader portal={t("portal")} campus={t("campus")} secure={t("secure")} />}
-        {!bare && title && <TopBar title={title} backHref={backHref} backLabel={t("back")} />}
+        {!bare && title ? (
+          <TopBar
+            title={title}
+            backHref={backHref}
+            backLabel={t("back")}
+            trailing={<LangToggle />}
+          />
+        ) : (
+          // Pages without a top bar (the poster) still get the button.
+          langToggle && (
+            <div className="lang-float">
+              <LangToggle />
+            </div>
+          )
+        )}
         {withNav && (
           <BottomNav locale={locale} active={nav} labels={labels} className="desktop-nav" />
         )}

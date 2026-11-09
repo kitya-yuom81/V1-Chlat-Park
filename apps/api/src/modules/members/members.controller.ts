@@ -167,6 +167,24 @@ export class MembersController {
     return this.members.setMemberPhoto(requireActor(req), file);
   }
 
+  /** The member's own photo. `private, no-store`, like every rider photo. */
+  @Get("me/photo")
+  @RequirePermissions("account.profile.manage")
+  async photo(@Req() req: AuthedRequest, @Res() res: Response): Promise<void> {
+    sendPhoto(res, await this.members.ownPhoto(requireActor(req), null));
+  }
+
+  /** The photo of a motorcycle this member rides. */
+  @Get("me/registrations/:registrationId/photo")
+  @RequirePermissions("account.motorcycles.manage")
+  async motorcyclePhoto(
+    @Param("registrationId", ParseUUIDPipe) registrationId: string,
+    @Req() req: AuthedRequest,
+    @Res() res: Response,
+  ): Promise<void> {
+    sendPhoto(res, await this.members.ownPhoto(requireActor(req), registrationId));
+  }
+
   @Post("me/motorcycles")
   @RequirePermissions("account.motorcycles.manage")
   @HttpCode(HttpStatus.CREATED)
@@ -243,4 +261,12 @@ export function requireActor(req: AuthedRequest): ActorContext {
     throw new ApiException("AUTH_UNAUTHENTICATED");
   }
   return actor;
+}
+
+/** An image answer that no shared cache may keep (someone's face, a plate). */
+function sendPhoto(res: Response, photo: { bytes: Buffer; contentType: string }): void {
+  res.setHeader("Content-Type", photo.contentType);
+  res.setHeader("Cache-Control", "private, no-store");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.status(200).send(photo.bytes);
 }

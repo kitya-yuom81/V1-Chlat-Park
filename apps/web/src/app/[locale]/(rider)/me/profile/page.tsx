@@ -6,6 +6,7 @@ import { Badge, MotorcycleCard } from "@/components/rider/ui";
 import { memberSignOutAction } from "@/lib/rider/actions";
 import { statusTone } from "@/lib/rider/codes";
 import { requireMember } from "@/lib/rider/server";
+import { OwnPhoto } from "@/components/rider/own-photo";
 
 /**
  * The member's profile (Figma "Profile"): who they are, their motorcycles
@@ -29,11 +30,16 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
       <div className="content nav-content">
         <div className="profile-card">
           <span className="profile-avatar">
-            {member.fullName
-              .split(/\s+/)
-              .slice(0, 2)
-              .map((part) => part[0]?.toUpperCase() ?? "")
-              .join("")}
+            {member.hasPhoto ? (
+              <OwnPhoto
+                kind="me"
+                alt={member.fullName}
+                className="avatar-photo"
+                fallback={initialsOf(member.fullName)}
+              />
+            ) : (
+              initialsOf(member.fullName)
+            )}
           </span>
           <div>
             <strong>{member.fullName}</strong>
@@ -66,6 +72,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
           <div key={registration.id}>
             <MotorcycleCard
               compact
+              photoRegistrationId={registration.motorcycle.hasPhoto ? registration.id : null}
               plate={registration.motorcycle.plateIdOriginal}
               model={`${registration.motorcycle.brand} ${registration.motorcycle.model}`}
               colour={registration.motorcycle.colour}
@@ -101,4 +108,13 @@ export default async function ProfilePage({ params }: { params: Promise<{ locale
       </div>
     </RiderShell>
   );
+}
+
+/** "Sok Dara" → "SD": shown when there is no photo yet. */
+function initialsOf(name: string): string {
+  return name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("");
 }

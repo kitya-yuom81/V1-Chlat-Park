@@ -9,6 +9,7 @@ import { signOutAction } from "@/lib/auth/actions";
 import { formatTime, partOfDay } from "@/lib/guard/format";
 import { guardHref } from "@/lib/guard/paths";
 import { guardGet, requireGuard } from "@/lib/guard/server";
+import { LangToggle } from "@/components/lang-toggle";
 
 const METHOD_KEY = {
   SMARTPASS: "methodSmartpass",
@@ -97,6 +98,7 @@ export default async function GuardDashboardPage({
         <div className="dash-brand-row">
           <Brand light />
           <div className="dash-tools">
+            <LangToggle className="lang-toggle lang-toggle-dark" />
             <form action={signOutAction}>
               <input type="hidden" name="locale" value={locale} />
               <input type="hidden" name="to" value="guard" />
@@ -160,14 +162,19 @@ export default async function GuardDashboardPage({
                 <strong>{today.data.exits}</strong>
               </div>
             </article>
-            <article>
-              <span className="stat-icon green">
-                <Icon name="bike" />
-              </span>
-              <div>
-                <small>{t("parked")}</small>
-                <strong>{today.data.parked}</strong>
-              </div>
+            <article className="stat-card-link">
+              <a href={at("/parked")} aria-label={t("parkedOpen")}>
+                <span className="stat-icon green">
+                  <Icon name="bike" />
+                </span>
+                <div>
+                  <small>{t("parked")}</small>
+                  <strong>{today.data.parked}</strong>
+                </div>
+                <span className="stat-arrow" aria-hidden="true">
+                  <Icon name="chevron" size={18} />
+                </span>
+              </a>
             </article>
           </section>
         ) : (
@@ -215,9 +222,13 @@ export default async function GuardDashboardPage({
             </div>
           </div>
           {today.ok && (
-            <span className={`guest-waiting ${today.data.waitingGuests > 0 ? "active" : ""}`}>
+            <a
+              className={`guest-waiting ${today.data.waitingGuests > 0 ? "active" : ""}`}
+              href={at("/parked", { view: "waiting" })}
+            >
               {t("waitingGuests", { count: today.data.waitingGuests })}
-            </span>
+              <Icon name="chevron" size={16} />
+            </a>
           )}
         </section>
 

@@ -48,41 +48,35 @@ export default async function RegistrationPage({
             <p>{tj("photosBody")}</p>
           </div>
         )}
-        {justRegistered && photosMissing && (
+        {photosMissing ? (
+          // Both photos are required before the registration QR appears: the
+          // guard compares them with the rider and the motorcycle.
           <>
-            {!access.me.member.hasPhoto && (
-              <PhotoUpload kind="me" title={tj("yourPhoto")} hint={tj("yourPhotoHint")} />
-            )}
-            {registration.role === "PRIMARY" && !registration.motorcycle.hasPhoto && (
+            <NoticeCard tone="amber">{tj("photosRequired")}</NoticeCard>
+            <PhotoUpload
+              kind="me"
+              title={tj("yourPhoto")}
+              hint={tj("yourPhotoHint")}
+              initiallyDone={access.me.member.hasPhoto}
+              refreshOnDone
+            />
+            {registration.role === "PRIMARY" && (
               <PhotoUpload
                 kind="motorcycle"
                 registrationId={registration.id}
                 title={tj("motorcyclePhoto")}
                 hint={tj("motorcyclePhotoHint")}
+                initiallyDone={registration.motorcycle.hasPhoto}
+                refreshOnDone
               />
             )}
           </>
-        )}
-        <RegistrationQrView
-          registrationId={registration.id}
-          name={access.me.member.fullName}
-          plate={registration.motorcycle.plateIdOriginal}
-        />
-        {photosMissing && !justRegistered && (
-          <>
-            <NoticeCard tone="amber">{tj("photosNeeded")}</NoticeCard>
-            {!access.me.member.hasPhoto && (
-              <PhotoUpload kind="me" title={tj("yourPhoto")} hint={tj("yourPhotoHint")} />
-            )}
-            {registration.role === "PRIMARY" && !registration.motorcycle.hasPhoto && (
-              <PhotoUpload
-                kind="motorcycle"
-                registrationId={registration.id}
-                title={tj("motorcyclePhoto")}
-                hint={tj("motorcyclePhotoHint")}
-              />
-            )}
-          </>
+        ) : (
+          <RegistrationQrView
+            registrationId={registration.id}
+            name={access.me.member.fullName}
+            plate={registration.motorcycle.plateIdOriginal}
+          />
         )}
         <ButtonLink href={`/${locale}/me`} variant="secondary" icon="home">
           {t("home")}

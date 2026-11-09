@@ -241,7 +241,8 @@ export class PaymentsService {
    * The test bank's callback: `PAID` or `FAILED` for a pending payment.
    *
    * Answers only while `PAYMENT_PROVIDER` is `test-bank`, and never in
-   * production (a 404, as if the route did not exist). Applying the same
+   * production (a 404, as if the route did not exist) unless a pilot server
+   * says so with `ALLOW_TEST_BANK=true`. Applying the same
    * result twice changes nothing; changing a settled result is refused.
    */
   async confirmTestBank(
@@ -249,7 +250,8 @@ export class PaymentsService {
     input: TestBankConfirmRequest,
   ): Promise<PaymentStatusResponse> {
     const env = getEnv();
-    if (env.NODE_ENV === "production" || env.PAYMENT_PROVIDER !== "test-bank") {
+    const testBankOn = env.NODE_ENV !== "production" || env.ALLOW_TEST_BANK;
+    if (!testBankOn || env.PAYMENT_PROVIDER !== "test-bank") {
       throw new ApiException("NOT_FOUND");
     }
 
@@ -312,9 +314,27 @@ export class PaymentsService {
    *         but the bank has not confirmed yet), `SCAN_UNPAID_FEE`.
    */
   async issueExitPass(sessionId: string, actorUserId: string | null): Promise<ExitPass> {
+    const issued = await this.createExitPass(sessionId, actorUserId);
+    return { sessionId, pass: { token: issued.token, expiresAt: issued.expiresAt } };
+  }
+
+  /**
+   * Records an exit pass for a session whose fee is settled, and returns it.
+   *
+   * The rider's phone used to show this pass; with one QR for entry and exit
+   * (ADR-014), the gate calls this when the guard scans the rider's own QR,
+   * and the guard's approval then uses the pass up. Any earlier unused pass
+   * of the session stops working.
+   *
+   * @throws {ApiException} `EXIT_PAYMENT_PENDING`, `SCAN_UNPAID_FEE`.
+   */
+  async createExitPass(
+    sessionId: string,
+    actorUserId: string | null,
+  ): Promise<{ id: string; token: string; expiresAt: Date }> {
     const token = newOpaqueToken();
 
-    const expiresAt = await this.prisma.$transaction(async (tx) => {
+    const { id, expiresAt } = await this.prisma.$transaction(async (tx) => {
       await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`pay:${sessionId}`}, 0))`;
 
       const session = await tx.parkingSession.findUniqueOrThrow({
@@ -360,10 +380,10 @@ export class PaymentsService {
         tx,
       );
 
-      return passExpiresAt;
+      return { id: pass.id, expiresAt: passExpiresAt };
     });
 
-    return { sessionId, pass: { token, expiresAt } };
+    return { id, token, expiresAt };
   }
 
   // -------------------------------------------------------------------------

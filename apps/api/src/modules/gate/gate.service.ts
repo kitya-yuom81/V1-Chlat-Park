@@ -4,6 +4,10 @@ import type {
   EntryScanResult,
   ExitScanResult,
   GateActivity,
+  GateList,
+  GateListItem,
+  GateListView,
+  GateRider,
   GateScanRequest,
   GateToday,
   ParkingSession,
@@ -16,6 +20,7 @@ import { PrismaService } from "../../prisma/prisma.service.js";
 import { AuditService } from "../audit/audit.service.js";
 import { MOTORCYCLE_SELECT, toMotorcycle } from "../members/member.mapper.js";
 import { SmartPassService } from "../members/smartpass.service.js";
+import { PaymentsService } from "../payments/payments.service.js";
 import {
   assertTransition,
   OPEN_SESSION_STATUSES,
@@ -34,11 +39,16 @@ const EXIT_PASS_SELECT = {
   session: {
     select: {
       ...SESSION_SELECT,
+      riderUserId: true,
+      motorcycleId: true,
       rider: { select: { riderProfile: { select: { fullName: true, photoKey: true } } } },
       motorcycle: { select: MOTORCYCLE_SELECT },
     },
   },
 } as const;
+
+/** Where a session is still open: the motorcycle is inside. */
+const INSIDE = ["ACTIVE", "EXIT_PENDING"] as const;
 
 /**
  * The gate: what happens when a guard scans a rider's QR (ADR-014 §3–§5).
@@ -49,6 +59,8 @@ const EXIT_PASS_SELECT = {
  *   check-in confirmation after comparing the plate.
  * - **Day 12:** the exit scan of an exit pass and the guard's exit approval.
  * - **Day 16:** today at the site, for the guard dashboard.
+ * - **Day 19:** one QR for entry and exit — the exit scan also takes the
+ *   member's SmartPass and the guest's QR, and records the exit pass itself.
  *
  * Every refusal is one of the tablet's security states (`SCAN_*`), so the
  * guard's screen can say exactly what is wrong.
@@ -59,6 +71,7 @@ export class GateService {
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
     private readonly smartPasses: SmartPassService,
+    private readonly payments: PaymentsService,
   ) {}
 
   /**
@@ -93,8 +106,15 @@ export class GateService {
         this.prisma.parkingSession.count({
           where: { siteId, status: { in: ["ACTIVE", "EXIT_PENDING"] } },
         }),
+        // Only guests whose entry QR can still be scanned: a guest who gave up
+        // (the QR ran out) is not waiting at the gate.
         this.prisma.parkingSession.count({
-          where: { siteId, status: "PENDING_CLAIM", entryMethod: "GUEST_QR" },
+          where: {
+            siteId,
+            status: "PENDING_CLAIM",
+            entryMethod: "GUEST_QR",
+            entryClaims: { some: { claimedAt: null, revokedAt: null, expiresAt: { gt: now } } },
+          },
         }),
         this.prisma.motorcycleRider.count({ where: { status: "PENDING" } }),
         this.prisma.parkingSession.findMany({
@@ -127,6 +147,84 @@ export class GateService {
       .slice(0, 8);
 
     return { siteId, date, entries, exits, parked, waitingGuests, pendingRegistrations, recent };
+  }
+
+  /**
+   * `GET /gate/list` — the lists behind the dashboard numbers, plates only.
+   *
+   * - `inside`: every motorcycle inside now, oldest first, and whether its
+   *   fee is settled (at most 300).
+   * - `waiting`: guests who made an entry QR in the last 24 hours and have
+   *   not been checked in, newest first, and whether the QR is still live
+   *   (at most 100).
+   */
+  async list(siteId: string, view: GateListView, now: Date = new Date()): Promise<GateList> {
+    const kindOf = (method: string): GateListItem["kind"] =>
+      method === "SMARTPASS" ? "MEMBER" : method === "GUEST_QR" ? "GUEST" : "OTHER";
+
+    if (view === "waiting") {
+      const rows = await this.prisma.parkingSession.findMany({
+        where: {
+          siteId,
+          status: "PENDING_CLAIM",
+          entryMethod: "GUEST_QR",
+          createdAt: { gte: new Date(now.getTime() - 24 * 60 * 60 * 1000) },
+        },
+        orderBy: { createdAt: "desc" },
+        take: 100,
+        select: {
+          id: true,
+          plateIdOriginal: true,
+          entryMethod: true,
+          createdAt: true,
+          entryClaims: {
+            where: { claimedAt: null, revokedAt: null, expiresAt: { gt: now } },
+            select: { id: true },
+            take: 1,
+          },
+        },
+      });
+      return {
+        view,
+        data: rows.map((row) => ({
+          sessionId: row.id,
+          plateIdOriginal: row.plateIdOriginal,
+          kind: kindOf(row.entryMethod),
+          at: row.createdAt,
+          paid: false,
+          qrLive: row.entryClaims.length > 0,
+        })),
+      };
+    }
+
+    const rows = await this.prisma.parkingSession.findMany({
+      where: { siteId, status: { in: [...INSIDE] } },
+      orderBy: { entryAt: "asc" },
+      take: 300,
+      select: {
+        id: true,
+        plateIdOriginal: true,
+        entryMethod: true,
+        entryAt: true,
+        createdAt: true,
+        payments: {
+          where: { status: { in: ["PAID", "EXEMPT"] } },
+          select: { id: true },
+          take: 1,
+        },
+      },
+    });
+    return {
+      view,
+      data: rows.map((row) => ({
+        sessionId: row.id,
+        plateIdOriginal: row.plateIdOriginal,
+        kind: kindOf(row.entryMethod),
+        at: row.entryAt ?? row.createdAt,
+        paid: row.payments.length > 0,
+        qrLive: false,
+      })),
+    };
   }
 
   /**
@@ -311,6 +409,7 @@ export class GateService {
           kind: "MEMBER" as const,
           fullName: authorization.rider.riderProfile.fullName,
           hasPhoto: authorization.rider.riderProfile.photoKey !== null,
+          registrationId: authorization.id,
         },
         motorcycle: toMotorcycle(motorcycle),
       };
@@ -360,7 +459,7 @@ export class GateService {
     return {
       kind: "GUEST",
       session: toParkingSession(claim.session, new Map()),
-      rider: { kind: "GUEST", fullName: null, hasPhoto: false },
+      rider: { kind: "GUEST", fullName: null, hasPhoto: false, registrationId: null },
     };
   }
 
@@ -435,44 +534,224 @@ export class GateService {
   }
 
   /**
-   * `POST /gate/exit/scan` — the rider's exit pass. Nothing changes yet: the
-   * guard sees the rider, the motorcycle, how long they stayed, the fee and
-   * the payment, checks the motorcycle, then approves (`approveExit`).
+   * `POST /gate/exit/scan` — the rider shows the **same QR as at the entry**.
+   * Nothing changes yet: the guard sees the rider (a member's photo too), the
+   * motorcycle, how long they stayed, the fee and the payment, checks the
+   * person and the motorcycle, then approves (`approveExit`).
    *
-   * | Check | Refusal |
-   * |---|---|
-   * | An exit pass this server issued | `SCAN_QR_INVALID` |
-   * | Not replaced by a newer pass | `SCAN_EXIT_PASS_LOST` (supervisor review) |
-   * | Not used, session not finished | `SCAN_ALREADY_CHECKED_OUT` |
-   * | Not expired | `SCAN_QR_EXPIRED` (the rider gets a new one on their page) |
-   * | For this site | `SCAN_QR_INVALID` |
-   * | The fee settled | `SCAN_UNPAID_FEE` |
+   * Three kinds of QR are accepted:
+   *
+   * - a member's **SmartPass** (`SP1.…`) — the motorcycle's open session here;
+   * - a guest's **QR** — valid from check-in until check-out;
+   * - an **exit pass** from an older phone page (Day 12), checked as before.
+   *
+   * For the first two, a settled fee records an exit pass on the spot
+   * (`PaymentsService.createExitPass`); the approval names it. An unpaid fee
+   * is refused before anything is recorded.
    */
-  async scanExit(input: GateScanRequest): Promise<ExitScanResult> {
+  async scanExit(actor: ActorContext, input: GateScanRequest): Promise<ExitScanResult> {
     const payload = input.qrPayload.trim();
+    if (payload.startsWith("SP1.")) {
+      return this.scanExitSmartPass(actor, input.siteId, payload);
+    }
     if (!/^[A-Za-z0-9_-]{43}$/.test(payload)) {
       throw new ApiException("SCAN_QR_INVALID");
     }
 
+    const hash = hashOpaqueToken(payload);
     const pass = await this.prisma.exitPass.findUnique({
-      where: { tokenHash: hashOpaqueToken(payload) },
+      where: { tokenHash: hash },
       select: EXIT_PASS_SELECT,
     });
-    this.assertPassUsable(pass, input.siteId);
+    if (pass) {
+      this.assertPassUsable(pass, input.siteId);
+      return this.exitView(pass, await this.memberRider(pass.session));
+    }
+    return this.scanExitGuest(actor, input.siteId, hash);
+  }
 
+  /**
+   * A member's SmartPass at the exit.
+   *
+   * | Check | Refusal |
+   * |---|---|
+   * | Signed by this server, the authorization exists | `SCAN_QR_INVALID` |
+   * | The current version (not replaced by "Change QR") | `SCAN_QR_EXPIRED` |
+   * | Still approved, the account active | `SCAN_RIDER_NOT_AUTHORIZED` |
+   * | The motorcycle is parked **here** | `EXIT_NOT_ACTIVE` (not inside) or `SCAN_QR_INVALID` (another site) |
+   * | The fee settled | `SCAN_UNPAID_FEE` / `EXIT_PAYMENT_PENDING` |
+   *
+   * The rider shown is the one whose SmartPass was scanned — for a shared
+   * motorcycle, the person at the gate — so the guard compares that face.
+   */
+  private async scanExitSmartPass(
+    actor: ActorContext,
+    siteId: string,
+    payload: string,
+  ): Promise<ExitScanResult> {
+    const claim = this.smartPasses.verify(payload);
+    if (!claim) {
+      throw new ApiException("SCAN_QR_INVALID");
+    }
+    const authorization = await this.prisma.motorcycleRider.findUnique({
+      where: { id: claim.registrationId },
+      select: {
+        id: true,
+        status: true,
+        smartPassVersion: true,
+        motorcycleId: true,
+        rider: {
+          select: { status: true, riderProfile: { select: { fullName: true, photoKey: true } } },
+        },
+      },
+    });
+    if (!authorization) {
+      throw new ApiException("SCAN_QR_INVALID");
+    }
+    if (authorization.smartPassVersion !== claim.version) {
+      throw new ApiException(
+        "SCAN_QR_EXPIRED",
+        "This SmartPass was replaced. Ask the rider to open the current one.",
+      );
+    }
+    const profile = authorization.rider.riderProfile;
+    if (
+      authorization.status !== "APPROVED" ||
+      authorization.rider.status !== "active" ||
+      !profile
+    ) {
+      throw new ApiException("SCAN_RIDER_NOT_AUTHORIZED");
+    }
+
+    const session = await this.prisma.parkingSession.findFirst({
+      where: { motorcycleId: authorization.motorcycleId, status: { in: [...INSIDE] } },
+      select: { id: true, siteId: true },
+    });
+    if (!session) {
+      throw new ApiException("EXIT_NOT_ACTIVE", "This motorcycle is not parked.");
+    }
+    if (session.siteId !== siteId) {
+      throw new ApiException("SCAN_QR_INVALID", "This motorcycle is parked at another site.");
+    }
+
+    const pass = await this.recordExitPass(actor, session.id);
+    return this.exitView(pass, {
+      kind: "MEMBER",
+      fullName: profile.fullName,
+      hasPhoto: profile.photoKey !== null,
+      registrationId: authorization.id,
+    });
+  }
+
+  /**
+   * A guest's QR at the exit: the one they showed at the entry (or its
+   * replacement after "Get a new QR" or a recovery).
+   *
+   * | Check | Refusal |
+   * |---|---|
+   * | A guest QR this server issued | `SCAN_QR_INVALID` |
+   * | For this site | `SCAN_QR_INVALID` |
+   * | Checked in (not still waiting at the entry) | `EXIT_NOT_ACTIVE` |
+   * | Not finished | `SCAN_ALREADY_CHECKED_OUT` |
+   * | Not replaced (a recovery on another phone) | `SCAN_EXIT_PASS_LOST` |
+   * | The fee settled | `SCAN_UNPAID_FEE` / `EXIT_PAYMENT_PENDING` |
+   */
+  private async scanExitGuest(
+    actor: ActorContext,
+    siteId: string,
+    hash: string,
+  ): Promise<ExitScanResult> {
+    const claim = await this.prisma.entryClaim.findUnique({
+      where: { claimTokenHash: hash },
+      select: {
+        claimedAt: true,
+        revokedAt: true,
+        session: { select: { id: true, siteId: true, status: true, entryMethod: true } },
+      },
+    });
+    if (!claim || claim.session.entryMethod !== "GUEST_QR") {
+      throw new ApiException("SCAN_QR_INVALID");
+    }
+    if (claim.session.siteId !== siteId) {
+      throw new ApiException("SCAN_QR_INVALID", "This QR code is for another parking site.");
+    }
+    if (claim.session.status === "COMPLETED") {
+      throw new ApiException("SCAN_ALREADY_CHECKED_OUT");
+    }
+    if (!claim.claimedAt) {
+      throw new ApiException(
+        "EXIT_NOT_ACTIVE",
+        "This guest has not been checked in. Use Entry for this QR.",
+      );
+    }
+    if (claim.revokedAt) {
+      throw new ApiException(
+        "SCAN_EXIT_PASS_LOST",
+        "This QR was replaced. Ask the guest for the QR on their phone now.",
+      );
+    }
+    if (!(INSIDE as readonly string[]).includes(claim.session.status)) {
+      throw new ApiException("EXIT_NOT_ACTIVE");
+    }
+
+    const pass = await this.recordExitPass(actor, claim.session.id);
+    return this.exitView(pass, {
+      kind: "GUEST",
+      fullName: null,
+      hasPhoto: false,
+      registrationId: null,
+    });
+  }
+
+  /** Records the exit pass for a settled fee and reads it back for the guard. */
+  private async recordExitPass(actor: ActorContext, sessionId: string) {
+    const issued = await this.payments.createExitPass(sessionId, actor.userId);
+    return this.prisma.exitPass.findUniqueOrThrow({
+      where: { id: issued.id },
+      select: EXIT_PASS_SELECT,
+    });
+  }
+
+  /** The member who rode in, for an exit pass scanned from a phone page. */
+  private async memberRider(session: {
+    riderUserId: string | null;
+    motorcycleId: string | null;
+    rider: { riderProfile: { fullName: string; photoKey: string | null } | null } | null;
+  }): Promise<GateRider> {
+    const profile = session.rider?.riderProfile;
+    if (!profile || !session.riderUserId || !session.motorcycleId) {
+      return { kind: "GUEST", fullName: null, hasPhoto: false, registrationId: null };
+    }
+    const registration = await this.prisma.motorcycleRider.findFirst({
+      where: { riderUserId: session.riderUserId, motorcycleId: session.motorcycleId },
+      select: { id: true },
+    });
+    return {
+      kind: "MEMBER",
+      fullName: profile.fullName,
+      hasPhoto: profile.photoKey !== null,
+      registrationId: registration?.id ?? null,
+    };
+  }
+
+  /** What the guard checks: the rider, the motorcycle, the stay, the fee, the payment. */
+  private exitView(
+    pass: {
+      id: string;
+      payment: { status: ExitScanResult["paymentStatus"]; amountMinor: number; currency: string };
+      session: Parameters<typeof toParkingSession>[0] & {
+        entryAt: Date | null;
+        motorcycle: Parameters<typeof toMotorcycle>[0] | null;
+      };
+    },
+    rider: GateRider,
+  ): ExitScanResult {
     const session = pass.session;
-    const now = new Date();
     return {
       session: toParkingSession(session, new Map()),
-      rider: session.rider?.riderProfile
-        ? {
-            kind: "MEMBER",
-            fullName: session.rider.riderProfile.fullName,
-            hasPhoto: session.rider.riderProfile.photoKey !== null,
-          }
-        : { kind: "GUEST", fullName: null, hasPhoto: false },
+      rider,
       motorcycle: session.motorcycle ? toMotorcycle(session.motorcycle) : null,
-      durationMinutes: session.entryAt ? durationMinutes(session.entryAt, now) : 0,
+      durationMinutes: session.entryAt ? durationMinutes(session.entryAt, new Date()) : 0,
       fee: { amountMinor: pass.payment.amountMinor, currency: pass.payment.currency },
       paymentStatus: pass.payment.status,
       exitPassId: pass.id,

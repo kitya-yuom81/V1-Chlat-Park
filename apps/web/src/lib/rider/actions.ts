@@ -8,6 +8,7 @@ import type {
   KhqrIntent,
   LoginResponse,
   PaymentStatusResponse,
+  PlateParking,
   PollDeviceLinkResponse,
   RecoverGuestResponse,
   RegisterMemberResponse,
@@ -333,7 +334,12 @@ export async function guestRecoverAction(
   if (!result.ok) return result;
   const jar = await cookies();
   jar.set(GUEST_COOKIE, result.data.guestCredential, cookieOptions(GUEST_MAX_AGE_SECONDS));
-  jar.delete(GUEST_QR_COOKIE);
+  // The guest's QR moved to this phone too: the old phone's QR no longer works.
+  jar.set(
+    GUEST_QR_COOKIE,
+    JSON.stringify(result.data.entryQr),
+    cookieOptions(GUEST_MAX_AGE_SECONDS),
+  );
   jar.set(SITE_COOKIE, siteCode, cookieOptions(GUEST_MAX_AGE_SECONDS));
   return { ok: true, data: result.data.session };
 }
@@ -381,6 +387,45 @@ export async function forgetGuestAction(form: FormData): Promise<void> {
 // ---------------------------------------------------------------------------
 // The test bank (development only; the API answers 404 in production)
 // ---------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------
+// Pay by plate: the "Pay here" poster on the wall
+// ---------------------------------------------------------------------------
+
+/** The site and plate as the API wants them, or `null` when they cannot be right. */
+function plateLookup(siteCode: string, plate: string) {
+  const plateId = tidyPlate(plate);
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(siteCode) || plateId.length < 2) return null;
+  return { siteCode, plateId };
+}
+
+/** `POST /pay-by-plate/lookup` — the motorcycle parked here with this plate. */
+export async function plateLookupAction(
+  siteCode: string,
+  plate: string,
+): Promise<Result<PlateParking>> {
+  const body = plateLookup(siteCode, plate);
+  if (!body) return refuse("PARK_SESSION_NOT_FOUND");
+  return call<PlateParking>("/pay-by-plate/lookup", { body });
+}
+
+/** `POST /pay-by-plate/pay` — a KHQR for the fee of the motorcycle with this plate. */
+export async function platePayAction(siteCode: string, plate: string): Promise<Result<KhqrIntent>> {
+  const body = plateLookup(siteCode, plate);
+  if (!body) return refuse("PARK_SESSION_NOT_FOUND");
+  return call<KhqrIntent>("/pay-by-plate/pay", { body });
+}
+
+/** `POST /pay-by-plate/status` — whether the bank confirmed the payment. */
+export async function platePaymentStatusAction(
+  siteCode: string,
+  plate: string,
+  paymentId: string,
+): Promise<Result<PaymentStatusResponse>> {
+  const body = plateLookup(siteCode, plate);
+  if (!body || !isUuid(paymentId)) return refuse("PAYMENT_NOT_FOUND");
+  return call<PaymentStatusResponse>("/pay-by-plate/status", { body: { ...body, paymentId } });
+}
 
 /** Play the bank: mark a test payment PAID or FAILED. */
 export async function testBankAction(

@@ -236,6 +236,8 @@ export type PollDeviceLinkResponse = z.infer<typeof PollDeviceLinkResponseSchema
 export const DeviceLinkPreviewSchema = z.object({
   deviceLinkId: UuidSchema,
   member: MemberProfileSchema,
+  /** A registration of this member whose rider photo the tablet can show, or `null`. */
+  photoRegistrationId: UuidSchema.nullable(),
   motorcycles: z.array(MotorcycleSchema),
   expiresAt: IsoDateTimeSchema,
 });
@@ -322,11 +324,17 @@ export const GateScanRequestSchema = z.object({
 });
 export type GateScanRequest = z.infer<typeof GateScanRequestSchema>;
 
-/** The rider shown to the guard: a member's name, or "Guest". */
+/**
+ * The rider shown to the guard: a member's name, or "Guest". For a member,
+ * `registrationId` lets the tablet show their photo
+ * (`GET /registrations/{registrationId}/photos/rider`), so the guard can
+ * compare the face with the person at the gate.
+ */
 export const GateRiderSchema = z.object({
   kind: z.enum(["MEMBER", "GUEST"]),
   fullName: z.string().nullable(),
   hasPhoto: z.boolean(),
+  registrationId: UuidSchema.nullable(),
 });
 export type GateRider = z.infer<typeof GateRiderSchema>;
 
@@ -359,7 +367,15 @@ export const ConfirmGuestEntryRequestSchema = z.object({
 });
 export type ConfirmGuestEntryRequest = z.infer<typeof ConfirmGuestEntryRequestSchema>;
 
-/** The exit scan result: everything the guard checks before approving. */
+/**
+ * The exit scan result: everything the guard checks before approving.
+ *
+ * At the exit the guard scans the **same QR the rider used at the entry**: a
+ * member's SmartPass, or a guest's QR (it lasts from check-in to check-out).
+ * A short-lived exit pass from an older phone page is still accepted. When the
+ * fee is settled, the server records the exit pass itself and returns its id,
+ * which the approval names.
+ */
 export const ExitScanResultSchema = z.object({
   session: ParkingSessionSchema,
   rider: GateRiderSchema,
@@ -407,7 +423,7 @@ export const GateTodaySchema = z.object({
   exits: z.number().int().nonnegative(),
   /** Motorcycles inside right now (`ACTIVE` or `EXIT_PENDING`), whenever they entered. */
   parked: z.number().int().nonnegative(),
-  /** Guests who scanned the poster and wait at the gate (`PENDING_CLAIM`). */
+  /** Guests with a live entry QR who wait at the gate (an expired QR is not counted). */
   waitingGuests: z.number().int().nonnegative(),
   /** Member registrations waiting for a guard, all sites (a member may come to any gate). */
   pendingRegistrations: z.number().int().nonnegative(),
@@ -415,6 +431,44 @@ export const GateTodaySchema = z.object({
   recent: z.array(GateActivitySchema),
 });
 export type GateToday = z.infer<typeof GateTodaySchema>;
+
+/**
+ * The guard's lists behind the dashboard numbers:
+ *
+ * - `inside` — every motorcycle inside right now, oldest first;
+ * - `waiting` — guests who made an entry QR in the last 24 hours and have not
+ *   been checked in, newest first (an expired QR is shown as such).
+ *
+ * Only the plate and whether it is a member or a guest — no names.
+ */
+export const GateListViewSchema = z.enum(["inside", "waiting"]);
+export type GateListView = z.infer<typeof GateListViewSchema>;
+
+export const GateListQuerySchema = z.object({
+  siteId: UuidSchema,
+  view: GateListViewSchema.default("inside"),
+});
+export type GateListQuery = z.infer<typeof GateListQuerySchema>;
+
+export const GateListItemSchema = z.object({
+  sessionId: UuidSchema,
+  plateIdOriginal: PlateIdSchema,
+  /** `OTHER`: a plate a guard typed at the entry. */
+  kind: z.enum(["MEMBER", "GUEST", "OTHER"]),
+  /** `inside`: the entry time. `waiting`: when the guest made the QR. */
+  at: IsoDateTimeSchema,
+  /** `inside`: the fee is settled. Always `false` for `waiting`. */
+  paid: z.boolean(),
+  /** `waiting`: the entry QR can still be scanned. Always `false` for `inside`. */
+  qrLive: z.boolean(),
+});
+export type GateListItem = z.infer<typeof GateListItemSchema>;
+
+export const GateListSchema = z.object({
+  view: GateListViewSchema,
+  data: z.array(GateListItemSchema),
+});
+export type GateList = z.infer<typeof GateListSchema>;
 
 // ---------------------------------------------------------------------------
 // Guests
@@ -468,10 +522,15 @@ export const RecoverGuestRequestSchema = z.object({
 });
 export type RecoverGuestRequest = z.infer<typeof RecoverGuestRequestSchema>;
 
-/** A new credential after a recovery; the old one stops working. */
+/**
+ * A new credential after a recovery; the old one stops working. The guest's
+ * QR is replaced too: the new phone gets `entryQr`, and the old phone's QR is
+ * refused at the gate.
+ */
 export const RecoverGuestResponseSchema = z.object({
   session: GuestSessionSchema,
   guestCredential: OpaqueTokenSchema,
+  entryQr: IssuedQrSchema,
 });
 export type RecoverGuestResponse = z.infer<typeof RecoverGuestResponseSchema>;
 
@@ -520,6 +579,38 @@ export const GuestPaymentStatusRequestSchema = z.object({
   paymentId: UuidSchema,
 });
 export type GuestPaymentStatusRequest = z.infer<typeof GuestPaymentStatusRequestSchema>;
+
+// ---------------------------------------------------------------------------
+// Pay by plate (the "Pay here" poster on the wall)
+// ---------------------------------------------------------------------------
+
+/**
+ * A rider scans the "Pay here" poster at a site and types their plate. Only a
+ * motorcycle **parked at that site right now** is found. Paying only settles
+ * the fee: leaving still needs the rider's own QR and the guard's check.
+ */
+export const PlatePaymentLookupSchema = z.object({
+  siteCode: SlugSchema,
+  plateId: PlateIdSchema,
+});
+export type PlatePaymentLookup = z.infer<typeof PlatePaymentLookupSchema>;
+
+/** What the wall page shows for a plate: no name, no phone, nothing private. */
+export const PlateParkingSchema = z.object({
+  siteName: z.string(),
+  plateIdOriginal: PlateIdSchema,
+  entryAt: IsoDateTimeSchema.nullable(),
+  durationMinutes: z.number().int().nonnegative(),
+  fee: z.object({ amountMinor: AmountMinorSchema, currency: CurrencyCodeSchema }),
+  paid: z.boolean(),
+});
+export type PlateParking = z.infer<typeof PlateParkingSchema>;
+
+/** `POST /pay-by-plate/status` — the payment started from the wall. */
+export const PlatePaymentStatusRequestSchema = PlatePaymentLookupSchema.extend({
+  paymentId: UuidSchema,
+});
+export type PlatePaymentStatusRequest = z.infer<typeof PlatePaymentStatusRequestSchema>;
 
 /**
  * The exit pass: issued only after the payment is `PAID`. Asking again

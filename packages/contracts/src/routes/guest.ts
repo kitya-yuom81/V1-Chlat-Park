@@ -72,8 +72,10 @@ export const getGuestSessionRoute = createRoute({
 export const renewGuestEntryQrRoute = createRoute({
   method: "post",
   path: "/guest/entries/qr",
-  summary: "Get a new entry QR",
-  description: "For a guest not yet checked in whose entry QR expired. The old QR stops working.",
+  summary: "Get a new guest QR",
+  description:
+    "Before check-in: a new entry QR when the old one expired. After check-in: a new QR for " +
+    "the exit (the guest's QR lasts until check-out). Either way the old QR stops working.",
   tags: ["guest"],
   permissions: [],
   public: true,

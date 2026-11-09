@@ -1,0 +1,111 @@
+# Chlat-Park — the server stack for Coolify (pilot / demo).
+#
+# In Coolify: New resource → your GitHub repo → Build Pack "Docker Compose" →
+# Docker Compose Location `/docker-compose.coolify.yml`. Fill the variables in
+# the "Environment Variables" tab (every `${…}` below), give the `web` service
+# your domain (https://…), then Deploy.
+#
+# Only `web` gets a domain. The API and the database stay on the private
+# network: the web app calls the API from the server (API_INTERNAL_URL).
+
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: chlat
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: chlat_park
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    volumes:
+      - chlat-db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chlat -d chlat_park"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  # Applies the migrations and creates the super admin, then exits.
+  migrate:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: migrate
+    command: >
+      sh -c "pnpm --filter @chlat/api run db:deploy && pnpm --filter @chlat/api run db:seed"
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://chlat:${POSTGRES_PASSWORD}@db:5432/chlat_park?schema=public
+      DIRECT_DATABASE_URL: postgresql://chlat:${POSTGRES_PASSWORD}@db:5432/chlat_park?schema=public
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?set JWT_ACCESS_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?set JWT_REFRESH_SECRET}
+      PLATE_PEPPER: ${PLATE_PEPPER:?set PLATE_PEPPER}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?set ENCRYPTION_KEY}
+      SMARTPASS_SECRET: ${SMARTPASS_SECRET:?set SMARTPASS_SECRET}
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:?set SEED_ADMIN_EMAIL}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:?set SEED_ADMIN_PASSWORD}
+      # Pilot only: also create the demo site, owner and guard accounts.
+      SEED_PILOT_DATA: ${SEED_PILOT_DATA:-false}
+      SEED_DEMO_PASSWORD: ${SEED_DEMO_PASSWORD:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+    exclude_from_hc: true
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      API_PORT: 3001
+      API_URL: http://api:3001
+      DATABASE_URL: postgresql://chlat:${POSTGRES_PASSWORD}@db:5432/chlat_park?schema=public
+      DIRECT_DATABASE_URL: postgresql://chlat:${POSTGRES_PASSWORD}@db:5432/chlat_park?schema=public
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
+      JWT_ACCESS_TTL: 15m
+      JWT_REFRESH_TTL: 30d
+      PLATE_PEPPER: ${PLATE_PEPPER}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      SMARTPASS_SECRET: ${SMARTPASS_SECRET}
+      CORS_ORIGINS: ${WEB_URL:?set WEB_URL}
+      RATE_LIMIT_TTL_MS: 60000
+      RATE_LIMIT_LIMIT: 120
+      RATE_LIMIT_LOGIN_TTL_MS: 900000
+      RATE_LIMIT_LOGIN_LIMIT: 10
+      UPLOAD_DIR: /app/apps/api/var/uploads
+      PAYMENT_PROVIDER: test-bank
+      # Pilot only: the test bank answers so friends can "pay". Set false for real money.
+      ALLOW_TEST_BANK: ${ALLOW_TEST_BANK:-false}
+    volumes:
+      # The riders' private photos survive a redeploy.
+      - chlat-uploads:/app/apps/api/var/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+      API_INTERNAL_URL: http://api:3001
+      NEXT_PUBLIC_API_URL: http://api:3001
+      NEXT_PUBLIC_SITE_URL: ${WEB_URL}
+    depends_on:
+      - api
+
+volumes:
+  chlat-db:
+  chlat-uploads:

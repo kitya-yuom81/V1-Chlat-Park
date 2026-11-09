@@ -64,13 +64,6 @@ services:
       JWT_REFRESH_TTL: 7d
       PLATE_PEPPER: local-development-plate-pepper-not-a-real-secret
       ENCRYPTION_KEY: local-development-encryption-key-not-a-real-secret
-      # The super admin the admin-console e2e suite signs in as. Local
-      # placeholders, like the secrets above: this is a development stack,
-      # and these values are never used in production. Without them the
-      # seed creates no super admin and the admin pages are unreachable in
-      # CI.
-      SEED_ADMIN_EMAIL: admin@chlatpark.local
-      SEED_ADMIN_PASSWORD: local-development-admin-password
     depends_on:
       db:
         condition: service_healthy

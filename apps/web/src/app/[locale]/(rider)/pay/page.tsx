@@ -1,26 +1,19 @@
-import type { Route } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { redirect } from "next/navigation";
 
-import { GuestRecoverForm } from "@/components/rider/guest-forms";
 import { RiderIcon } from "@/components/rider/icon";
 import { RiderProblem, RiderShell } from "@/components/rider/shell";
-import { ButtonLink, InfoCard } from "@/components/rider/ui";
-import {
-  guestUnavailable,
-  loadGuestSession,
-  memberSignedIn,
-  publicSite,
-  SITE_UNAVAILABLE,
-} from "@/lib/rider/server";
+import { InfoCard, NoticeCard } from "@/components/rider/ui";
+import { publicSite, SITE_UNAVAILABLE } from "@/lib/rider/server";
+
+import { PlateForm } from "./plate-form";
 
 /**
- * The payment wall QR (Figma "QR Wall Payment Flow"): `/en/pay?site=…`.
+ * The "Pay here" wall poster: `/en/pay?site=…`.
  *
- * A member signed in on this phone goes straight to their parking; a guest
- * parked on this phone goes to theirs. Anyone else chooses: a member signs
- * in, a guest finds the parking with the plate and the recovery code — the
- * plate alone is never enough.
+ * One thing only: type the plate, find the parking, pay. Members who want
+ * their own parking page, and guests who lost their phone, are helped by the
+ * guard at the gate (sign in on this phone, guest recovery) — those links are
+ * not on the poster, to keep it simple.
  */
 export default async function WallPayPage({
   params,
@@ -32,11 +25,8 @@ export default async function WallPayPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const { site: code } = await searchParams;
-  if (await memberSignedIn()) redirect(`/${locale}/me/parking` as Route);
-  const guest = await loadGuestSession();
-  if (guest?.ok && guest.data.status === "ACTIVE") redirect(`/${locale}/guest` as Route);
   const site = await publicSite(code);
-  if (site === SITE_UNAVAILABLE || guestUnavailable(guest)) {
+  if (site === SITE_UNAVAILABLE) {
     const retry = `/${locale}/pay${code ? `?site=${encodeURIComponent(code)}` : ""}`;
     return <RiderProblem locale={locale} kind="unavailable" retryHref={retry} />;
   }
@@ -53,19 +43,15 @@ export default async function WallPayPage({
           <h1 className="page-title">{t("heading")}</h1>
           <p>{t("body")}</p>
         </div>
-        <InfoCard icon="user" title={t("memberTitle")} body={t("memberBody")} />
-        <ButtonLink href={`/${locale}/signin?next=/${locale}/me/parking`} icon="phone">
-          {t("memberCta")}
-        </ButtonLink>
+        {site ? (
+          <>
+            <InfoCard icon="card" title={t("plateTitle")} body={t("plateBody")} />
+            <PlateForm locale={locale} siteCode={site.code} />
+          </>
+        ) : (
+          <NoticeCard tone="amber">{t("noSite")}</NoticeCard>
+        )}
       </div>
-      {site && (
-        <>
-          <div className="section-row wall-divider">
-            <strong>{t("guestTitle")}</strong>
-          </div>
-          <GuestRecoverForm locale={locale} siteCode={site.code} />
-        </>
-      )}
     </RiderShell>
   );
 }

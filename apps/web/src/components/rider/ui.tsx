@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { RiderIcon, type RiderIconName } from "./icon";
+import { OwnPhoto } from "./own-photo";
 
 /**
  * The rider pages' building blocks, from the Figma prototype: the logo,
@@ -13,7 +14,7 @@ export function Logo({ light = false }: { light?: boolean }) {
   return (
     <div className={`logo ${light ? "logo-light" : ""}`}>
       {/* A plain <img>: a small static logo. */}
-      <img src="/rider/chlatpark-logo.svg" alt="ChlatPark" width={172} height={39} />
+      <img src="/rider/chlatpark-logo.png" alt="ChlatPark" width={172} height={39} />
     </div>
   );
 }
@@ -82,10 +83,13 @@ export function TopBar({
   title,
   backHref,
   backLabel,
+  trailing,
 }: {
   title: string;
   backHref?: string;
   backLabel: string;
+  /** Shown on the right (the language button). */
+  trailing?: ReactNode;
 }) {
   return (
     <header className="topbar">
@@ -97,7 +101,7 @@ export function TopBar({
         <span className="icon-button icon-button-empty" aria-hidden="true" />
       )}
       <h1 className="topbar-title">{title}</h1>
-      <span className="icon-button icon-button-empty" aria-hidden="true" />
+      {trailing ?? <span className="icon-button icon-button-empty" aria-hidden="true" />}
     </header>
   );
 }
@@ -170,17 +174,31 @@ export function MotorcycleCard({
   colour,
   status,
   compact = false,
+  photoRegistrationId,
 }: {
   plate: string;
   model: string;
   colour: string;
   status: { label: string; tone: "green" | "amber" | "red" | "slate" };
   compact?: boolean;
+  /** The registration whose motorcycle photo to show, when one was uploaded. */
+  photoRegistrationId?: string | null;
 }) {
+  const icon = <RiderIcon name="bike" size={compact ? 25 : 34} />;
   return (
     <div className={`motor-card ${compact ? "motor-compact" : ""}`}>
       <div className="motor-visual">
-        <RiderIcon name="bike" size={compact ? 25 : 34} />
+        {photoRegistrationId ? (
+          <OwnPhoto
+            kind="motorcycle"
+            registrationId={photoRegistrationId}
+            alt={plate}
+            className="motor-photo"
+            fallback={icon}
+          />
+        ) : (
+          icon
+        )}
       </div>
       <div className="motor-copy">
         <div className="row-between">

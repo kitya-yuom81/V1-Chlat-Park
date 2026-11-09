@@ -5,6 +5,7 @@ import type { GuardAccess } from "@/lib/guard/server";
 
 import { Icon } from "./icon";
 import { Brand, ButtonLink } from "./ui";
+import { LangToggle } from "../lang-toggle";
 
 /**
  * The whole page when a guard page cannot open: not a guard account, no site
@@ -39,6 +40,9 @@ export async function GuardAccessProblem({
       <header className="app-header">
         <div className="header-leading">
           <Brand />
+        </div>
+        <div className="header-tools">
+          <LangToggle />
         </div>
       </header>
       <main className="guard-problem" role="alert">

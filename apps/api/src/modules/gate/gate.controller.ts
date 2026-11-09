@@ -14,12 +14,15 @@ import {
   ApproveExitRequestSchema,
   ConfirmGuestEntryRequestSchema,
   GateScanRequestSchema,
+  GateListQuerySchema,
   GateTodayQuerySchema,
   type ApproveExitRequest,
   type ConfirmGuestEntryRequest,
   type EntryScanResult,
   type ExitScanResult,
   type GateScanRequest,
+  type GateList,
+  type GateListQuery,
   type GateToday,
   type GateTodayQuery,
   type ParkingSession,
@@ -45,6 +48,7 @@ type AuthedRequest = Request & { [ACTOR_HEADER]?: ActorContext };
  * | `POST /gate/exit/scan` | `site.ticket.verify` | `scanExitRoute` | 12 |
  * | `POST /gate/exit/{sessionId}/approve` | `site.exit.complete` | `approveExitRoute` | 12 |
  * | `GET /gate/today?siteId=` | `site.sessions.read` | `gateTodayRoute` | 16 |
+ * | `GET /gate/list?siteId=&view=` | `site.sessions.read` | `gateListRoute` | 19 |
  *
  * `SiteScopeGuard` checks the guard is assigned to the site before a handler
  * runs: from `siteId` in the body (the scans), in the query (today), or from
@@ -80,9 +84,10 @@ export class GateController {
   @RequirePermissions("site.ticket.verify")
   @HttpCode(HttpStatus.OK)
   scanExit(
+    @Req() req: AuthedRequest,
     @Body(new ZodValidationPipe(GateScanRequestSchema)) body: GateScanRequest,
   ): Promise<ExitScanResult> {
-    return this.gate.scanExit(body);
+    return this.gate.scanExit(requireActor(req), body);
   }
 
   @Post("exit/:sessionId/approve")
@@ -97,6 +102,12 @@ export class GateController {
   }
 
   /** The guard dashboard's numbers for one site. */
+  @Get("list")
+  @RequirePermissions("site.sessions.read")
+  list(@Query(new ZodValidationPipe(GateListQuerySchema)) query: GateListQuery): Promise<GateList> {
+    return this.gate.list(query.siteId, query.view);
+  }
+
   @Get("today")
   @RequirePermissions("site.sessions.read")
   today(

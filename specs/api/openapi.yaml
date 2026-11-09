@@ -4499,6 +4499,95 @@ paths:
                 required:
                   - error
                 additionalProperties: false
+    get:
+      summary: The member's own photo
+      description: Returns the image (`image/jpeg` or `image/png`), only to the member it belongs to.
+        Never cached by a shared cache.
+      tags:
+        - members
+      responses:
+        "200":
+          description: The image
+        "404":
+          description: Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        enum:
+                          - VALIDATION_FAILED
+                          - NOT_FOUND
+                          - CONFLICT
+                          - INTERNAL_ERROR
+                          - RATE_LIMITED
+                          - SERVICE_UNAVAILABLE
+                          - AUTH_INVALID_CREDENTIALS
+                          - AUTH_ACCOUNT_SUSPENDED
+                          - AUTH_TOKEN_EXPIRED
+                          - AUTH_TOKEN_INVALID
+                          - AUTH_REFRESH_REPLAYED
+                          - AUTH_REAUTH_REQUIRED
+                          - AUTH_CSRF_INVALID
+                          - AUTH_UNAUTHENTICATED
+                          - AUTHZ_PERMISSION_DENIED
+                          - AUTHZ_SCOPE_DENIED
+                          - PARK_SESSION_NOT_FOUND
+                          - PARK_INVALID_TRANSITION
+                          - PARK_DUPLICATE_ACTIVE_SESSION
+                          - PARK_PLATE_INVALID
+                          - CLAIM_NOT_FOUND
+                          - CLAIM_ALREADY_CLAIMED
+                          - CLAIM_EXPIRED
+                          - CLAIM_CLAIM_REVOKED
+                          - TICKET_NOT_FOUND
+                          - TICKET_REVOKED
+                          - TICKET_EXPIRED
+                          - EXIT_NOT_ACTIVE
+                          - EXIT_ALREADY_COMPLETED
+                          - EXIT_PAYMENT_PENDING
+                          - EXIT_MANUAL_REVIEW_REQUIRED
+                          - EXIT_PLATE_MISMATCH
+                          - PAYMENT_NOT_FOUND
+                          - PAYMENT_INVALID_AMOUNT
+                          - PAYMENT_ALREADY_SETTLED
+                          - REVIEW_NOT_FOUND
+                          - REVIEW_ALREADY_RESOLVED
+                          - SCAN_QR_INVALID
+                          - SCAN_QR_EXPIRED
+                          - SCAN_ALREADY_CHECKED_IN
+                          - SCAN_ALREADY_CHECKED_OUT
+                          - SCAN_MOTORCYCLE_NOT_VERIFIED
+                          - SCAN_UNPAID_FEE
+                          - SCAN_MOTORCYCLE_MISMATCH
+                          - SCAN_RIDER_NOT_AUTHORIZED
+                          - SCAN_EXIT_PASS_LOST
+                          - MEMBER_PHONE_TAKEN
+                          - MOTORCYCLE_ALREADY_REGISTERED
+                          - MOTORCYCLE_NOT_FOUND
+                          - REGISTRATION_NOT_FOUND
+                          - REGISTRATION_ALREADY_REVIEWED
+                          - UPLOAD_INVALID_IMAGE
+                          - GUEST_CREDENTIAL_INVALID
+                          - PAYMENT_PROVIDER_FAILED
+                      message:
+                        type: string
+                      details: {}
+                      requestId:
+                        type: string
+                    required:
+                      - code
+                      - message
+                      - requestId
+                    additionalProperties: false
+                required:
+                  - error
+                additionalProperties: false
   /api/v1/members/me/motorcycles:
     post:
       summary: Register another motorcycle, or share one
@@ -5198,6 +5287,103 @@ paths:
                   - error
                 additionalProperties: false
         "415":
+          description: Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        enum:
+                          - VALIDATION_FAILED
+                          - NOT_FOUND
+                          - CONFLICT
+                          - INTERNAL_ERROR
+                          - RATE_LIMITED
+                          - SERVICE_UNAVAILABLE
+                          - AUTH_INVALID_CREDENTIALS
+                          - AUTH_ACCOUNT_SUSPENDED
+                          - AUTH_TOKEN_EXPIRED
+                          - AUTH_TOKEN_INVALID
+                          - AUTH_REFRESH_REPLAYED
+                          - AUTH_REAUTH_REQUIRED
+                          - AUTH_CSRF_INVALID
+                          - AUTH_UNAUTHENTICATED
+                          - AUTHZ_PERMISSION_DENIED
+                          - AUTHZ_SCOPE_DENIED
+                          - PARK_SESSION_NOT_FOUND
+                          - PARK_INVALID_TRANSITION
+                          - PARK_DUPLICATE_ACTIVE_SESSION
+                          - PARK_PLATE_INVALID
+                          - CLAIM_NOT_FOUND
+                          - CLAIM_ALREADY_CLAIMED
+                          - CLAIM_EXPIRED
+                          - CLAIM_CLAIM_REVOKED
+                          - TICKET_NOT_FOUND
+                          - TICKET_REVOKED
+                          - TICKET_EXPIRED
+                          - EXIT_NOT_ACTIVE
+                          - EXIT_ALREADY_COMPLETED
+                          - EXIT_PAYMENT_PENDING
+                          - EXIT_MANUAL_REVIEW_REQUIRED
+                          - EXIT_PLATE_MISMATCH
+                          - PAYMENT_NOT_FOUND
+                          - PAYMENT_INVALID_AMOUNT
+                          - PAYMENT_ALREADY_SETTLED
+                          - REVIEW_NOT_FOUND
+                          - REVIEW_ALREADY_RESOLVED
+                          - SCAN_QR_INVALID
+                          - SCAN_QR_EXPIRED
+                          - SCAN_ALREADY_CHECKED_IN
+                          - SCAN_ALREADY_CHECKED_OUT
+                          - SCAN_MOTORCYCLE_NOT_VERIFIED
+                          - SCAN_UNPAID_FEE
+                          - SCAN_MOTORCYCLE_MISMATCH
+                          - SCAN_RIDER_NOT_AUTHORIZED
+                          - SCAN_EXIT_PASS_LOST
+                          - MEMBER_PHONE_TAKEN
+                          - MOTORCYCLE_ALREADY_REGISTERED
+                          - MOTORCYCLE_NOT_FOUND
+                          - REGISTRATION_NOT_FOUND
+                          - REGISTRATION_ALREADY_REVIEWED
+                          - UPLOAD_INVALID_IMAGE
+                          - GUEST_CREDENTIAL_INVALID
+                          - PAYMENT_PROVIDER_FAILED
+                      message:
+                        type: string
+                      details: {}
+                      requestId:
+                        type: string
+                    required:
+                      - code
+                      - message
+                      - requestId
+                    additionalProperties: false
+                required:
+                  - error
+                additionalProperties: false
+    get:
+      summary: The photo of the member's motorcycle
+      description: Returns the image (`image/jpeg` or `image/png`) for a registration of this member.
+        Never cached by a shared cache.
+      tags:
+        - members
+      parameters:
+        - in: path
+          name: registrationId
+          schema:
+            type: string
+            format: uuid
+            pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+          required: true
+      responses:
+        "200":
+          description: The image
+        "404":
           description: Error
           content:
             application/json:
@@ -9226,6 +9412,12 @@ paths:
                       - hasPhoto
                       - createdAt
                     additionalProperties: false
+                  photoRegistrationId:
+                    anyOf:
+                      - type: string
+                        format: uuid
+                        pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                      - type: "null"
                   motorcycles:
                     type: array
                     items:
@@ -9261,6 +9453,7 @@ paths:
                 required:
                   - deviceLinkId
                   - member
+                  - photoRegistrationId
                   - motorcycles
                   - expiresAt
                 additionalProperties: false
@@ -9930,10 +10123,17 @@ paths:
                               - "null"
                           hasPhoto:
                             type: boolean
+                          registrationId:
+                            anyOf:
+                              - type: string
+                                format: uuid
+                                pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                              - type: "null"
                         required:
                           - kind
                           - fullName
                           - hasPhoto
+                          - registrationId
                         additionalProperties: false
                       motorcycle:
                         type: object
@@ -10088,10 +10288,17 @@ paths:
                               - "null"
                           hasPhoto:
                             type: boolean
+                          registrationId:
+                            anyOf:
+                              - type: string
+                                format: uuid
+                                pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                              - type: "null"
                         required:
                           - kind
                           - fullName
                           - hasPhoto
+                          - registrationId
                         additionalProperties: false
                     required:
                       - kind
@@ -10792,10 +10999,12 @@ paths:
                 additionalProperties: false
   /api/v1/gate/exit/scan:
     post:
-      summary: Scan a rider's exit pass
-      description: "Shows the rider, the motorcycle, the duration, the fee and the payment status.
-        Refusals: SCAN_QR_INVALID, SCAN_QR_EXPIRED, SCAN_ALREADY_CHECKED_OUT, SCAN_UNPAID_FEE,
-        SCAN_EXIT_PASS_LOST."
+      summary: Scan a rider's QR at the exit
+      description: "The same QR as at the entry: a member's SmartPass or a guest's QR (an older exit pass
+        is still accepted). Shows the rider (with their photo for a member), the motorcycle, the
+        duration, the fee and the payment status. Refusals: SCAN_QR_INVALID, SCAN_QR_EXPIRED,
+        SCAN_ALREADY_CHECKED_OUT, SCAN_UNPAID_FEE, SCAN_EXIT_PASS_LOST, SCAN_RIDER_NOT_AUTHORIZED,
+        EXIT_NOT_ACTIVE, EXIT_PAYMENT_PENDING."
       tags:
         - gate
       requestBody:
@@ -10938,10 +11147,17 @@ paths:
                           - "null"
                       hasPhoto:
                         type: boolean
+                      registrationId:
+                        anyOf:
+                          - type: string
+                            format: uuid
+                            pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                          - type: "null"
                     required:
                       - kind
                       - fullName
                       - hasPhoto
+                      - registrationId
                     additionalProperties: false
                   motorcycle:
                     anyOf:
@@ -11964,6 +12180,241 @@ paths:
                 required:
                   - error
                 additionalProperties: false
+  /api/v1/gate/list:
+    get:
+      summary: The motorcycles inside, or the guests waiting (the guard dashboard lists)
+      description: "`view=inside`: every motorcycle inside now, oldest first, with paid or not.
+        `view=waiting`: guests who made an entry QR in the last 24 hours and were not checked in.
+        Plates and member/guest only — no names."
+      tags:
+        - gate
+      parameters:
+        - in: query
+          name: siteId
+          schema:
+            type: string
+            format: uuid
+            pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+          required: true
+        - in: query
+          name: view
+          schema:
+            default: inside
+            type: string
+            enum:
+              - inside
+              - waiting
+      responses:
+        "200":
+          description: The list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  view:
+                    type: string
+                    enum:
+                      - inside
+                      - waiting
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        sessionId:
+                          type: string
+                          format: uuid
+                          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                        plateIdOriginal:
+                          type: string
+                          minLength: 2
+                          maxLength: 16
+                        kind:
+                          type: string
+                          enum:
+                            - MEMBER
+                            - GUEST
+                            - OTHER
+                        at:
+                          type: string
+                          format: date-time
+                        paid:
+                          type: boolean
+                        qrLive:
+                          type: boolean
+                      required:
+                        - sessionId
+                        - plateIdOriginal
+                        - kind
+                        - at
+                        - paid
+                        - qrLive
+                      additionalProperties: false
+                required:
+                  - view
+                  - data
+                additionalProperties: false
+        "400":
+          description: Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        enum:
+                          - VALIDATION_FAILED
+                          - NOT_FOUND
+                          - CONFLICT
+                          - INTERNAL_ERROR
+                          - RATE_LIMITED
+                          - SERVICE_UNAVAILABLE
+                          - AUTH_INVALID_CREDENTIALS
+                          - AUTH_ACCOUNT_SUSPENDED
+                          - AUTH_TOKEN_EXPIRED
+                          - AUTH_TOKEN_INVALID
+                          - AUTH_REFRESH_REPLAYED
+                          - AUTH_REAUTH_REQUIRED
+                          - AUTH_CSRF_INVALID
+                          - AUTH_UNAUTHENTICATED
+                          - AUTHZ_PERMISSION_DENIED
+                          - AUTHZ_SCOPE_DENIED
+                          - PARK_SESSION_NOT_FOUND
+                          - PARK_INVALID_TRANSITION
+                          - PARK_DUPLICATE_ACTIVE_SESSION
+                          - PARK_PLATE_INVALID
+                          - CLAIM_NOT_FOUND
+                          - CLAIM_ALREADY_CLAIMED
+                          - CLAIM_EXPIRED
+                          - CLAIM_CLAIM_REVOKED
+                          - TICKET_NOT_FOUND
+                          - TICKET_REVOKED
+                          - TICKET_EXPIRED
+                          - EXIT_NOT_ACTIVE
+                          - EXIT_ALREADY_COMPLETED
+                          - EXIT_PAYMENT_PENDING
+                          - EXIT_MANUAL_REVIEW_REQUIRED
+                          - EXIT_PLATE_MISMATCH
+                          - PAYMENT_NOT_FOUND
+                          - PAYMENT_INVALID_AMOUNT
+                          - PAYMENT_ALREADY_SETTLED
+                          - REVIEW_NOT_FOUND
+                          - REVIEW_ALREADY_RESOLVED
+                          - SCAN_QR_INVALID
+                          - SCAN_QR_EXPIRED
+                          - SCAN_ALREADY_CHECKED_IN
+                          - SCAN_ALREADY_CHECKED_OUT
+                          - SCAN_MOTORCYCLE_NOT_VERIFIED
+                          - SCAN_UNPAID_FEE
+                          - SCAN_MOTORCYCLE_MISMATCH
+                          - SCAN_RIDER_NOT_AUTHORIZED
+                          - SCAN_EXIT_PASS_LOST
+                          - MEMBER_PHONE_TAKEN
+                          - MOTORCYCLE_ALREADY_REGISTERED
+                          - MOTORCYCLE_NOT_FOUND
+                          - REGISTRATION_NOT_FOUND
+                          - REGISTRATION_ALREADY_REVIEWED
+                          - UPLOAD_INVALID_IMAGE
+                          - GUEST_CREDENTIAL_INVALID
+                          - PAYMENT_PROVIDER_FAILED
+                      message:
+                        type: string
+                      details: {}
+                      requestId:
+                        type: string
+                    required:
+                      - code
+                      - message
+                      - requestId
+                    additionalProperties: false
+                required:
+                  - error
+                additionalProperties: false
+        "403":
+          description: Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        enum:
+                          - VALIDATION_FAILED
+                          - NOT_FOUND
+                          - CONFLICT
+                          - INTERNAL_ERROR
+                          - RATE_LIMITED
+                          - SERVICE_UNAVAILABLE
+                          - AUTH_INVALID_CREDENTIALS
+                          - AUTH_ACCOUNT_SUSPENDED
+                          - AUTH_TOKEN_EXPIRED
+                          - AUTH_TOKEN_INVALID
+                          - AUTH_REFRESH_REPLAYED
+                          - AUTH_REAUTH_REQUIRED
+                          - AUTH_CSRF_INVALID
+                          - AUTH_UNAUTHENTICATED
+                          - AUTHZ_PERMISSION_DENIED
+                          - AUTHZ_SCOPE_DENIED
+                          - PARK_SESSION_NOT_FOUND
+                          - PARK_INVALID_TRANSITION
+                          - PARK_DUPLICATE_ACTIVE_SESSION
+                          - PARK_PLATE_INVALID
+                          - CLAIM_NOT_FOUND
+                          - CLAIM_ALREADY_CLAIMED
+                          - CLAIM_EXPIRED
+                          - CLAIM_CLAIM_REVOKED
+                          - TICKET_NOT_FOUND
+                          - TICKET_REVOKED
+                          - TICKET_EXPIRED
+                          - EXIT_NOT_ACTIVE
+                          - EXIT_ALREADY_COMPLETED
+                          - EXIT_PAYMENT_PENDING
+                          - EXIT_MANUAL_REVIEW_REQUIRED
+                          - EXIT_PLATE_MISMATCH
+                          - PAYMENT_NOT_FOUND
+                          - PAYMENT_INVALID_AMOUNT
+                          - PAYMENT_ALREADY_SETTLED
+                          - REVIEW_NOT_FOUND
+                          - REVIEW_ALREADY_RESOLVED
+                          - SCAN_QR_INVALID
+                          - SCAN_QR_EXPIRED
+                          - SCAN_ALREADY_CHECKED_IN
+                          - SCAN_ALREADY_CHECKED_OUT
+                          - SCAN_MOTORCYCLE_NOT_VERIFIED
+                          - SCAN_UNPAID_FEE
+                          - SCAN_MOTORCYCLE_MISMATCH
+                          - SCAN_RIDER_NOT_AUTHORIZED
+                          - SCAN_EXIT_PASS_LOST
+                          - MEMBER_PHONE_TAKEN
+                          - MOTORCYCLE_ALREADY_REGISTERED
+                          - MOTORCYCLE_NOT_FOUND
+                          - REGISTRATION_NOT_FOUND
+                          - REGISTRATION_ALREADY_REVIEWED
+                          - UPLOAD_INVALID_IMAGE
+                          - GUEST_CREDENTIAL_INVALID
+                          - PAYMENT_PROVIDER_FAILED
+                      message:
+                        type: string
+                      details: {}
+                      requestId:
+                        type: string
+                    required:
+                      - code
+                      - message
+                      - requestId
+                    additionalProperties: false
+                required:
+                  - error
+                additionalProperties: false
   /api/v1/guest/entries:
     post:
       summary: Park as a guest
@@ -12655,8 +13106,9 @@ paths:
                 additionalProperties: false
   /api/v1/guest/entries/qr:
     post:
-      summary: Get a new entry QR
-      description: For a guest not yet checked in whose entry QR expired. The old QR stops working.
+      summary: Get a new guest QR
+      description: "Before check-in: a new entry QR when the old one expired. After check-in: a new QR for
+        the exit (the guest's QR lasts until check-out). Either way the old QR stops working."
       tags:
         - guest
       requestBody:
@@ -13040,9 +13492,23 @@ paths:
                   guestCredential:
                     type: string
                     pattern: ^[A-Za-z0-9_-]{43}$
+                  entryQr:
+                    type: object
+                    properties:
+                      token:
+                        type: string
+                        pattern: ^[A-Za-z0-9_-]{43}$
+                      expiresAt:
+                        type: string
+                        format: date-time
+                    required:
+                      - token
+                      - expiresAt
+                    additionalProperties: false
                 required:
                   - session
                   - guestCredential
+                  - entryQr
                 additionalProperties: false
         "400":
           description: Error
@@ -14815,6 +15281,925 @@ paths:
                   - error
                 additionalProperties: false
         "409":
+          description: Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        enum:
+                          - VALIDATION_FAILED
+                          - NOT_FOUND
+                          - CONFLICT
+                          - INTERNAL_ERROR
+                          - RATE_LIMITED
+                          - SERVICE_UNAVAILABLE
+                          - AUTH_INVALID_CREDENTIALS
+                          - AUTH_ACCOUNT_SUSPENDED
+                          - AUTH_TOKEN_EXPIRED
+                          - AUTH_TOKEN_INVALID
+                          - AUTH_REFRESH_REPLAYED
+                          - AUTH_REAUTH_REQUIRED
+                          - AUTH_CSRF_INVALID
+                          - AUTH_UNAUTHENTICATED
+                          - AUTHZ_PERMISSION_DENIED
+                          - AUTHZ_SCOPE_DENIED
+                          - PARK_SESSION_NOT_FOUND
+                          - PARK_INVALID_TRANSITION
+                          - PARK_DUPLICATE_ACTIVE_SESSION
+                          - PARK_PLATE_INVALID
+                          - CLAIM_NOT_FOUND
+                          - CLAIM_ALREADY_CLAIMED
+                          - CLAIM_EXPIRED
+                          - CLAIM_CLAIM_REVOKED
+                          - TICKET_NOT_FOUND
+                          - TICKET_REVOKED
+                          - TICKET_EXPIRED
+                          - EXIT_NOT_ACTIVE
+                          - EXIT_ALREADY_COMPLETED
+                          - EXIT_PAYMENT_PENDING
+                          - EXIT_MANUAL_REVIEW_REQUIRED
+                          - EXIT_PLATE_MISMATCH
+                          - PAYMENT_NOT_FOUND
+                          - PAYMENT_INVALID_AMOUNT
+                          - PAYMENT_ALREADY_SETTLED
+                          - REVIEW_NOT_FOUND
+                          - REVIEW_ALREADY_RESOLVED
+                          - SCAN_QR_INVALID
+                          - SCAN_QR_EXPIRED
+                          - SCAN_ALREADY_CHECKED_IN
+                          - SCAN_ALREADY_CHECKED_OUT
+                          - SCAN_MOTORCYCLE_NOT_VERIFIED
+                          - SCAN_UNPAID_FEE
+                          - SCAN_MOTORCYCLE_MISMATCH
+                          - SCAN_RIDER_NOT_AUTHORIZED
+                          - SCAN_EXIT_PASS_LOST
+                          - MEMBER_PHONE_TAKEN
+                          - MOTORCYCLE_ALREADY_REGISTERED
+                          - MOTORCYCLE_NOT_FOUND
+                          - REGISTRATION_NOT_FOUND
+                          - REGISTRATION_ALREADY_REVIEWED
+                          - UPLOAD_INVALID_IMAGE
+                          - GUEST_CREDENTIAL_INVALID
+                          - PAYMENT_PROVIDER_FAILED
+                      message:
+                        type: string
+                      details: {}
+                      requestId:
+                        type: string
+                    required:
+                      - code
+                      - message
+                      - requestId
+                    additionalProperties: false
+                required:
+                  - error
+                additionalProperties: false
+        "429":
+          description: Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        enum:
+                          - VALIDATION_FAILED
+                          - NOT_FOUND
+                          - CONFLICT
+                          - INTERNAL_ERROR
+                          - RATE_LIMITED
+                          - SERVICE_UNAVAILABLE
+                          - AUTH_INVALID_CREDENTIALS
+                          - AUTH_ACCOUNT_SUSPENDED
+                          - AUTH_TOKEN_EXPIRED
+                          - AUTH_TOKEN_INVALID
+                          - AUTH_REFRESH_REPLAYED
+                          - AUTH_REAUTH_REQUIRED
+                          - AUTH_CSRF_INVALID
+                          - AUTH_UNAUTHENTICATED
+                          - AUTHZ_PERMISSION_DENIED
+                          - AUTHZ_SCOPE_DENIED
+                          - PARK_SESSION_NOT_FOUND
+                          - PARK_INVALID_TRANSITION
+                          - PARK_DUPLICATE_ACTIVE_SESSION
+                          - PARK_PLATE_INVALID
+                          - CLAIM_NOT_FOUND
+                          - CLAIM_ALREADY_CLAIMED
+                          - CLAIM_EXPIRED
+                          - CLAIM_CLAIM_REVOKED
+                          - TICKET_NOT_FOUND
+                          - TICKET_REVOKED
+                          - TICKET_EXPIRED
+                          - EXIT_NOT_ACTIVE
+                          - EXIT_ALREADY_COMPLETED
+                          - EXIT_PAYMENT_PENDING
+                          - EXIT_MANUAL_REVIEW_REQUIRED
+                          - EXIT_PLATE_MISMATCH
+                          - PAYMENT_NOT_FOUND
+                          - PAYMENT_INVALID_AMOUNT
+                          - PAYMENT_ALREADY_SETTLED
+                          - REVIEW_NOT_FOUND
+                          - REVIEW_ALREADY_RESOLVED
+                          - SCAN_QR_INVALID
+                          - SCAN_QR_EXPIRED
+                          - SCAN_ALREADY_CHECKED_IN
+                          - SCAN_ALREADY_CHECKED_OUT
+                          - SCAN_MOTORCYCLE_NOT_VERIFIED
+                          - SCAN_UNPAID_FEE
+                          - SCAN_MOTORCYCLE_MISMATCH
+                          - SCAN_RIDER_NOT_AUTHORIZED
+                          - SCAN_EXIT_PASS_LOST
+                          - MEMBER_PHONE_TAKEN
+                          - MOTORCYCLE_ALREADY_REGISTERED
+                          - MOTORCYCLE_NOT_FOUND
+                          - REGISTRATION_NOT_FOUND
+                          - REGISTRATION_ALREADY_REVIEWED
+                          - UPLOAD_INVALID_IMAGE
+                          - GUEST_CREDENTIAL_INVALID
+                          - PAYMENT_PROVIDER_FAILED
+                      message:
+                        type: string
+                      details: {}
+                      requestId:
+                        type: string
+                    required:
+                      - code
+                      - message
+                      - requestId
+                    additionalProperties: false
+                required:
+                  - error
+                additionalProperties: false
+  /api/v1/pay-by-plate/lookup:
+    post:
+      summary: Find a parked motorcycle by its plate
+      description: "For the wall poster: the site and the plate find the motorcycle parked there right
+        now, with its fee. Nothing private is returned. Rate-limited, so plates cannot be listed."
+      tags:
+        - public
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                siteCode:
+                  type: string
+                  minLength: 2
+                  maxLength: 64
+                  pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+                plateId:
+                  type: string
+                  minLength: 2
+                  maxLength: 16
+              required:
+                - siteCode
+                - plateId
+      responses:
+        "200":
+          description: The parking and its fee
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  siteName:
+                    type: string
+                  plateIdOriginal:
+                    type: string
+                    minLength: 2
+                    maxLength: 16
+                  entryAt:
+                    anyOf:
+                      - type: string
+                        format: date-time
+                      - type: "null"
+                  durationMinutes:
+                    type: integer
+                    minimum: 0
+                    maximum: 9007199254740991
+                  fee:
+                    type: object
+                    properties:
+                      amountMinor:
+                        type: integer
+                        minimum: 0
+                        maximum: 9007199254740991
+                      currency:
+                        type: string
+                        pattern: ^[A-Z]{3}$
+                    required:
+                      - amountMinor
+                      - currency
+                    additionalProperties: false
+                  paid:
+                    type: boolean
+                required:
+                  - siteName
+                  - plateIdOriginal
+                  - entryAt
+                  - durationMinutes
+                  - fee
+                  - paid
+                additionalProperties: false
+        "400":
+          description: Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        enum:
+                          - VALIDATION_FAILED
+                          - NOT_FOUND
+                          - CONFLICT
+                          - INTERNAL_ERROR
+                          - RATE_LIMITED
+                          - SERVICE_UNAVAILABLE
+                          - AUTH_INVALID_CREDENTIALS
+                          - AUTH_ACCOUNT_SUSPENDED
+                          - AUTH_TOKEN_EXPIRED
+                          - AUTH_TOKEN_INVALID
+                          - AUTH_REFRESH_REPLAYED
+                          - AUTH_REAUTH_REQUIRED
+                          - AUTH_CSRF_INVALID
+                          - AUTH_UNAUTHENTICATED
+                          - AUTHZ_PERMISSION_DENIED
+                          - AUTHZ_SCOPE_DENIED
+                          - PARK_SESSION_NOT_FOUND
+                          - PARK_INVALID_TRANSITION
+                          - PARK_DUPLICATE_ACTIVE_SESSION
+                          - PARK_PLATE_INVALID
+                          - CLAIM_NOT_FOUND
+                          - CLAIM_ALREADY_CLAIMED
+                          - CLAIM_EXPIRED
+                          - CLAIM_CLAIM_REVOKED
+                          - TICKET_NOT_FOUND
+                          - TICKET_REVOKED
+                          - TICKET_EXPIRED
+                          - EXIT_NOT_ACTIVE
+                          - EXIT_ALREADY_COMPLETED
+                          - EXIT_PAYMENT_PENDING
+                          - EXIT_MANUAL_REVIEW_REQUIRED
+                          - EXIT_PLATE_MISMATCH
+                          - PAYMENT_NOT_FOUND
+                          - PAYMENT_INVALID_AMOUNT
+                          - PAYMENT_ALREADY_SETTLED
+                          - REVIEW_NOT_FOUND
+                          - REVIEW_ALREADY_RESOLVED
+                          - SCAN_QR_INVALID
+                          - SCAN_QR_EXPIRED
+                          - SCAN_ALREADY_CHECKED_IN
+                          - SCAN_ALREADY_CHECKED_OUT
+                          - SCAN_MOTORCYCLE_NOT_VERIFIED
+                          - SCAN_UNPAID_FEE
+                          - SCAN_MOTORCYCLE_MISMATCH
+                          - SCAN_RIDER_NOT_AUTHORIZED
+                          - SCAN_EXIT_PASS_LOST
+                          - MEMBER_PHONE_TAKEN
+                          - MOTORCYCLE_ALREADY_REGISTERED
+                          - MOTORCYCLE_NOT_FOUND
+                          - REGISTRATION_NOT_FOUND
+                          - REGISTRATION_ALREADY_REVIEWED
+                          - UPLOAD_INVALID_IMAGE
+                          - GUEST_CREDENTIAL_INVALID
+                          - PAYMENT_PROVIDER_FAILED
+                      message:
+                        type: string
+                      details: {}
+                      requestId:
+                        type: string
+                    required:
+                      - code
+                      - message
+                      - requestId
+                    additionalProperties: false
+                required:
+                  - error
+                additionalProperties: false
+        "404":
+          description: Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        enum:
+                          - VALIDATION_FAILED
+                          - NOT_FOUND
+                          - CONFLICT
+                          - INTERNAL_ERROR
+                          - RATE_LIMITED
+                          - SERVICE_UNAVAILABLE
+                          - AUTH_INVALID_CREDENTIALS
+                          - AUTH_ACCOUNT_SUSPENDED
+                          - AUTH_TOKEN_EXPIRED
+                          - AUTH_TOKEN_INVALID
+                          - AUTH_REFRESH_REPLAYED
+                          - AUTH_REAUTH_REQUIRED
+                          - AUTH_CSRF_INVALID
+                          - AUTH_UNAUTHENTICATED
+                          - AUTHZ_PERMISSION_DENIED
+                          - AUTHZ_SCOPE_DENIED
+                          - PARK_SESSION_NOT_FOUND
+                          - PARK_INVALID_TRANSITION
+                          - PARK_DUPLICATE_ACTIVE_SESSION
+                          - PARK_PLATE_INVALID
+                          - CLAIM_NOT_FOUND
+                          - CLAIM_ALREADY_CLAIMED
+                          - CLAIM_EXPIRED
+                          - CLAIM_CLAIM_REVOKED
+                          - TICKET_NOT_FOUND
+                          - TICKET_REVOKED
+                          - TICKET_EXPIRED
+                          - EXIT_NOT_ACTIVE
+                          - EXIT_ALREADY_COMPLETED
+                          - EXIT_PAYMENT_PENDING
+                          - EXIT_MANUAL_REVIEW_REQUIRED
+                          - EXIT_PLATE_MISMATCH
+                          - PAYMENT_NOT_FOUND
+                          - PAYMENT_INVALID_AMOUNT
+                          - PAYMENT_ALREADY_SETTLED
+                          - REVIEW_NOT_FOUND
+                          - REVIEW_ALREADY_RESOLVED
+                          - SCAN_QR_INVALID
+                          - SCAN_QR_EXPIRED
+                          - SCAN_ALREADY_CHECKED_IN
+                          - SCAN_ALREADY_CHECKED_OUT
+                          - SCAN_MOTORCYCLE_NOT_VERIFIED
+                          - SCAN_UNPAID_FEE
+                          - SCAN_MOTORCYCLE_MISMATCH
+                          - SCAN_RIDER_NOT_AUTHORIZED
+                          - SCAN_EXIT_PASS_LOST
+                          - MEMBER_PHONE_TAKEN
+                          - MOTORCYCLE_ALREADY_REGISTERED
+                          - MOTORCYCLE_NOT_FOUND
+                          - REGISTRATION_NOT_FOUND
+                          - REGISTRATION_ALREADY_REVIEWED
+                          - UPLOAD_INVALID_IMAGE
+                          - GUEST_CREDENTIAL_INVALID
+                          - PAYMENT_PROVIDER_FAILED
+                      message:
+                        type: string
+                      details: {}
+                      requestId:
+                        type: string
+                    required:
+                      - code
+                      - message
+                      - requestId
+                    additionalProperties: false
+                required:
+                  - error
+                additionalProperties: false
+        "429":
+          description: Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        enum:
+                          - VALIDATION_FAILED
+                          - NOT_FOUND
+                          - CONFLICT
+                          - INTERNAL_ERROR
+                          - RATE_LIMITED
+                          - SERVICE_UNAVAILABLE
+                          - AUTH_INVALID_CREDENTIALS
+                          - AUTH_ACCOUNT_SUSPENDED
+                          - AUTH_TOKEN_EXPIRED
+                          - AUTH_TOKEN_INVALID
+                          - AUTH_REFRESH_REPLAYED
+                          - AUTH_REAUTH_REQUIRED
+                          - AUTH_CSRF_INVALID
+                          - AUTH_UNAUTHENTICATED
+                          - AUTHZ_PERMISSION_DENIED
+                          - AUTHZ_SCOPE_DENIED
+                          - PARK_SESSION_NOT_FOUND
+                          - PARK_INVALID_TRANSITION
+                          - PARK_DUPLICATE_ACTIVE_SESSION
+                          - PARK_PLATE_INVALID
+                          - CLAIM_NOT_FOUND
+                          - CLAIM_ALREADY_CLAIMED
+                          - CLAIM_EXPIRED
+                          - CLAIM_CLAIM_REVOKED
+                          - TICKET_NOT_FOUND
+                          - TICKET_REVOKED
+                          - TICKET_EXPIRED
+                          - EXIT_NOT_ACTIVE
+                          - EXIT_ALREADY_COMPLETED
+                          - EXIT_PAYMENT_PENDING
+                          - EXIT_MANUAL_REVIEW_REQUIRED
+                          - EXIT_PLATE_MISMATCH
+                          - PAYMENT_NOT_FOUND
+                          - PAYMENT_INVALID_AMOUNT
+                          - PAYMENT_ALREADY_SETTLED
+                          - REVIEW_NOT_FOUND
+                          - REVIEW_ALREADY_RESOLVED
+                          - SCAN_QR_INVALID
+                          - SCAN_QR_EXPIRED
+                          - SCAN_ALREADY_CHECKED_IN
+                          - SCAN_ALREADY_CHECKED_OUT
+                          - SCAN_MOTORCYCLE_NOT_VERIFIED
+                          - SCAN_UNPAID_FEE
+                          - SCAN_MOTORCYCLE_MISMATCH
+                          - SCAN_RIDER_NOT_AUTHORIZED
+                          - SCAN_EXIT_PASS_LOST
+                          - MEMBER_PHONE_TAKEN
+                          - MOTORCYCLE_ALREADY_REGISTERED
+                          - MOTORCYCLE_NOT_FOUND
+                          - REGISTRATION_NOT_FOUND
+                          - REGISTRATION_ALREADY_REVIEWED
+                          - UPLOAD_INVALID_IMAGE
+                          - GUEST_CREDENTIAL_INVALID
+                          - PAYMENT_PROVIDER_FAILED
+                      message:
+                        type: string
+                      details: {}
+                      requestId:
+                        type: string
+                    required:
+                      - code
+                      - message
+                      - requestId
+                    additionalProperties: false
+                required:
+                  - error
+                additionalProperties: false
+  /api/v1/pay-by-plate/pay:
+    post:
+      summary: Pay a parked motorcycle's fee by KHQR
+      description: Paying only settles the fee; leaving still needs the rider's QR and the guard. Asking
+        again while a payment is pending returns the same intent.
+      tags:
+        - public
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                siteCode:
+                  type: string
+                  minLength: 2
+                  maxLength: 64
+                  pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+                plateId:
+                  type: string
+                  minLength: 2
+                  maxLength: 16
+              required:
+                - siteCode
+                - plateId
+      responses:
+        "201":
+          description: The KHQR to scan
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  paymentId:
+                    type: string
+                    format: uuid
+                    pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                  provider:
+                    type: string
+                  khqrString:
+                    type: string
+                  amountMinor:
+                    type: integer
+                    minimum: 0
+                    maximum: 9007199254740991
+                  currency:
+                    type: string
+                    pattern: ^[A-Z]{3}$
+                  expiresAt:
+                    type: string
+                    format: date-time
+                required:
+                  - paymentId
+                  - provider
+                  - khqrString
+                  - amountMinor
+                  - currency
+                  - expiresAt
+                additionalProperties: false
+        "404":
+          description: Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        enum:
+                          - VALIDATION_FAILED
+                          - NOT_FOUND
+                          - CONFLICT
+                          - INTERNAL_ERROR
+                          - RATE_LIMITED
+                          - SERVICE_UNAVAILABLE
+                          - AUTH_INVALID_CREDENTIALS
+                          - AUTH_ACCOUNT_SUSPENDED
+                          - AUTH_TOKEN_EXPIRED
+                          - AUTH_TOKEN_INVALID
+                          - AUTH_REFRESH_REPLAYED
+                          - AUTH_REAUTH_REQUIRED
+                          - AUTH_CSRF_INVALID
+                          - AUTH_UNAUTHENTICATED
+                          - AUTHZ_PERMISSION_DENIED
+                          - AUTHZ_SCOPE_DENIED
+                          - PARK_SESSION_NOT_FOUND
+                          - PARK_INVALID_TRANSITION
+                          - PARK_DUPLICATE_ACTIVE_SESSION
+                          - PARK_PLATE_INVALID
+                          - CLAIM_NOT_FOUND
+                          - CLAIM_ALREADY_CLAIMED
+                          - CLAIM_EXPIRED
+                          - CLAIM_CLAIM_REVOKED
+                          - TICKET_NOT_FOUND
+                          - TICKET_REVOKED
+                          - TICKET_EXPIRED
+                          - EXIT_NOT_ACTIVE
+                          - EXIT_ALREADY_COMPLETED
+                          - EXIT_PAYMENT_PENDING
+                          - EXIT_MANUAL_REVIEW_REQUIRED
+                          - EXIT_PLATE_MISMATCH
+                          - PAYMENT_NOT_FOUND
+                          - PAYMENT_INVALID_AMOUNT
+                          - PAYMENT_ALREADY_SETTLED
+                          - REVIEW_NOT_FOUND
+                          - REVIEW_ALREADY_RESOLVED
+                          - SCAN_QR_INVALID
+                          - SCAN_QR_EXPIRED
+                          - SCAN_ALREADY_CHECKED_IN
+                          - SCAN_ALREADY_CHECKED_OUT
+                          - SCAN_MOTORCYCLE_NOT_VERIFIED
+                          - SCAN_UNPAID_FEE
+                          - SCAN_MOTORCYCLE_MISMATCH
+                          - SCAN_RIDER_NOT_AUTHORIZED
+                          - SCAN_EXIT_PASS_LOST
+                          - MEMBER_PHONE_TAKEN
+                          - MOTORCYCLE_ALREADY_REGISTERED
+                          - MOTORCYCLE_NOT_FOUND
+                          - REGISTRATION_NOT_FOUND
+                          - REGISTRATION_ALREADY_REVIEWED
+                          - UPLOAD_INVALID_IMAGE
+                          - GUEST_CREDENTIAL_INVALID
+                          - PAYMENT_PROVIDER_FAILED
+                      message:
+                        type: string
+                      details: {}
+                      requestId:
+                        type: string
+                    required:
+                      - code
+                      - message
+                      - requestId
+                    additionalProperties: false
+                required:
+                  - error
+                additionalProperties: false
+        "409":
+          description: Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        enum:
+                          - VALIDATION_FAILED
+                          - NOT_FOUND
+                          - CONFLICT
+                          - INTERNAL_ERROR
+                          - RATE_LIMITED
+                          - SERVICE_UNAVAILABLE
+                          - AUTH_INVALID_CREDENTIALS
+                          - AUTH_ACCOUNT_SUSPENDED
+                          - AUTH_TOKEN_EXPIRED
+                          - AUTH_TOKEN_INVALID
+                          - AUTH_REFRESH_REPLAYED
+                          - AUTH_REAUTH_REQUIRED
+                          - AUTH_CSRF_INVALID
+                          - AUTH_UNAUTHENTICATED
+                          - AUTHZ_PERMISSION_DENIED
+                          - AUTHZ_SCOPE_DENIED
+                          - PARK_SESSION_NOT_FOUND
+                          - PARK_INVALID_TRANSITION
+                          - PARK_DUPLICATE_ACTIVE_SESSION
+                          - PARK_PLATE_INVALID
+                          - CLAIM_NOT_FOUND
+                          - CLAIM_ALREADY_CLAIMED
+                          - CLAIM_EXPIRED
+                          - CLAIM_CLAIM_REVOKED
+                          - TICKET_NOT_FOUND
+                          - TICKET_REVOKED
+                          - TICKET_EXPIRED
+                          - EXIT_NOT_ACTIVE
+                          - EXIT_ALREADY_COMPLETED
+                          - EXIT_PAYMENT_PENDING
+                          - EXIT_MANUAL_REVIEW_REQUIRED
+                          - EXIT_PLATE_MISMATCH
+                          - PAYMENT_NOT_FOUND
+                          - PAYMENT_INVALID_AMOUNT
+                          - PAYMENT_ALREADY_SETTLED
+                          - REVIEW_NOT_FOUND
+                          - REVIEW_ALREADY_RESOLVED
+                          - SCAN_QR_INVALID
+                          - SCAN_QR_EXPIRED
+                          - SCAN_ALREADY_CHECKED_IN
+                          - SCAN_ALREADY_CHECKED_OUT
+                          - SCAN_MOTORCYCLE_NOT_VERIFIED
+                          - SCAN_UNPAID_FEE
+                          - SCAN_MOTORCYCLE_MISMATCH
+                          - SCAN_RIDER_NOT_AUTHORIZED
+                          - SCAN_EXIT_PASS_LOST
+                          - MEMBER_PHONE_TAKEN
+                          - MOTORCYCLE_ALREADY_REGISTERED
+                          - MOTORCYCLE_NOT_FOUND
+                          - REGISTRATION_NOT_FOUND
+                          - REGISTRATION_ALREADY_REVIEWED
+                          - UPLOAD_INVALID_IMAGE
+                          - GUEST_CREDENTIAL_INVALID
+                          - PAYMENT_PROVIDER_FAILED
+                      message:
+                        type: string
+                      details: {}
+                      requestId:
+                        type: string
+                    required:
+                      - code
+                      - message
+                      - requestId
+                    additionalProperties: false
+                required:
+                  - error
+                additionalProperties: false
+        "429":
+          description: Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        enum:
+                          - VALIDATION_FAILED
+                          - NOT_FOUND
+                          - CONFLICT
+                          - INTERNAL_ERROR
+                          - RATE_LIMITED
+                          - SERVICE_UNAVAILABLE
+                          - AUTH_INVALID_CREDENTIALS
+                          - AUTH_ACCOUNT_SUSPENDED
+                          - AUTH_TOKEN_EXPIRED
+                          - AUTH_TOKEN_INVALID
+                          - AUTH_REFRESH_REPLAYED
+                          - AUTH_REAUTH_REQUIRED
+                          - AUTH_CSRF_INVALID
+                          - AUTH_UNAUTHENTICATED
+                          - AUTHZ_PERMISSION_DENIED
+                          - AUTHZ_SCOPE_DENIED
+                          - PARK_SESSION_NOT_FOUND
+                          - PARK_INVALID_TRANSITION
+                          - PARK_DUPLICATE_ACTIVE_SESSION
+                          - PARK_PLATE_INVALID
+                          - CLAIM_NOT_FOUND
+                          - CLAIM_ALREADY_CLAIMED
+                          - CLAIM_EXPIRED
+                          - CLAIM_CLAIM_REVOKED
+                          - TICKET_NOT_FOUND
+                          - TICKET_REVOKED
+                          - TICKET_EXPIRED
+                          - EXIT_NOT_ACTIVE
+                          - EXIT_ALREADY_COMPLETED
+                          - EXIT_PAYMENT_PENDING
+                          - EXIT_MANUAL_REVIEW_REQUIRED
+                          - EXIT_PLATE_MISMATCH
+                          - PAYMENT_NOT_FOUND
+                          - PAYMENT_INVALID_AMOUNT
+                          - PAYMENT_ALREADY_SETTLED
+                          - REVIEW_NOT_FOUND
+                          - REVIEW_ALREADY_RESOLVED
+                          - SCAN_QR_INVALID
+                          - SCAN_QR_EXPIRED
+                          - SCAN_ALREADY_CHECKED_IN
+                          - SCAN_ALREADY_CHECKED_OUT
+                          - SCAN_MOTORCYCLE_NOT_VERIFIED
+                          - SCAN_UNPAID_FEE
+                          - SCAN_MOTORCYCLE_MISMATCH
+                          - SCAN_RIDER_NOT_AUTHORIZED
+                          - SCAN_EXIT_PASS_LOST
+                          - MEMBER_PHONE_TAKEN
+                          - MOTORCYCLE_ALREADY_REGISTERED
+                          - MOTORCYCLE_NOT_FOUND
+                          - REGISTRATION_NOT_FOUND
+                          - REGISTRATION_ALREADY_REVIEWED
+                          - UPLOAD_INVALID_IMAGE
+                          - GUEST_CREDENTIAL_INVALID
+                          - PAYMENT_PROVIDER_FAILED
+                      message:
+                        type: string
+                      details: {}
+                      requestId:
+                        type: string
+                    required:
+                      - code
+                      - message
+                      - requestId
+                    additionalProperties: false
+                required:
+                  - error
+                additionalProperties: false
+        "502":
+          description: Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: object
+                    properties:
+                      code:
+                        type: string
+                        enum:
+                          - VALIDATION_FAILED
+                          - NOT_FOUND
+                          - CONFLICT
+                          - INTERNAL_ERROR
+                          - RATE_LIMITED
+                          - SERVICE_UNAVAILABLE
+                          - AUTH_INVALID_CREDENTIALS
+                          - AUTH_ACCOUNT_SUSPENDED
+                          - AUTH_TOKEN_EXPIRED
+                          - AUTH_TOKEN_INVALID
+                          - AUTH_REFRESH_REPLAYED
+                          - AUTH_REAUTH_REQUIRED
+                          - AUTH_CSRF_INVALID
+                          - AUTH_UNAUTHENTICATED
+                          - AUTHZ_PERMISSION_DENIED
+                          - AUTHZ_SCOPE_DENIED
+                          - PARK_SESSION_NOT_FOUND
+                          - PARK_INVALID_TRANSITION
+                          - PARK_DUPLICATE_ACTIVE_SESSION
+                          - PARK_PLATE_INVALID
+                          - CLAIM_NOT_FOUND
+                          - CLAIM_ALREADY_CLAIMED
+                          - CLAIM_EXPIRED
+                          - CLAIM_CLAIM_REVOKED
+                          - TICKET_NOT_FOUND
+                          - TICKET_REVOKED
+                          - TICKET_EXPIRED
+                          - EXIT_NOT_ACTIVE
+                          - EXIT_ALREADY_COMPLETED
+                          - EXIT_PAYMENT_PENDING
+                          - EXIT_MANUAL_REVIEW_REQUIRED
+                          - EXIT_PLATE_MISMATCH
+                          - PAYMENT_NOT_FOUND
+                          - PAYMENT_INVALID_AMOUNT
+                          - PAYMENT_ALREADY_SETTLED
+                          - REVIEW_NOT_FOUND
+                          - REVIEW_ALREADY_RESOLVED
+                          - SCAN_QR_INVALID
+                          - SCAN_QR_EXPIRED
+                          - SCAN_ALREADY_CHECKED_IN
+                          - SCAN_ALREADY_CHECKED_OUT
+                          - SCAN_MOTORCYCLE_NOT_VERIFIED
+                          - SCAN_UNPAID_FEE
+                          - SCAN_MOTORCYCLE_MISMATCH
+                          - SCAN_RIDER_NOT_AUTHORIZED
+                          - SCAN_EXIT_PASS_LOST
+                          - MEMBER_PHONE_TAKEN
+                          - MOTORCYCLE_ALREADY_REGISTERED
+                          - MOTORCYCLE_NOT_FOUND
+                          - REGISTRATION_NOT_FOUND
+                          - REGISTRATION_ALREADY_REVIEWED
+                          - UPLOAD_INVALID_IMAGE
+                          - GUEST_CREDENTIAL_INVALID
+                          - PAYMENT_PROVIDER_FAILED
+                      message:
+                        type: string
+                      details: {}
+                      requestId:
+                        type: string
+                    required:
+                      - code
+                      - message
+                      - requestId
+                    additionalProperties: false
+                required:
+                  - error
+                additionalProperties: false
+  /api/v1/pay-by-plate/status:
+    post:
+      summary: The state of a payment started from the wall
+      tags:
+        - public
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                siteCode:
+                  type: string
+                  minLength: 2
+                  maxLength: 64
+                  pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+                plateId:
+                  type: string
+                  minLength: 2
+                  maxLength: 16
+                paymentId:
+                  type: string
+                  format: uuid
+                  pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+              required:
+                - siteCode
+                - plateId
+                - paymentId
+      responses:
+        "200":
+          description: The payment
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  paymentId:
+                    type: string
+                    format: uuid
+                    pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+                  status:
+                    type: string
+                    enum:
+                      - UNPAID
+                      - PENDING
+                      - PAID
+                      - FAILED
+                      - EXEMPT
+                      - VOIDED
+                  amountMinor:
+                    type: integer
+                    minimum: 0
+                    maximum: 9007199254740991
+                  currency:
+                    type: string
+                    pattern: ^[A-Z]{3}$
+                  paidAt:
+                    anyOf:
+                      - type: string
+                        format: date-time
+                      - type: "null"
+                required:
+                  - paymentId
+                  - status
+                  - amountMinor
+                  - currency
+                  - paidAt
+                additionalProperties: false
+        "404":
           description: Error
           content:
             application/json:

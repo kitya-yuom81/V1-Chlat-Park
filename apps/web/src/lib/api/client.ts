@@ -6,6 +6,8 @@ import { createApiClient, type ApiClient } from "@chlat/api-client";
 // root, which would pull the OpenAPI generator into the browser bundle.
 import { API_PREFIX } from "@chlat/contracts/prefix";
 
+import { forwardedFor } from "./forwarded-for";
+
 /**
  * The web app's API client.
  *
@@ -164,6 +166,8 @@ export async function apiFetch<T = unknown>(options: ApiFetchOptions): Promise<T
       Accept: "application/json",
       ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      // Each rider counts against the API's limits on their own (see forwarded-for.ts).
+      ...(await forwardedFor()),
       ...headers,
     },
     ...(body !== undefined ? { body: JSON.stringify(body) } : {}),

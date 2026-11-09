@@ -42,6 +42,21 @@
     "guardCta": "I am the guard — open the dashboard",
     "ownerCta": "I own a parking site",
     "adminCta": "Platform administration",
+    "howItWorks": {
+      "title": "How it works",
+      "step1": {
+        "title": "Entry",
+        "body": "The guard records the plate and issues an entry QR. The paper ticket is gone."
+      },
+      "step2": {
+        "title": "Claim",
+        "body": "The guest scans the QR and receives an e-ticket bound to the plate and the session."
+      },
+      "step3": {
+        "title": "Exit",
+        "body": "The guard scans the e-ticket. The system confirms the payment and the release."
+      }
+    },
     "eyebrow": "Smart motorcycle parking",
     "heroTitle": "Parking, without the paper ticket.",
     "lead": "Chlat Park replaces the paper ticket with a digital QR pass and verifies every motorcycle by its plate — faster entry, safer exits.",
@@ -86,22 +101,7 @@
     "teamOwnerTitle": "Owner dashboard",
     "teamOwnerBody": "See your sites, sessions and revenue in one place.",
     "teamAdminTitle": "Admin dashboard",
-    "teamAdminBody": "Platform revenue, adoption, sites, owners and the audit log.",
-    "howItWorks": {
-      "title": "How it works",
-      "step1": {
-        "title": "Entry",
-        "body": "The guard records the plate and issues an entry QR. The paper ticket is gone."
-      },
-      "step2": {
-        "title": "Claim",
-        "body": "The guest scans the QR and receives an e-ticket bound to the plate and the session."
-      },
-      "step3": {
-        "title": "Exit",
-        "body": "The guard scans the e-ticket. The system confirms the payment and the release."
-      }
-    }
+    "teamAdminBody": "Platform revenue, adoption, sites, owners and the audit log."
   },
   "guard": {
     "common": {
@@ -163,7 +163,7 @@
       "entryTitle": "Entry Check-In",
       "entryNote": "SmartPass or guest QR",
       "exitTitle": "Exit Check-Out",
-      "exitNote": "Scan the exit pass",
+      "exitNote": "Scan the rider's QR",
       "deviceTitle": "New Phone",
       "deviceNote": "Sign a member in on a new phone",
       "guestsTitle": "Guest parking",
@@ -177,7 +177,8 @@
       "methodSmartpass": "SmartPass",
       "methodGuestQr": "Guest QR",
       "methodManual": "Typed by a guard",
-      "loadFailed": "Could not load today's numbers"
+      "loadFailed": "Could not load today's numbers",
+      "parkedOpen": "Open the list of motorcycles parked now"
     },
     "requests": {
       "title": "Registration Requests",
@@ -277,7 +278,7 @@
       "eyebrowRegistration": "REGISTRATION MODE",
       "eyebrowDevice": "NEW PHONE MODE",
       "headingEntry": "Scan SmartPass or guest QR",
-      "headingExit": "Scan exit pass",
+      "headingExit": "Scan the rider's QR",
       "headingRegistration": "Scan registration QR",
       "headingDevice": "Scan the QR on the new phone",
       "scanningAt": "Scanning at:",
@@ -320,7 +321,7 @@
       "confirm": "Confirm entry",
       "guestDoneTitle": "Guest Checked In",
       "guestDoneSub": "The guest's parking session has started.",
-      "guestNote": "The guest pays and gets the exit pass on their phone before leaving."
+      "guestNote": "The guest pays on their phone, then shows this same QR at the exit."
     },
     "exit": {
       "title": "Exit Verification",
@@ -353,8 +354,9 @@
       "doneTitle": "Exit Successful",
       "doneSub": "Parking session completed.",
       "exitTime": "Exit time",
-      "passUsed": "The exit pass is used up and cannot be used again.",
-      "minutes": "{hours, plural, =0 {} other {#h }}{minutes}m"
+      "passUsed": "This parking is closed. The rider's QR cannot be used to leave again.",
+      "minutes": "{hours, plural, =0 {} other {#h }}{minutes}m",
+      "noPhoto": "No photo on file. Check the name and the motorcycle carefully."
     },
     "device": {
       "title": "New Phone",
@@ -372,7 +374,8 @@
       "approve": "Sign in on the new phone",
       "doneTitle": "New Phone Signed In",
       "doneBody": "{name} is now signed in on the new phone.",
-      "doneOthers": "The old phone was signed out."
+      "doneOthers": "The old phone was signed out.",
+      "noPhoto": "No photo on file. Check the person's student ID before approving."
     },
     "success": {
       "kicker": "SECURELY CONFIRMED",
@@ -399,7 +402,7 @@
       },
       "alreadyCheckedOut": {
         "title": "Already Checked Out",
-        "body": "This exit pass was already used."
+        "body": "This parking is already checked out."
       },
       "notVerified": {
         "title": "Motorcycle Not Verified",
@@ -407,7 +410,7 @@
       },
       "unpaid": {
         "title": "Unpaid Parking Fee",
-        "body": "The fee is not paid yet. Ask the rider to pay in the app, then show the new exit pass."
+        "body": "The fee is not paid yet. Ask the rider to pay in the app, then scan their QR again."
       },
       "mismatch": {
         "title": "Motorcycle Information Mismatch",
@@ -418,8 +421,8 @@
         "body": "This rider is not allowed to use this motorcycle."
       },
       "passLost": {
-        "title": "Exit Pass Replaced",
-        "body": "A newer exit pass was issued for this session. Ask for the newest one; if the rider has none, call a supervisor."
+        "title": "QR Replaced",
+        "body": "This QR was replaced by a newer one (a new phone or a new QR). Ask for the QR on their phone now; if they have none, call a supervisor."
       },
       "network": {
         "title": "Network Connection Error",
@@ -434,8 +437,8 @@
         "body": "This record does not exist any more. Go back and refresh the list."
       },
       "notActive": {
-        "title": "Session Not Active",
-        "body": "This parking session is not active, so it cannot check out."
+        "title": "Not Parked",
+        "body": "This QR has no motorcycle parked here right now. For a guest still waiting, use Entry."
       },
       "forbidden": {
         "title": "Not Allowed Here",
@@ -445,6 +448,38 @@
         "title": "Something Went Wrong",
         "body": "The scan could not be completed. Nothing was changed. Try again."
       }
+    },
+    "lists": {
+      "insideTitle": "Parked now",
+      "waitingTitle": "Guests waiting",
+      "tabs": "Lists",
+      "insideTab": "Parked now",
+      "waitingTab": "Guests waiting",
+      "insideHeading": "Motorcycles inside now",
+      "waitingHeading": "Guests not checked in yet",
+      "insideIntro": "Every motorcycle inside this site, oldest first. Check the unpaid ones at closing time.",
+      "waitingIntro": "Guests who made an entry QR in the last 24 hours. A grey row means the QR ran out.",
+      "insideCount": "Inside now",
+      "waitingCount": "QR still live",
+      "unpaidCount": "{count, plural, =0 {All paid} one {# not paid yet} other {# not paid yet}}",
+      "liveNote": "Waiting at the gate",
+      "loadFailed": "The list could not be loaded.",
+      "colPlate": "Plate",
+      "colKind": "Rider",
+      "colEntry": "Entry time",
+      "colQrMade": "QR made",
+      "colPayment": "Payment",
+      "colQr": "Entry QR",
+      "kindMEMBER": "Member",
+      "kindGUEST": "Guest",
+      "kindOTHER": "Typed plate",
+      "paid": "Paid",
+      "unpaid": "Not paid",
+      "qrLive": "QR live",
+      "qrExpired": "QR expired",
+      "insideEmpty": "No motorcycle is parked here right now.",
+      "waitingEmpty": "No guest is waiting.",
+      "plateOnly": "Plates only. Names are not shown in these lists."
     }
   },
   "ticket": {
@@ -481,7 +516,6 @@
   },
   "admin": {
     "dashboard": {
-      "eyebrow": "Platform overview",
       "title": "Platform administration",
       "subtitle": "The last 30 days at a glance.",
       "revenue": "Revenue",
@@ -504,7 +538,8 @@
       "pendingRegistrations": "Registrations waiting",
       "noRawPlates": "Only aggregates are shown. The API never returns a plate.",
       "periodNote": "Figures cover the last 30 days, in Phnom Penh time. Money is never added across currencies.",
-      "noSessions": "No parking in the last 30 days yet."
+      "noSessions": "No parking in the last 30 days yet.",
+      "eyebrow": "Platform overview"
     },
     "nav": {
       "title": "Admin console",
@@ -705,7 +740,8 @@
       "motorcyclePhoto": "A photo of your motorcycle",
       "motorcyclePhotoHint": "The whole motorcycle with its plate",
       "photosNeeded": "The guard can approve you only after both photos are added.",
-      "viewQr": "View registration QR"
+      "viewQr": "View registration QR",
+      "photosRequired": "Add your photo and your motorcycle's photo to get your registration QR. The guard checks them against you and your motorcycle."
     },
     "photo": {
       "upload": "Upload",
@@ -744,7 +780,7 @@
       "profile": "Profile",
       "parkedLabel": "PARKED NOW",
       "parkedTitle": "Your motorcycle is parked",
-      "parkedBody": "{plate} is inside. Pay before you leave to get your exit pass.",
+      "parkedBody": "{plate} is inside. Pay before you leave, then show your SmartPass at the exit.",
       "parkedCta": "Open my parking",
       "readyLabel": "READY TO PARK",
       "readyTitle": "Your SmartPass is active",
@@ -771,7 +807,8 @@
       "quickPayNone": "Not parked now",
       "recent": "Recent parking",
       "viewAll": "View all",
-      "noParking": "No parking yet."
+      "noParking": "No parking yet.",
+      "pendingPhotosCta": "Add your photos"
     },
     "status": {
       "pending": "Pending",
@@ -822,10 +859,10 @@
       "details": "Session details",
       "entryTime": "Entry time",
       "feeSoFar": "Fee so far",
-      "payNotice": "Pay before you leave. Your exit pass comes after the payment.",
-      "freeNotice": "No fee to pay. Get your exit pass when you leave.",
+      "payNotice": "Pay before you leave, then show your SmartPass at the exit.",
+      "freeNotice": "No fee to pay. Show your SmartPass at the exit.",
       "pay": "Pay {amount} with KHQR",
-      "exitPass": "Get exit pass",
+      "exitPass": "Show my QR for the exit",
       "noneTitle": "You are not parked",
       "noneBody": "Show your SmartPass at the entry to start parking.",
       "openPass": "Open SmartPass"
@@ -845,40 +882,43 @@
       "keepOpen": "Keep this page open until the payment is confirmed.",
       "paidBadge": "Paid",
       "paidTitle": "Payment successful",
-      "paidBody": "Your fee is paid. Your exit pass is ready.",
+      "paidBody": "Your fee is paid. Show your QR to the guard at the exit.",
       "amountPaid": "Amount paid",
       "plate": "Licence plate",
       "status": "Status",
       "confirmed": "Confirmed",
-      "getExitPass": "Get exit pass",
+      "getExitPass": "Show my QR for the exit",
       "failedBadge": "Not paid",
       "failedTitle": "Payment failed",
       "failedBody": "The bank did not accept the payment. Nothing was charged.",
       "expiredBody": "The payment QR expired before it was paid.",
       "tryAgain": "Try again",
-      "back": "Back"
+      "back": "Back",
+      "showQrAtExit": "At the exit, show your own QR (SmartPass or guest QR) to the guard."
     },
     "exit": {
-      "title": "Secure exit pass",
-      "guestTitle": "Guest exit pass",
+      "title": "Your QR for the exit",
+      "guestTitle": "Guest QR for the exit",
       "guestName": "Guest rider",
       "ready": "Paid · ready to exit",
-      "expired": "Exit pass expired",
-      "expiresIn": "Expires in",
-      "qrLabel": "Exit pass",
-      "singleUse": "Single-use secure exit",
-      "singleUseBody": "The guard scans it and looks at you and your motorcycle. It stops working after the exit.",
-      "newPass": "Get a new exit pass",
+      "qrLabel": "Your QR",
+      "singleUse": "Show this QR to the guard",
+      "singleUseBody": "The guard scans it and checks you and your motorcycle. You can leave once the fee is paid.",
+      "newPass": "Get a new QR",
       "lost": "Lost this phone? Recover on another phone",
       "doneBadge": "Parking completed",
       "doneTitle": "You're all checked out",
-      "doneBody": "Ride safely! Your exit pass no longer works.",
+      "doneBody": "Ride safely! See you next time.",
       "history": "View parking history",
       "finish": "Done",
       "unpaidBadge": "Not paid yet",
       "unpaidTitle": "Pay first",
-      "unpaidBody": "The exit pass comes after the parking fee is paid.",
-      "pay": "Pay now"
+      "unpaidBody": "Pay the parking fee first, then show your QR at the exit.",
+      "pay": "Pay now",
+      "showTitle": "Show at the exit",
+      "sameQr": "The same QR you showed at the entry.",
+      "missingQr": "This phone has no QR for this parking. Get a new one; the old QR then stops working.",
+      "notPaidYet": "Not paid yet? Pay now"
     },
     "history": {
       "title": "Parking history",
@@ -935,9 +975,9 @@
       "entry": "Entry",
       "feeSoFar": "Fee so far",
       "site": "Parking",
-      "payNotice": "Pay before you leave. Your exit pass comes after the payment.",
+      "payNotice": "Pay before you leave, then show this same QR at the exit.",
       "pay": "Pay {amount} with KHQR",
-      "exitPass": "Show exit pass",
+      "exitPass": "Show my QR for the exit",
       "doneBadge": "Session completed",
       "doneHeading": "You're all checked out",
       "doneBody": "Ride safely! Your guest codes no longer work.",
@@ -964,11 +1004,20 @@
       "title": "Pay your parking",
       "label": "PAYMENT WALL",
       "heading": "Pay Your Parking",
-      "body": "Find your parking and pay before you leave.",
-      "memberTitle": "Members",
-      "memberBody": "Sign in on this phone to open your parking.",
-      "memberCta": "Sign in on this phone",
-      "guestTitle": "Guests"
+      "body": "Type your plate number and pay before you leave.",
+      "plateTitle": "Pay with your plate number",
+      "plateBody": "Members and guests: type the plate of the motorcycle parked here.",
+      "plateLabel": "Licence plate",
+      "plateCta": "Find my parking",
+      "notFound": "No motorcycle with the plate {plate} is parked here. Check the plate and try again.",
+      "plate": "Licence plate",
+      "site": "Parking",
+      "duration": "Time parked",
+      "fee": "Fee",
+      "paidBadge": "Paid",
+      "paidTitle": "Already paid",
+      "paidBody": "Nothing to pay. Show your QR to the guard at the exit.",
+      "noSite": "Scan the \"Pay here\" poster at the parking to pay."
     }
   }
 }
