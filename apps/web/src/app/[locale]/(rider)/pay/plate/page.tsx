@@ -1,6 +1,7 @@
 import type { PlateParking } from "@chlat/contracts";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { LicencePlate } from "@/components/licence-plate";
 import { PayFlow } from "@/components/rider/pay-flow";
 import { RiderProblem, RiderShell } from "@/components/rider/shell";
 import { Details, NoticeCard, SuccessIcon, Badge } from "@/components/rider/ui";
@@ -21,19 +22,19 @@ export default async function PlatePayPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ site?: string; plate?: string }>;
+  searchParams: Promise<{ site?: string; plate?: string; province?: string }>;
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const { site = "", plate: rawPlate = "" } = await searchParams;
+  const { site = "", plate: rawPlate = "", province = "PP" } = await searchParams;
   const plate = tidyPlate(rawPlate);
   const t = await getTranslations({ locale, namespace: "rider.wall" });
   const te = await getTranslations({ locale, namespace: "rider.errors" });
   const back = `/${locale}/pay${site ? `?site=${encodeURIComponent(site)}` : ""}`;
 
-  const result = await plateLookupAction(site, plate);
+  const result = await plateLookupAction(site, plate, province);
   if (!result.ok && (result.code === "SERVICE_UNAVAILABLE" || result.code === "INTERNAL_ERROR")) {
-    const retry = `/${locale}/pay/plate?site=${encodeURIComponent(site)}&plate=${encodeURIComponent(plate)}`;
+    const retry = `/${locale}/pay/plate?site=${encodeURIComponent(site)}&plate=${encodeURIComponent(plate)}&province=${encodeURIComponent(province)}`;
     return <RiderProblem locale={locale} kind="unavailable" retryHref={retry} />;
   }
 
@@ -44,7 +45,12 @@ export default async function PlatePayPage({
           <NoticeCard tone="red">
             {result.code === "RATE_LIMITED" ? te("rateLimited") : t("notFound", { plate })}
           </NoticeCard>
-          <PlateForm locale={locale} siteCode={site} defaultPlate={plate} />
+          <PlateForm
+            locale={locale}
+            siteCode={site}
+            defaultPlate={plate}
+            defaultProvince={province}
+          />
         </div>
       </RiderShell>
     );
@@ -53,17 +59,21 @@ export default async function PlatePayPage({
   const parking: PlateParking = result.data;
   const money = formatMoney(parking.fee.amountMinor, parking.fee.currency, locale);
   const summary = (
-    <Details
-      items={[
-        [t("plate"), parking.plateIdOriginal],
-        [t("site"), parking.siteName],
-        [
-          t("duration"),
-          `${Math.floor(parking.durationMinutes / 60)}h ${parking.durationMinutes % 60}m`,
-        ],
-        [t("fee"), money],
-      ]}
-    />
+    <>
+      <div className="plate-center">
+        <LicencePlate number={parking.plateIdOriginal} province={parking.plateProvince} />
+      </div>
+      <Details
+        items={[
+          [t("site"), parking.siteName],
+          [
+            t("duration"),
+            `${Math.floor(parking.durationMinutes / 60)}h ${parking.durationMinutes % 60}m`,
+          ],
+          [t("fee"), money],
+        ]}
+      />
+    </>
   );
 
   if (parking.paid || parking.fee.amountMinor === 0) {
@@ -89,6 +99,7 @@ export default async function PlatePayPage({
         siteCode={site}
         locale={locale}
         plate={parking.plateIdOriginal}
+        plateProvince={parking.plateProvince}
         siteName={parking.siteName}
         exitHref={back}
         backHref={back}

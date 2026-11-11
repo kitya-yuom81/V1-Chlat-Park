@@ -1,3 +1,4 @@
+import { PROVINCES } from "@chlat/contracts";
 import { getTranslations } from "next-intl/server";
 
 import { RiderIcon } from "@/components/rider/icon";
@@ -10,12 +11,15 @@ export async function PlateForm({
   locale,
   siteCode,
   defaultPlate = "",
+  defaultProvince = "PP",
 }: {
   locale: string;
   siteCode: string;
   defaultPlate?: string;
+  defaultProvince?: string;
 }) {
   const t = await getTranslations({ locale, namespace: "rider.wall" });
+  const tp = await getTranslations({ locale, namespace: "rider.plate" });
   return (
     <form className="plate-pay-form" action={`/${locale}/pay/plate`} method="get">
       <input type="hidden" name="site" value={siteCode} />
@@ -32,6 +36,18 @@ export async function PlateForm({
             minLength={2}
             maxLength={16}
           />
+        </span>
+      </label>
+      <label className="field">
+        <span className="field-label">{tp("province")}</span>
+        <span className="input-wrap select-wrap">
+          <select name="province" defaultValue={defaultProvince}>
+            {PROVINCES.map((p) => (
+              <option key={p.code} value={p.code}>
+                {locale === "km" ? `${p.km} · ${p.en}` : `${p.en} · ${p.km}`}
+              </option>
+            ))}
+          </select>
         </span>
       </label>
       <button className="button button-primary" type="submit">
