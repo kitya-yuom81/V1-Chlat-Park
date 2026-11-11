@@ -449,7 +449,9 @@ async function seedDemoMembers(
     if ("motorcycle" in member) {
       const normalized = normalizePlate(member.motorcycle.plate);
       const motorcycle = await prisma.motorcycle.upsert({
-        where: { plateIdNormalized: normalized },
+        where: {
+          plateProvince_plateIdNormalized: { plateProvince: "PP", plateIdNormalized: normalized },
+        },
         create: {
           plateIdOriginal: member.motorcycle.plate,
           plateIdNormalized: normalized,

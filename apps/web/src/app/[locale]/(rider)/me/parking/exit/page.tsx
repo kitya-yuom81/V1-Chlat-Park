@@ -30,7 +30,10 @@ export default async function MemberExitPage({ params }: { params: Promise<{ loc
   );
   if (!passes.ok) return <RiderProblem locale={locale} kind="unavailable" retryHref={path} />;
   const pass = passes.data.data.find(
-    (p) => p.motorcycle.plateIdOriginal === session.plateIdOriginal,
+    (p) =>
+      p.approved &&
+      p.motorcycle.plateIdOriginal === session.plateIdOriginal &&
+      p.motorcycle.plateProvince === session.plateProvince,
   );
 
   return (
@@ -42,6 +45,7 @@ export default async function MemberExitPage({ params }: { params: Promise<{ loc
         paid={null}
         name={access.me.member.fullName}
         plate={session.plateIdOriginal}
+        plateProvince={session.plateProvince}
         payHref={`/${locale}/me/parking/pay`}
         doneHref={`/${locale}/me/history`}
       />

@@ -5,8 +5,24 @@ import { useState, useTransition } from "react";
 
 import { Icon } from "@/components/guard/icon";
 import { Button, StatusPill } from "@/components/guard/ui";
-import { approveRegistrationAction, rejectRegistrationAction } from "@/lib/guard/actions";
+import {
+  approveRegistrationAction,
+  rejectRegistrationAction,
+  scanEntryAction,
+} from "@/lib/guard/actions";
+import { ENTER_AFTER_APPROVE } from "@/lib/guard/enter-after-approve";
 import { errorKey, SIGNED_OUT } from "@/lib/guard/scan-codes";
+
+/** The SmartPass scanned at the entry before approval, if this tab kept one. */
+function readEnterNote(): { registrationId?: string; qr?: string } | null {
+  try {
+    const raw = window.sessionStorage.getItem(ENTER_AFTER_APPROVE);
+    window.sessionStorage.removeItem(ENTER_AFTER_APPROVE);
+    return raw ? (JSON.parse(raw) as { registrationId?: string; qr?: string }) : null;
+  } catch {
+    return null;
+  }
+}
 
 const CHECKS = ["checkRider", "checkMotorcycle", "checkPlate"] as const;
 const REASONS = ["reasonIdentity", "reasonMotorcycle", "reasonPlate", "reasonIncomplete"] as const;
@@ -40,6 +56,7 @@ export default function RegistrationReview({
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<"approved" | "rejected" | null>(null);
+  const [entered, setEntered] = useState<"yes" | "failed" | null>(null);
   const [rejecting, setRejecting] = useState(false);
   const [reason, setReason] = useState<string>("");
   const [otherText, setOtherText] = useState("");
@@ -62,8 +79,14 @@ export default function RegistrationReview({
     setError(null);
     startTransition(async () => {
       const result = await approveRegistrationAction(registrationId, siteId);
-      if (result.ok) setDone("approved");
-      else fail(result.code);
+      if (!result.ok) return fail(result.code);
+      setDone("approved");
+      // Scanned at the entry before approval: the same SmartPass checks in now.
+      const note = readEnterNote();
+      if (note?.registrationId === registrationId && typeof note.qr === "string") {
+        const entry = await scanEntryAction(siteId, note.qr);
+        setEntered(entry.ok ? "yes" : "failed");
+      }
     });
   }
 
@@ -212,6 +235,11 @@ export default function RegistrationReview({
               <StatusPill>{t("statusUpdated")}</StatusPill>
               <h2 id="done-title">{t("approvedTitle")}</h2>
               <p>{t("approvedBody", { name, plate })}</p>
+              {entered && (
+                <p className={entered === "yes" ? "approval-entered" : "review-warning"}>
+                  {entered === "yes" ? t("enteredAfterApprove") : t("enterAfterApproveFailed")}
+                </p>
+              )}
               <div className="approval-summary">
                 <span>
                   <small>{t("riderInfo")}</small>

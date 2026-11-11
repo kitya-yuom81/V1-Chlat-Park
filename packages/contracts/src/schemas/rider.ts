@@ -8,6 +8,7 @@ import {
   SlugSchema,
   UuidSchema,
 } from "./common.js";
+import { OptionalProvinceSchema } from "../province.js";
 import { LoginResponseSchema } from "./auth.js";
 import { ParkingSessionSchema, SessionEntryMethodSchema, SessionStatusSchema } from "./parking.js";
 import { PaymentStatusSchema } from "./payment.js";
@@ -48,6 +49,8 @@ const reasonSchema = z.string().trim().min(1, "A reason is required").max(500);
 /** The motorcycle details a member types (the Figma "Register motorcycle" step). */
 export const MotorcycleInputSchema = z.object({
   plateId: PlateIdSchema,
+  /** The plate's province; Phnom Penh when left out. */
+  plateProvince: OptionalProvinceSchema,
   brand: riderText(60),
   model: riderText(60),
   colour: riderText(40),
@@ -58,6 +61,8 @@ export type MotorcycleInput = z.infer<typeof MotorcycleInputSchema>;
 export const MotorcycleSchema = z.object({
   id: UuidSchema,
   plateIdOriginal: PlateIdSchema,
+  /** The plate's province code, e.g. `PP` (Phnom Penh). */
+  plateProvince: z.string(),
   brand: z.string(),
   model: z.string(),
   colour: z.string(),
@@ -111,6 +116,8 @@ export type MemberRegistration = z.infer<typeof MemberRegistrationSchema>;
 const motorcycleChoiceShape = {
   motorcycle: MotorcycleInputSchema.optional(),
   sharePlateId: PlateIdSchema.optional(),
+  /** The shared motorcycle's province; Phnom Penh when left out. */
+  sharePlateProvince: OptionalProvinceSchema,
 };
 
 const exactlyOneMotorcycleChoice = (value: { motorcycle?: unknown; sharePlateId?: unknown }) =>
@@ -196,6 +203,11 @@ export const SmartPassSchema = z.object({
   motorcycle: MotorcycleSchema,
   qrPayload: z.string().regex(/^SP1\.[0-9a-f-]{36}\.\d+\.[A-Za-z0-9_-]+$/),
   issuedAt: IsoDateTimeSchema,
+  /**
+   * `false` until a guard approves the motorcycle. The same QR works from the
+   * first day: its first scan at the gate is the guard's check.
+   */
+  approved: z.boolean(),
 });
 export type SmartPass = z.infer<typeof SmartPassSchema>;
 
@@ -290,7 +302,11 @@ export type SiteQuery = z.infer<typeof SiteQuerySchema>;
 /** `POST /registrations/scan` — the guard scans a registration QR. */
 export const ScanRegistrationRequestSchema = z.object({
   siteId: UuidSchema,
-  qrToken: OpaqueTokenSchema,
+  /** A registration QR, or the member's SmartPass (one QR from the first day). */
+  qrToken: z.union([
+    OpaqueTokenSchema,
+    z.string().regex(/^SP1\.[0-9a-f-]{36}\.\d+\.[A-Za-z0-9_-]+$/),
+  ]),
 });
 export type ScanRegistrationRequest = z.infer<typeof ScanRegistrationRequestSchema>;
 
@@ -403,6 +419,8 @@ export const GateActivitySchema = z.object({
   kind: z.enum(["ENTRY", "EXIT"]),
   at: IsoDateTimeSchema,
   plateIdOriginal: PlateIdSchema,
+  /** The plate's province code, e.g. `PP` (Phnom Penh). */
+  plateProvince: z.string(),
   entryMethod: SessionEntryMethodSchema,
   /** A member's name; `null` for a guest or a manual entry. */
   riderName: z.string().nullable(),
@@ -453,6 +471,8 @@ export type GateListQuery = z.infer<typeof GateListQuerySchema>;
 export const GateListItemSchema = z.object({
   sessionId: UuidSchema,
   plateIdOriginal: PlateIdSchema,
+  /** The plate's province code, e.g. `PP` (Phnom Penh). */
+  plateProvince: z.string(),
   /** `OTHER`: a plate a guard typed at the entry. */
   kind: z.enum(["MEMBER", "GUEST", "OTHER"]),
   /** `inside`: the entry time. `waiting`: when the guest made the QR. */
@@ -478,6 +498,8 @@ export type GateList = z.infer<typeof GateListSchema>;
 export const CreateGuestEntryRequestSchema = z.object({
   siteCode: SlugSchema,
   plateId: PlateIdSchema,
+  /** The plate's province; Phnom Penh when left out. */
+  plateProvince: OptionalProvinceSchema,
 });
 export type CreateGuestEntryRequest = z.infer<typeof CreateGuestEntryRequestSchema>;
 
@@ -486,6 +508,8 @@ export const GuestSessionSchema = z.object({
   sessionId: UuidSchema,
   siteName: z.string(),
   plateIdOriginal: PlateIdSchema,
+  /** The plate's province code, e.g. `PP` (Phnom Penh). */
+  plateProvince: z.string(),
   status: SessionStatusSchema,
   entryAt: IsoDateTimeSchema.nullable(),
   feeSoFar: z.object({ amountMinor: AmountMinorSchema, currency: CurrencyCodeSchema }).nullable(),
@@ -514,6 +538,8 @@ export type GuestCredentialRequest = z.infer<typeof GuestCredentialRequestSchema
 export const RecoverGuestRequestSchema = z.object({
   siteCode: SlugSchema,
   plateId: PlateIdSchema,
+  /** The plate's province; Phnom Penh when left out. */
+  plateProvince: OptionalProvinceSchema,
   recoveryCode: z
     .string()
     .trim()
@@ -592,6 +618,8 @@ export type GuestPaymentStatusRequest = z.infer<typeof GuestPaymentStatusRequest
 export const PlatePaymentLookupSchema = z.object({
   siteCode: SlugSchema,
   plateId: PlateIdSchema,
+  /** The plate's province; Phnom Penh when left out. */
+  plateProvince: OptionalProvinceSchema,
 });
 export type PlatePaymentLookup = z.infer<typeof PlatePaymentLookupSchema>;
 
@@ -599,6 +627,8 @@ export type PlatePaymentLookup = z.infer<typeof PlatePaymentLookupSchema>;
 export const PlateParkingSchema = z.object({
   siteName: z.string(),
   plateIdOriginal: PlateIdSchema,
+  /** The plate's province code, e.g. `PP` (Phnom Penh). */
+  plateProvince: z.string(),
   entryAt: IsoDateTimeSchema.nullable(),
   durationMinutes: z.number().int().nonnegative(),
   fee: z.object({ amountMinor: AmountMinorSchema, currency: CurrencyCodeSchema }),

@@ -16,6 +16,7 @@ import type {
   SmartPass,
   StartDeviceLinkResponse,
 } from "@chlat/contracts";
+import { DEFAULT_PROVINCE, PROVINCES } from "@chlat/contracts";
 import type { Route } from "next";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -31,6 +32,11 @@ import { isUuid } from "@/lib/validation/uuid";
 
 import { SIGNED_OUT, tidyPlate, tidyRecoveryCode, toE164, type RiderActionResult } from "./codes";
 import { GUEST_COOKIE, GUEST_QR_COOKIE, SITE_COOKIE } from "./server";
+
+/** A province code the API knows, or Phnom Penh. */
+function province(code: string | null | undefined): string {
+  return PROVINCES.some((p) => p.code === code) ? (code as string) : DEFAULT_PROVINCE;
+}
 
 /**
  * The rider pages' actions. Each runs on the server: a member's access token
@@ -102,8 +108,15 @@ export interface RegisterInput {
   institution: string;
   studentId: string;
   /** A new motorcycle, or the plate of one a family member registered. */
-  motorcycle: { plateId: string; brand: string; model: string; colour: string } | null;
+  motorcycle: {
+    plateId: string;
+    plateProvince?: string;
+    brand: string;
+    model: string;
+    colour: string;
+  } | null;
   sharePlateId: string | null;
+  sharePlateProvince?: string;
 }
 
 /**
@@ -121,10 +134,14 @@ export async function registerAction(input: RegisterInput, locale: string): Prom
     institution: input.institution.trim(),
     ...(input.studentId.trim() ? { studentId: input.studentId.trim() } : {}),
     ...(input.sharePlateId
-      ? { sharePlateId: tidyPlate(input.sharePlateId) }
+      ? {
+          sharePlateId: tidyPlate(input.sharePlateId),
+          sharePlateProvince: province(input.sharePlateProvince),
+        }
       : {
           motorcycle: {
             plateId: tidyPlate(input.motorcycle?.plateId ?? ""),
+            plateProvince: province(input.motorcycle?.plateProvince),
             brand: (input.motorcycle?.brand ?? "").trim(),
             model: (input.motorcycle?.model ?? "").trim(),
             colour: (input.motorcycle?.colour ?? "").trim(),
@@ -180,12 +197,17 @@ export async function renewRegistrationQrAction(
 export async function addMotorcycleAction(input: {
   motorcycle: RegisterInput["motorcycle"];
   sharePlateId: string | null;
+  sharePlateProvince?: string;
 }): Promise<Result<RegistrationWithQr>> {
   const body = input.sharePlateId
-    ? { sharePlateId: tidyPlate(input.sharePlateId) }
+    ? {
+        sharePlateId: tidyPlate(input.sharePlateId),
+        sharePlateProvince: province(input.sharePlateProvince),
+      }
     : {
         motorcycle: {
           plateId: tidyPlate(input.motorcycle?.plateId ?? ""),
+          plateProvince: province(input.motorcycle?.plateProvince),
           brand: (input.motorcycle?.brand ?? "").trim(),
           model: (input.motorcycle?.model ?? "").trim(),
           colour: (input.motorcycle?.colour ?? "").trim(),
@@ -276,13 +298,14 @@ export async function memberSessionStatusAction(
 export async function guestEntryAction(
   siteCode: string,
   plate: string,
+  plateProvince: string = DEFAULT_PROVINCE,
 ): Promise<Result<{ sessionId: string }>> {
   const plateId = tidyPlate(plate);
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(siteCode) || plateId.length < 2) {
     return refuse("VALIDATION_FAILED");
   }
   const result = await call<CreateGuestEntryResponse>("/guest/entries", {
-    body: { siteCode, plateId },
+    body: { siteCode, plateId, plateProvince: province(plateProvince) },
   });
   if (!result.ok) return result;
   const jar = await cookies();
@@ -318,6 +341,7 @@ export async function guestRecoverAction(
   siteCode: string,
   plate: string,
   recoveryCode: string,
+  plateProvince: string = DEFAULT_PROVINCE,
 ): Promise<Result<GuestSession>> {
   const plateId = tidyPlate(plate);
   const code = tidyRecoveryCode(recoveryCode);
@@ -329,7 +353,7 @@ export async function guestRecoverAction(
     return refuse("GUEST_CREDENTIAL_INVALID");
   }
   const result = await call<RecoverGuestResponse>("/guest/recover", {
-    body: { siteCode, plateId, recoveryCode: code },
+    body: { siteCode, plateId, plateProvince: province(plateProvince), recoveryCode: code },
   });
   if (!result.ok) return result;
   const jar = await cookies();
@@ -393,25 +417,30 @@ export async function forgetGuestAction(form: FormData): Promise<void> {
 // ---------------------------------------------------------------------------
 
 /** The site and plate as the API wants them, or `null` when they cannot be right. */
-function plateLookup(siteCode: string, plate: string) {
+function plateLookup(siteCode: string, plate: string, plateProvince: string) {
   const plateId = tidyPlate(plate);
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(siteCode) || plateId.length < 2) return null;
-  return { siteCode, plateId };
+  return { siteCode, plateId, plateProvince: province(plateProvince) };
 }
 
 /** `POST /pay-by-plate/lookup` — the motorcycle parked here with this plate. */
 export async function plateLookupAction(
   siteCode: string,
   plate: string,
+  plateProvince: string = DEFAULT_PROVINCE,
 ): Promise<Result<PlateParking>> {
-  const body = plateLookup(siteCode, plate);
+  const body = plateLookup(siteCode, plate, plateProvince);
   if (!body) return refuse("PARK_SESSION_NOT_FOUND");
   return call<PlateParking>("/pay-by-plate/lookup", { body });
 }
 
 /** `POST /pay-by-plate/pay` — a KHQR for the fee of the motorcycle with this plate. */
-export async function platePayAction(siteCode: string, plate: string): Promise<Result<KhqrIntent>> {
-  const body = plateLookup(siteCode, plate);
+export async function platePayAction(
+  siteCode: string,
+  plate: string,
+  plateProvince: string = DEFAULT_PROVINCE,
+): Promise<Result<KhqrIntent>> {
+  const body = plateLookup(siteCode, plate, plateProvince);
   if (!body) return refuse("PARK_SESSION_NOT_FOUND");
   return call<KhqrIntent>("/pay-by-plate/pay", { body });
 }
@@ -421,8 +450,9 @@ export async function platePaymentStatusAction(
   siteCode: string,
   plate: string,
   paymentId: string,
+  plateProvince: string = DEFAULT_PROVINCE,
 ): Promise<Result<PaymentStatusResponse>> {
-  const body = plateLookup(siteCode, plate);
+  const body = plateLookup(siteCode, plate, plateProvince);
   if (!body || !isUuid(paymentId)) return refuse("PAYMENT_NOT_FOUND");
   return call<PaymentStatusResponse>("/pay-by-plate/status", { body: { ...body, paymentId } });
 }

@@ -144,6 +144,7 @@ export default async function MemberHomePage({ params }: { params: Promise<{ loc
               compact
               photoRegistrationId={registration.motorcycle.hasPhoto ? registration.id : null}
               plate={registration.motorcycle.plateIdOriginal}
+              plateProvince={registration.motorcycle.plateProvince}
               model={`${registration.motorcycle.brand} ${registration.motorcycle.model}`}
               colour={registration.motorcycle.colour}
               status={{

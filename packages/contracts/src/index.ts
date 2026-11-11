@@ -29,6 +29,15 @@ export type {
 
 // --- plates -----------------------------------------------------------------
 export { InvalidPlateError, isSamePlate, normalizePlate, normalizePlateOrNull } from "./plate.js";
+export {
+  DEFAULT_PROVINCE,
+  formatPlateNumber,
+  OptionalProvinceSchema,
+  PROVINCES,
+  provinceName,
+  ProvinceSchema,
+} from "./province.js";
+export type { ProvinceCode } from "./province.js";
 
 // --- schemas ----------------------------------------------------------------
 export * from "./schemas/common.js";

@@ -4,7 +4,9 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { GuestCheckInWatcher, GuestRenewButton } from "@/components/rider/guest-forms";
 import { RiderIcon } from "@/components/rider/icon";
 import { LiveDuration } from "@/components/rider/live-duration";
+import { LicencePlate } from "@/components/licence-plate";
 import { QrCode } from "@/components/rider/qr-code";
+import { SaveQrButton } from "@/components/rider/save-qr-button";
 import { RiderProblem, RiderShell } from "@/components/rider/shell";
 import {
   Badge,
@@ -94,10 +96,18 @@ export default async function GuestParkingPage({
             <Logo />
             {qr && <QrCode value={qr.token} faded={expired} label={t("qrLabel")} />}
             <div className="qr-person">
-              {session.plateIdOriginal}
+              <LicencePlate number={session.plateIdOriginal} province={session.plateProvince} />
               <span>{session.siteName}</span>
             </div>
           </div>
+          {qr && !expired && (
+            <SaveQrButton
+              value={qr.token}
+              title={session.plateIdOriginal}
+              subtitle={session.siteName}
+              fileName={`chlatpark-guest-${session.plateIdOriginal}`}
+            />
+          )}
           {expired ? (
             <GuestRenewButton />
           ) : (
@@ -179,7 +189,11 @@ export default async function GuestParkingPage({
           </span>
           <span>
             <small>{t("plate")}</small>
-            <strong>{session.plateIdOriginal}</strong>
+            <LicencePlate
+              number={session.plateIdOriginal}
+              province={session.plateProvince}
+              size="sm"
+            />
           </span>
           <Badge tone={paid ? "green" : "amber"}>{paid ? t("paid") : t("unpaid")}</Badge>
         </div>

@@ -23,6 +23,7 @@ import {
   toMotorcycle,
 } from "../members/member.mapper.js";
 import { PhotoStorageService } from "../members/photo-storage.service.js";
+import { SmartPassService } from "../members/smartpass.service.js";
 
 /** The columns a registration request needs: the authorization, the member, the motorcycle. */
 const REQUEST_SELECT = {
@@ -62,6 +63,7 @@ export class RegistrationsService {
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
     private readonly photos: PhotoStorageService,
+    private readonly smartPasses: SmartPassService,
   ) {}
 
   /**
@@ -129,6 +131,22 @@ export class RegistrationsService {
    *         one in the app).
    */
   async scan(qrToken: string): Promise<RegistrationRequest> {
+    // One QR from the first day: a member's SmartPass opens the same review.
+    const pass = this.smartPasses.verify(qrToken);
+    if (pass) {
+      const row = await this.prisma.motorcycleRider.findUnique({
+        where: { id: pass.registrationId },
+        select: { ...REQUEST_SELECT, smartPassVersion: true },
+      });
+      if (!row || row.status !== "PENDING") {
+        throw new ApiException("SCAN_QR_INVALID");
+      }
+      if (row.smartPassVersion !== pass.version) {
+        throw new ApiException("SCAN_QR_EXPIRED");
+      }
+      return toRegistrationRequest(row);
+    }
+
     const row = await this.prisma.motorcycleRider.findUnique({
       where: { registrationTokenHash: hashOpaqueToken(qrToken) },
       select: { ...REQUEST_SELECT, registrationExpiresAt: true },

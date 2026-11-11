@@ -5,6 +5,7 @@ export interface SessionRow {
   id: string;
   siteId: string;
   plateIdOriginal: string;
+  plateProvince: string;
   plateIdNormalized: string;
   entryMethod: ParkingSession["entryMethod"];
   status: ParkingSession["status"];
@@ -24,6 +25,7 @@ export const SESSION_SELECT = {
   id: true,
   siteId: true,
   plateIdOriginal: true,
+  plateProvince: true,
   plateIdNormalized: true,
   entryMethod: true,
   status: true,
@@ -59,6 +61,7 @@ export function toParkingSession(
     id: row.id,
     siteId: row.siteId,
     plateIdOriginal: row.plateIdOriginal,
+    plateProvince: row.plateProvince,
     plateIdNormalized: row.plateIdNormalized,
     entryMethod: row.entryMethod,
     status: row.status,

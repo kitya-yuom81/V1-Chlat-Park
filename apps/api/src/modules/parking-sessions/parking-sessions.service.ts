@@ -65,7 +65,7 @@ export class ParkingSessionsService {
    * the times — is decided here, never by the client (SESSION-003).
    */
   async create(actor: ActorContext, body: CreateSessionRequest): Promise<CreatedSession> {
-    const plate = this.plates.identify(body.plateId);
+    const plate = this.plates.identify(body.plateId, body.plateProvince);
 
     return this.prisma.$transaction(async (tx) => {
       const site = await tx.parkingSite.findUnique({
@@ -89,7 +89,7 @@ export class ParkingSessionsService {
 
       // PARK-008: one open session per plate per site (the default policy).
       if (settings.maxActiveSessionsPerPlate === 1) {
-        await this.assertNoOpenSession(tx, site.id, plate.normalized);
+        await this.assertNoOpenSession(tx, site.id, plate.normalized, plate.province);
       }
 
       // SESSION-013: the price version in force now is frozen on the session.
@@ -111,6 +111,7 @@ export class ParkingSessionsService {
         data: {
           siteId: site.id,
           plateIdOriginal: plate.original,
+          plateProvince: plate.province,
           plateIdNormalized: plate.normalized,
           plateDigest: plate.digest,
           status: "PENDING_CLAIM",
@@ -173,12 +174,14 @@ export class ParkingSessionsService {
     tx: Prisma.TransactionClient,
     siteId: string,
     plateNormalized: string,
+    plateProvince: string,
   ): Promise<void> {
-    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`${siteId}:${plateNormalized}`}, 0))`;
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`${siteId}:${plateProvince}:${plateNormalized}`}, 0))`;
 
     const open = await tx.parkingSession.findFirst({
       where: {
         siteId,
+        plateProvince,
         plateIdNormalized: plateNormalized,
         status: { in: [...OPEN_SESSION_STATUSES] },
       },

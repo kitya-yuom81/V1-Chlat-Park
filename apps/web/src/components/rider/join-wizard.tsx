@@ -6,7 +6,9 @@ import { useState, useTransition } from "react";
 import { registerAction } from "@/lib/rider/actions";
 import { riderErrorKey, tidyPlate, toE164 } from "@/lib/rider/codes";
 
+import { LicencePlate } from "../licence-plate";
 import { RiderIcon } from "./icon";
+import { ProvinceSelect } from "./province-select";
 import { Button, NoticeCard } from "./ui";
 
 type Step = "choose" | "phone" | "details" | "motorcycle";
@@ -39,6 +41,7 @@ export function JoinWizard({
   const [studentId, setStudentId] = useState("");
   const [shared, setShared] = useState(false);
   const [plate, setPlate] = useState("");
+  const [province, setProvince] = useState("PP");
   const [brand, setBrand] = useState("");
   const [model, setModel] = useState("");
   const [colour, setColour] = useState("");
@@ -62,8 +65,11 @@ export function JoinWizard({
           fullName,
           institution,
           studentId,
-          motorcycle: shared ? null : { plateId: plate, brand, model, colour },
+          motorcycle: shared
+            ? null
+            : { plateId: plate, plateProvince: province, brand, model, colour },
           sharePlateId: shared ? plate : null,
+          sharePlateProvince: province,
         },
         locale,
       );
@@ -289,6 +295,10 @@ export function JoinWizard({
               />
             </span>
           </label>
+          <ProvinceSelect value={province} onChange={setProvince} locale={locale} />
+          <div className="plate-center" aria-hidden="true">
+            <LicencePlate number={tidyPlate(plate) || "1AB2345"} province={province} />
+          </div>
           {shared ? (
             <span className="helper">{t("sharedHelp")}</span>
           ) : (

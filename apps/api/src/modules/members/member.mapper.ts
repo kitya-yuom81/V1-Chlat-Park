@@ -40,6 +40,7 @@ export interface MemberRow {
 export const MOTORCYCLE_SELECT = {
   id: true,
   plateIdOriginal: true,
+  plateProvince: true,
   brand: true,
   model: true,
   colour: true,
@@ -49,6 +50,7 @@ export const MOTORCYCLE_SELECT = {
 export interface MotorcycleRow {
   id: string;
   plateIdOriginal: string;
+  plateProvince: string;
   brand: string;
   model: string;
   colour: string;
@@ -102,6 +104,7 @@ export function toMotorcycle(row: MotorcycleRow): Motorcycle {
   return {
     id: row.id,
     plateIdOriginal: row.plateIdOriginal,
+    plateProvince: row.plateProvince,
     brand: row.brand,
     model: row.model,
     colour: row.colour,

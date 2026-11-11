@@ -217,7 +217,9 @@
       "confirmReject": "Confirm rejection",
       "rejectedTitle": "Registration Rejected",
       "rejectedReason": "REJECTION REASON",
-      "loadFailed": "Could not load this request"
+      "loadFailed": "Could not load this request",
+      "enteredAfterApprove": "Checked in too: the motorcycle is now parked.",
+      "enterAfterApproveFailed": "Approved. Scan the SmartPass again to check the motorcycle in."
     },
     "scan": {
       "title": "QR Scanner",
@@ -662,7 +664,8 @@
       "motorcyclePhotoHint": "The whole motorcycle with its plate",
       "photosNeeded": "The guard can approve you only after both photos are added.",
       "viewQr": "View registration QR",
-      "photosRequired": "Add your photo and your motorcycle's photo to get your registration QR. The guard checks them against you and your motorcycle."
+      "photosRequired": "Add your photo and your motorcycle's photo to get your SmartPass. The guard checks them against you and your motorcycle.",
+      "photosWait": "Add both photos, then tap Continue."
     },
     "photo": {
       "upload": "Upload",
@@ -709,13 +712,13 @@
       "readyCta": "Open SmartPass",
       "pendingLabel": "Pending verification",
       "pendingTitle": "Verification is in progress",
-      "pendingBody": "Show your registration QR to a guard with your motorcycle.",
-      "pendingCta": "View registration QR",
+      "pendingBody": "Show your SmartPass to a guard with your motorcycle. The guard checks it the first time.",
+      "pendingCta": "Show my SmartPass",
       "rejectedLabel": "Not approved",
       "rejectedTitle": "Your registration was not approved",
       "rejectedBody": "Ask the guard what to correct.",
       "rejectedCta": "See my details",
-      "pendingNotice": "Your motorcycle is waiting for a guard. Show your registration QR at the gate.",
+      "pendingNotice": "Your motorcycle is waiting for a guard. Show your SmartPass at the gate.",
       "quickActions": "Quick actions",
       "quickPass": "SmartPass",
       "quickPassNote": "Show at entry",
@@ -748,8 +751,8 @@
       "verified": "Verified rider",
       "sameUntilChange": "Same QR until you change it",
       "qrLabel": "SmartPass for {plate}",
-      "entryOnly": "For entry only",
-      "entryOnlyBody": "A guard scans it and looks at your motorcycle. Your parking starts by itself.",
+      "entryOnly": "For entry and exit",
+      "entryOnlyBody": "A guard scans it when you come in and again when you leave. Pay before you leave.",
       "change": "Change QR",
       "changeTitle": "Change your SmartPass?",
       "changeBody": "Do this if someone else may have a photo of your QR. The old QR stops working at once.",
@@ -757,12 +760,16 @@
       "changeConfirm": "Change QR",
       "changing": "Changing…",
       "changed": "Your new SmartPass is ready. The old one no longer works.",
-      "locked": "Your SmartPass unlocks after a guard checks your motorcycle.",
+      "locked": "Add your photos to get your SmartPass.",
       "loadFailed": "Could not load your SmartPass. Try again.",
-      "showRegistration": "Show my registration QR"
+      "showRegistration": "Add my photos",
+      "waitingGuard": "Waiting for the guard",
+      "waitingGuardNote": "This is your QR from today on",
+      "firstScanTitle": "Show it at the gate",
+      "firstScanBody": "The first time, the guard checks you and your motorcycle against your photos. After that, the same QR works for entry and exit."
     },
     "registration": {
-      "title": "Registration QR",
+      "title": "My registration",
       "pending": "Pending guard verification",
       "singleUse": "One-time code",
       "expired": "QR expired",
@@ -881,7 +888,7 @@
       "doneTitle": "Parking completed",
       "ready": "Ready for check-in",
       "qrExpired": "QR expired",
-      "singleUse": "One-time · entry only",
+      "singleUse": "One QR · entry and exit",
       "qrLabel": "Guest entry QR",
       "showGuard": "Show this QR to the guard",
       "showGuardBody": "The guard checks your plate and lets you in. This page updates by itself.",
@@ -939,6 +946,16 @@
       "paidTitle": "Already paid",
       "paidBody": "Nothing to pay. Show your QR to the guard at the exit.",
       "noSite": "Scan the \"Pay here\" poster at the parking to pay."
+    },
+    "qrSave": {
+      "save": "Save QR",
+      "saving": "Saving…",
+      "saved": "Saved. Show it to the guard at entry and exit.",
+      "failed": "Couldn't save. Take a screenshot instead.",
+      "warning": "Don't share this QR with people you don't trust."
+    },
+    "plate": {
+      "province": "Province on the plate"
     }
   }
 }

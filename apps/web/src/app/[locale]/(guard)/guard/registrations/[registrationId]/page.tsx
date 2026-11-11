@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { GuardAccessProblem } from "@/components/guard/access";
+import { LicencePlate } from "@/components/licence-plate";
 import { Icon } from "@/components/guard/icon";
 import { AppHeader, ButtonLink, GuardNotice, StatusPill } from "@/components/guard/ui";
 import { formatDayTime } from "@/lib/guard/format";
@@ -172,7 +173,11 @@ export default async function RegistrationVerificationPage({
             )}
             <div className="motorcycle-primary-details">
               <span className="large-plate-label">{t("plate")}</span>
-              <strong className="large-registration-plate">{motorcycle.plateIdOriginal}</strong>
+              <LicencePlate
+                number={motorcycle.plateIdOriginal}
+                province={motorcycle.plateProvince}
+                size="lg"
+              />
               <div className="motorcycle-model-row">
                 <span>
                   <small>{t("brand")}</small>

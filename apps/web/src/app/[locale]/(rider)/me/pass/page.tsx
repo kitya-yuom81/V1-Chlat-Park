@@ -22,11 +22,22 @@ export default async function SmartPassPage({ params }: { params: Promise<{ loca
     "/members/me/smartpass",
   );
   const pending = access.me.registrations.find((r) => r.status === "PENDING");
+  // A motorcycle waiting for the guard shows its SmartPass once both photos
+  // are in: the guard's first scan compares them.
+  const photosDone = (id: string) => {
+    const r = access.me.registrations.find((item) => item.id === id);
+    return (
+      access.me.member.hasPhoto && (!r || r.role !== "PRIMARY" || r.motorcycle.hasPhoto === true)
+    );
+  };
+  const shown = passes.ok
+    ? passes.data.data.filter((p) => p.approved || photosDone(p.registrationId))
+    : [];
 
   return (
     <RiderShell locale={locale} title={t("title")} backHref={`/${locale}/me`} nav="pass">
-      {passes.ok && passes.data.data.length > 0 ? (
-        <SmartPassView passes={passes.data.data} name={access.me.member.fullName} />
+      {shown.length > 0 ? (
+        <SmartPassView passes={shown} name={access.me.member.fullName} />
       ) : (
         <div className="content nav-content">
           <NoticeCard tone="amber" icon="lock">

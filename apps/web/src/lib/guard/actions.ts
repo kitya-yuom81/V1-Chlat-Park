@@ -125,15 +125,19 @@ export async function approveExitAction(
 // Registrations and new phones
 // ---------------------------------------------------------------------------
 
-/** `POST /registrations/scan` — a member's registration QR. */
+/**
+ * `POST /registrations/scan` — a member's registration QR, or their SmartPass
+ * before a guard approved it (one QR from the first day).
+ */
 export async function scanRegistrationAction(
   siteId: string,
   qrToken: string,
 ): Promise<GuardActionResult<RegistrationRequest>> {
   const token = qrToken.trim();
-  // A SmartPass or an exit pass scanned in the wrong mode is not a
-  // registration QR: say so here instead of sending it on.
-  if (!isUuid(siteId) || !isOpaqueToken(token)) return refuse("SCAN_QR_INVALID");
+  // Anything else (an exit pass, a guest QR) is not a registration: say so
+  // here instead of sending it on.
+  const smartPass = /^SP1\.[0-9a-f-]{36}\.\d{1,9}\.[A-Za-z0-9_-]{32}$/.test(token);
+  if (!isUuid(siteId) || !(isOpaqueToken(token) || smartPass)) return refuse("SCAN_QR_INVALID");
   return call<RegistrationRequest>("/registrations/scan", { body: { siteId, qrToken: token } });
 }
 

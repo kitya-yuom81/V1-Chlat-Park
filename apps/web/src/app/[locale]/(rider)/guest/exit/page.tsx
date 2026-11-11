@@ -34,6 +34,7 @@ export default async function GuestExitPage({ params }: { params: Promise<{ loca
         paid={paid}
         name={t("guestName")}
         plate={result.data.plateIdOriginal}
+        plateProvince={result.data.plateProvince}
         payHref={`/${locale}/guest/pay`}
         doneHref={`/${locale}/guest`}
         recoverHref={`/${locale}/guest/recover${site ? `?site=${site}` : ""}`}

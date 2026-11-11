@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { LicencePlate } from "../licence-plate";
 import { RiderIcon, type RiderIconName } from "./icon";
 import { OwnPhoto } from "./own-photo";
 
@@ -170,6 +171,7 @@ export function SiteHeader({
 
 export function MotorcycleCard({
   plate,
+  plateProvince,
   model,
   colour,
   status,
@@ -177,6 +179,8 @@ export function MotorcycleCard({
   photoRegistrationId,
 }: {
   plate: string;
+  /** The plate's province code; shown on the drawn plate. */
+  plateProvince?: string | null;
   model: string;
   colour: string;
   status: { label: string; tone: "green" | "amber" | "red" | "slate" };
@@ -205,7 +209,7 @@ export function MotorcycleCard({
           <span className="eyebrow">{model.toUpperCase()}</span>
           <Badge tone={status.tone}>{status.label}</Badge>
         </div>
-        <div className="plate">{plate}</div>
+        <LicencePlate number={plate} province={plateProvince} size="sm" />
         <span className="muted">{colour}</span>
       </div>
     </div>

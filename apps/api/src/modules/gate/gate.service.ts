@@ -91,6 +91,7 @@ export class GateService {
 
     const activitySelect = {
       plateIdOriginal: true,
+      plateProvince: true,
       entryMethod: true,
       entryAt: true,
       exitAt: true,
@@ -136,6 +137,7 @@ export class GateService {
       kind,
       at,
       plateIdOriginal: row.plateIdOriginal,
+      plateProvince: row.plateProvince,
       entryMethod: row.entryMethod,
       riderName: row.rider?.riderProfile?.fullName ?? null,
     });
@@ -175,6 +177,7 @@ export class GateService {
         select: {
           id: true,
           plateIdOriginal: true,
+          plateProvince: true,
           entryMethod: true,
           createdAt: true,
           entryClaims: {
@@ -189,6 +192,7 @@ export class GateService {
         data: rows.map((row) => ({
           sessionId: row.id,
           plateIdOriginal: row.plateIdOriginal,
+          plateProvince: row.plateProvince,
           kind: kindOf(row.entryMethod),
           at: row.createdAt,
           paid: false,
@@ -204,6 +208,7 @@ export class GateService {
       select: {
         id: true,
         plateIdOriginal: true,
+        plateProvince: true,
         entryMethod: true,
         entryAt: true,
         createdAt: true,
@@ -219,6 +224,7 @@ export class GateService {
       data: rows.map((row) => ({
         sessionId: row.id,
         plateIdOriginal: row.plateIdOriginal,
+        plateProvince: row.plateProvince,
         kind: kindOf(row.entryMethod),
         at: row.entryAt ?? row.createdAt,
         paid: row.payments.length > 0,
@@ -329,7 +335,7 @@ export class GateService {
       // tap) must not open two sessions. The first lock is the one the guard's
       // typed entry takes (Day 6) for this site + plate; the second covers the
       // same motorcycle at another site.
-      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`${site.id}:${motorcycle.plateIdNormalized}`}, 0))`;
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`${site.id}:${motorcycle.plateProvince}:${motorcycle.plateIdNormalized}`}, 0))`;
       await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`motorcycle:${motorcycle.id}`}, 0))`;
 
       // A motorcycle is in one place at a time: an open session anywhere
@@ -339,7 +345,11 @@ export class GateService {
           status: { in: [...OPEN_SESSION_STATUSES] },
           OR: [
             { motorcycleId: motorcycle.id },
-            { siteId: site.id, plateIdNormalized: motorcycle.plateIdNormalized },
+            {
+              siteId: site.id,
+              plateProvince: motorcycle.plateProvince,
+              plateIdNormalized: motorcycle.plateIdNormalized,
+            },
           ],
         },
         select: { id: true, siteId: true },
@@ -371,6 +381,7 @@ export class GateService {
         data: {
           siteId: site.id,
           plateIdOriginal: motorcycle.plateIdOriginal,
+          plateProvince: motorcycle.plateProvince,
           plateIdNormalized: motorcycle.plateIdNormalized,
           plateDigest: motorcycle.plateDigest,
           riderUserId: authorization.riderUserId,

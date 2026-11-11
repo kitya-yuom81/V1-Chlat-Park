@@ -432,6 +432,7 @@ export interface paths {
                                 /** Format: uuid */
                                 siteId: string;
                                 plateIdOriginal: string;
+                                plateProvince: string;
                                 plateIdNormalized: string;
                                 /** @enum {string} */
                                 entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
@@ -496,6 +497,11 @@ export interface paths {
                         /** Format: uuid */
                         siteId: string;
                         plateId: string;
+                        /**
+                         * @default PP
+                         * @enum {string}
+                         */
+                        plateProvince?: "PP" | "BMC" | "BTB" | "KCM" | "KCN" | "KSP" | "KTM" | "KPT" | "KDL" | "KEP" | "KKG" | "KRT" | "MDK" | "OMC" | "PLN" | "SHV" | "PVH" | "PVG" | "PST" | "RTK" | "SRP" | "STG" | "SVR" | "TKO" | "TBK";
                         note?: string;
                     };
                 };
@@ -514,6 +520,7 @@ export interface paths {
                                 /** Format: uuid */
                                 siteId: string;
                                 plateIdOriginal: string;
+                                plateProvince: string;
                                 plateIdNormalized: string;
                                 /** @enum {string} */
                                 entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
@@ -629,6 +636,7 @@ export interface paths {
                             /** Format: uuid */
                             siteId: string;
                             plateIdOriginal: string;
+                            plateProvince: string;
                             plateIdNormalized: string;
                             /** @enum {string} */
                             entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
@@ -737,6 +745,7 @@ export interface paths {
                             /** Format: uuid */
                             siteId: string;
                             plateIdOriginal: string;
+                            plateProvince: string;
                             plateIdNormalized: string;
                             /** @enum {string} */
                             entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
@@ -860,6 +869,7 @@ export interface paths {
                             /** Format: uuid */
                             siteId: string;
                             plateIdOriginal: string;
+                            plateProvince: string;
                             plateIdNormalized: string;
                             /** @enum {string} */
                             entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
@@ -1075,11 +1085,21 @@ export interface paths {
                         studentId?: string;
                         motorcycle?: {
                             plateId: string;
+                            /**
+                             * @default PP
+                             * @enum {string}
+                             */
+                            plateProvince?: "PP" | "BMC" | "BTB" | "KCM" | "KCN" | "KSP" | "KTM" | "KPT" | "KDL" | "KEP" | "KKG" | "KRT" | "MDK" | "OMC" | "PLN" | "SHV" | "PVH" | "PVG" | "PST" | "RTK" | "SRP" | "STG" | "SVR" | "TKO" | "TBK";
                             brand: string;
                             model: string;
                             colour: string;
                         };
                         sharePlateId?: string;
+                        /**
+                         * @default PP
+                         * @enum {string}
+                         */
+                        sharePlateProvince?: "PP" | "BMC" | "BTB" | "KCM" | "KCN" | "KSP" | "KTM" | "KPT" | "KDL" | "KEP" | "KKG" | "KRT" | "MDK" | "OMC" | "PLN" | "SHV" | "PVH" | "PVG" | "PST" | "RTK" | "SRP" | "STG" | "SVR" | "TKO" | "TBK";
                     };
                 };
             };
@@ -1129,6 +1149,7 @@ export interface paths {
                                     /** Format: uuid */
                                     id: string;
                                     plateIdOriginal: string;
+                                    plateProvince: string;
                                     brand: string;
                                     model: string;
                                     colour: string;
@@ -1439,6 +1460,7 @@ export interface paths {
                                     /** Format: uuid */
                                     id: string;
                                     plateIdOriginal: string;
+                                    plateProvince: string;
                                     brand: string;
                                     model: string;
                                     colour: string;
@@ -1455,6 +1477,7 @@ export interface paths {
                                 /** Format: uuid */
                                 siteId: string;
                                 plateIdOriginal: string;
+                                plateProvince: string;
                                 plateIdNormalized: string;
                                 /** @enum {string} */
                                 entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
@@ -1756,11 +1779,21 @@ export interface paths {
                     "application/json": {
                         motorcycle?: {
                             plateId: string;
+                            /**
+                             * @default PP
+                             * @enum {string}
+                             */
+                            plateProvince?: "PP" | "BMC" | "BTB" | "KCM" | "KCN" | "KSP" | "KTM" | "KPT" | "KDL" | "KEP" | "KKG" | "KRT" | "MDK" | "OMC" | "PLN" | "SHV" | "PVH" | "PVG" | "PST" | "RTK" | "SRP" | "STG" | "SVR" | "TKO" | "TBK";
                             brand: string;
                             model: string;
                             colour: string;
                         };
                         sharePlateId?: string;
+                        /**
+                         * @default PP
+                         * @enum {string}
+                         */
+                        sharePlateProvince?: "PP" | "BMC" | "BTB" | "KCM" | "KCN" | "KSP" | "KTM" | "KPT" | "KDL" | "KEP" | "KKG" | "KRT" | "MDK" | "OMC" | "PLN" | "SHV" | "PVH" | "PVG" | "PST" | "RTK" | "SRP" | "STG" | "SVR" | "TKO" | "TBK";
                     };
                 };
             };
@@ -1783,6 +1816,7 @@ export interface paths {
                                     /** Format: uuid */
                                     id: string;
                                     plateIdOriginal: string;
+                                    plateProvince: string;
                                     brand: string;
                                     model: string;
                                     colour: string;
@@ -1940,6 +1974,7 @@ export interface paths {
                                 /** Format: uuid */
                                 id: string;
                                 plateIdOriginal: string;
+                                plateProvince: string;
                                 brand: string;
                                 model: string;
                                 colour: string;
@@ -2071,6 +2106,7 @@ export interface paths {
                                     /** Format: uuid */
                                     id: string;
                                     plateIdOriginal: string;
+                                    plateProvince: string;
                                     brand: string;
                                     model: string;
                                     colour: string;
@@ -2165,6 +2201,7 @@ export interface paths {
                                     /** Format: uuid */
                                     id: string;
                                     plateIdOriginal: string;
+                                    plateProvince: string;
                                     brand: string;
                                     model: string;
                                     colour: string;
@@ -2173,6 +2210,7 @@ export interface paths {
                                 qrPayload: string;
                                 /** Format: date-time */
                                 issuedAt: string;
+                                approved: boolean;
                             }[];
                         };
                     };
@@ -2241,6 +2279,7 @@ export interface paths {
                                 /** Format: uuid */
                                 id: string;
                                 plateIdOriginal: string;
+                                plateProvince: string;
                                 brand: string;
                                 model: string;
                                 colour: string;
@@ -2249,6 +2288,7 @@ export interface paths {
                             qrPayload: string;
                             /** Format: date-time */
                             issuedAt: string;
+                            approved: boolean;
                         };
                     };
                 };
@@ -2327,6 +2367,7 @@ export interface paths {
                                 /** Format: uuid */
                                 siteId: string;
                                 plateIdOriginal: string;
+                                plateProvince: string;
                                 plateIdNormalized: string;
                                 /** @enum {string} */
                                 entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
@@ -2412,6 +2453,7 @@ export interface paths {
                             /** Format: uuid */
                             siteId: string;
                             plateIdOriginal: string;
+                            plateProvince: string;
                             plateIdNormalized: string;
                             /** @enum {string} */
                             entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
@@ -2845,6 +2887,7 @@ export interface paths {
                                     /** Format: uuid */
                                     id: string;
                                     plateIdOriginal: string;
+                                    plateProvince: string;
                                     brand: string;
                                     model: string;
                                     colour: string;
@@ -2946,6 +2989,7 @@ export interface paths {
                                 /** Format: uuid */
                                 id: string;
                                 plateIdOriginal: string;
+                                plateProvince: string;
                                 brand: string;
                                 model: string;
                                 colour: string;
@@ -3065,6 +3109,7 @@ export interface paths {
                                 /** Format: uuid */
                                 id: string;
                                 plateIdOriginal: string;
+                                plateProvince: string;
                                 brand: string;
                                 model: string;
                                 colour: string;
@@ -3264,6 +3309,7 @@ export interface paths {
                                 /** Format: uuid */
                                 id: string;
                                 plateIdOriginal: string;
+                                plateProvince: string;
                                 brand: string;
                                 model: string;
                                 colour: string;
@@ -3411,6 +3457,7 @@ export interface paths {
                                 /** Format: uuid */
                                 id: string;
                                 plateIdOriginal: string;
+                                plateProvince: string;
                                 brand: string;
                                 model: string;
                                 colour: string;
@@ -3553,6 +3600,7 @@ export interface paths {
                                 /** Format: uuid */
                                 id: string;
                                 plateIdOriginal: string;
+                                plateProvince: string;
                                 brand: string;
                                 model: string;
                                 colour: string;
@@ -3766,6 +3814,7 @@ export interface paths {
                                 /** Format: uuid */
                                 siteId: string;
                                 plateIdOriginal: string;
+                                plateProvince: string;
                                 plateIdNormalized: string;
                                 /** @enum {string} */
                                 entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
@@ -3797,6 +3846,7 @@ export interface paths {
                                 /** Format: uuid */
                                 id: string;
                                 plateIdOriginal: string;
+                                plateProvince: string;
                                 brand: string;
                                 model: string;
                                 colour: string;
@@ -3811,6 +3861,7 @@ export interface paths {
                                 /** Format: uuid */
                                 siteId: string;
                                 plateIdOriginal: string;
+                                plateProvince: string;
                                 plateIdNormalized: string;
                                 /** @enum {string} */
                                 entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
@@ -3960,6 +4011,7 @@ export interface paths {
                             /** Format: uuid */
                             siteId: string;
                             plateIdOriginal: string;
+                            plateProvince: string;
                             plateIdNormalized: string;
                             /** @enum {string} */
                             entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
@@ -4084,6 +4136,7 @@ export interface paths {
                                 /** Format: uuid */
                                 siteId: string;
                                 plateIdOriginal: string;
+                                plateProvince: string;
                                 plateIdNormalized: string;
                                 /** @enum {string} */
                                 entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
@@ -4115,6 +4168,7 @@ export interface paths {
                                 /** Format: uuid */
                                 id: string;
                                 plateIdOriginal: string;
+                                plateProvince: string;
                                 brand: string;
                                 model: string;
                                 colour: string;
@@ -4252,6 +4306,7 @@ export interface paths {
                             /** Format: uuid */
                             siteId: string;
                             plateIdOriginal: string;
+                            plateProvince: string;
                             plateIdNormalized: string;
                             /** @enum {string} */
                             entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
@@ -4376,6 +4431,7 @@ export interface paths {
                                 /** Format: date-time */
                                 at: string;
                                 plateIdOriginal: string;
+                                plateProvince: string;
                                 /** @enum {string} */
                                 entryMethod: "SMARTPASS" | "GUEST_QR" | "GUARD_MANUAL";
                                 riderName: string | null;
@@ -4463,6 +4519,7 @@ export interface paths {
                                 /** Format: uuid */
                                 sessionId: string;
                                 plateIdOriginal: string;
+                                plateProvince: string;
                                 /** @enum {string} */
                                 kind: "MEMBER" | "GUEST" | "OTHER";
                                 /** Format: date-time */
@@ -4542,6 +4599,11 @@ export interface paths {
                     "application/json": {
                         siteCode: string;
                         plateId: string;
+                        /**
+                         * @default PP
+                         * @enum {string}
+                         */
+                        plateProvince?: "PP" | "BMC" | "BTB" | "KCM" | "KCN" | "KSP" | "KTM" | "KPT" | "KDL" | "KEP" | "KKG" | "KRT" | "MDK" | "OMC" | "PLN" | "SHV" | "PVH" | "PVG" | "PST" | "RTK" | "SRP" | "STG" | "SVR" | "TKO" | "TBK";
                     };
                 };
             };
@@ -4558,6 +4620,7 @@ export interface paths {
                                 sessionId: string;
                                 siteName: string;
                                 plateIdOriginal: string;
+                                plateProvince: string;
                                 /** @enum {string} */
                                 status: "PENDING_CLAIM" | "ACTIVE" | "EXIT_PENDING" | "COMPLETED" | "CANCELLED" | "MANUAL_REVIEW";
                                 entryAt: string | null;
@@ -4692,6 +4755,7 @@ export interface paths {
                             sessionId: string;
                             siteName: string;
                             plateIdOriginal: string;
+                            plateProvince: string;
                             /** @enum {string} */
                             status: "PENDING_CLAIM" | "ACTIVE" | "EXIT_PENDING" | "COMPLETED" | "CANCELLED" | "MANUAL_REVIEW";
                             entryAt: string | null;
@@ -4873,6 +4937,11 @@ export interface paths {
                     "application/json": {
                         siteCode: string;
                         plateId: string;
+                        /**
+                         * @default PP
+                         * @enum {string}
+                         */
+                        plateProvince?: "PP" | "BMC" | "BTB" | "KCM" | "KCN" | "KSP" | "KTM" | "KPT" | "KDL" | "KEP" | "KKG" | "KRT" | "MDK" | "OMC" | "PLN" | "SHV" | "PVH" | "PVG" | "PST" | "RTK" | "SRP" | "STG" | "SVR" | "TKO" | "TBK";
                         recoveryCode: string;
                     };
                 };
@@ -4890,6 +4959,7 @@ export interface paths {
                                 sessionId: string;
                                 siteName: string;
                                 plateIdOriginal: string;
+                                plateProvince: string;
                                 /** @enum {string} */
                                 status: "PENDING_CLAIM" | "ACTIVE" | "EXIT_PENDING" | "COMPLETED" | "CANCELLED" | "MANUAL_REVIEW";
                                 entryAt: string | null;
@@ -5593,6 +5663,11 @@ export interface paths {
                     "application/json": {
                         siteCode: string;
                         plateId: string;
+                        /**
+                         * @default PP
+                         * @enum {string}
+                         */
+                        plateProvince?: "PP" | "BMC" | "BTB" | "KCM" | "KCN" | "KSP" | "KTM" | "KPT" | "KDL" | "KEP" | "KKG" | "KRT" | "MDK" | "OMC" | "PLN" | "SHV" | "PVH" | "PVG" | "PST" | "RTK" | "SRP" | "STG" | "SVR" | "TKO" | "TBK";
                     };
                 };
             };
@@ -5606,6 +5681,7 @@ export interface paths {
                         "application/json": {
                             siteName: string;
                             plateIdOriginal: string;
+                            plateProvince: string;
                             entryAt: string | null;
                             durationMinutes: number;
                             fee: {
@@ -5700,6 +5776,11 @@ export interface paths {
                     "application/json": {
                         siteCode: string;
                         plateId: string;
+                        /**
+                         * @default PP
+                         * @enum {string}
+                         */
+                        plateProvince?: "PP" | "BMC" | "BTB" | "KCM" | "KCN" | "KSP" | "KTM" | "KPT" | "KDL" | "KEP" | "KKG" | "KRT" | "MDK" | "OMC" | "PLN" | "SHV" | "PVH" | "PVG" | "PST" | "RTK" | "SRP" | "STG" | "SVR" | "TKO" | "TBK";
                     };
                 };
             };
@@ -5820,6 +5901,11 @@ export interface paths {
                     "application/json": {
                         siteCode: string;
                         plateId: string;
+                        /**
+                         * @default PP
+                         * @enum {string}
+                         */
+                        plateProvince?: "PP" | "BMC" | "BTB" | "KCM" | "KCN" | "KSP" | "KTM" | "KPT" | "KDL" | "KEP" | "KKG" | "KRT" | "MDK" | "OMC" | "PLN" | "SHV" | "PVH" | "PVG" | "PST" | "RTK" | "SRP" | "STG" | "SVR" | "TKO" | "TBK";
                         /** Format: uuid */
                         paymentId: string;
                     };

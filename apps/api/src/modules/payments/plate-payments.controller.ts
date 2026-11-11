@@ -65,6 +65,7 @@ export class PlatePaymentsController {
     return {
       siteName: parked.site.name,
       plateIdOriginal: parked.plateIdOriginal,
+      plateProvince: parked.plateProvince,
       entryAt: parked.entryAt,
       durationMinutes: quote.durationMinutes,
       fee: { amountMinor: quote.amountMinor, currency: quote.currency },
@@ -98,16 +99,18 @@ export class PlatePaymentsController {
 
   /** The motorcycle with this plate parked at this site right now. */
   private async parked(input: PlatePaymentLookup) {
-    const plate = this.plates.identify(input.plateId);
+    const plate = this.plates.identify(input.plateId, input.plateProvince);
     const session = await this.prisma.parkingSession.findFirst({
       where: {
         site: { code: input.siteCode, status: "active" },
+        plateProvince: plate.province,
         plateIdNormalized: plate.normalized,
         status: { in: ["ACTIVE", "EXIT_PENDING"] },
       },
       select: {
         id: true,
         plateIdOriginal: true,
+        plateProvince: true,
         entryAt: true,
         site: { select: { name: true } },
       },

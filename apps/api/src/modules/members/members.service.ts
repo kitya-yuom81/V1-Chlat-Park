@@ -393,7 +393,7 @@ export class MembersService {
   private async createRegistration(
     tx: Tx,
     userId: string,
-    choice: { motorcycle?: MotorcycleInput; sharePlateId?: string },
+    choice: { motorcycle?: MotorcycleInput; sharePlateId?: string; sharePlateProvince?: string },
     qr: RegistrationQr,
   ) {
     const pending = {
@@ -403,14 +403,22 @@ export class MembersService {
     };
 
     if (choice.motorcycle) {
-      const plate = this.plates.identify(choice.motorcycle.plateId);
+      const plate = this.plates.identify(
+        choice.motorcycle.plateId,
+        choice.motorcycle.plateProvince,
+      );
       const details = {
         brand: choice.motorcycle.brand,
         model: choice.motorcycle.model,
         colour: choice.motorcycle.colour,
       };
       const existing = await tx.motorcycle.findUnique({
-        where: { plateIdNormalized: plate.normalized },
+        where: {
+          plateProvince_plateIdNormalized: {
+            plateProvince: plate.province,
+            plateIdNormalized: plate.normalized,
+          },
+        },
         select: {
           id: true,
           riders: {
@@ -443,6 +451,7 @@ export class MembersService {
       const motorcycle = await tx.motorcycle.create({
         data: {
           plateIdOriginal: plate.original,
+          plateProvince: plate.province,
           plateIdNormalized: plate.normalized,
           plateDigest: plate.digest,
           ...details,
@@ -457,9 +466,14 @@ export class MembersService {
       });
     }
 
-    const plate = this.plates.identify(choice.sharePlateId ?? "");
+    const plate = this.plates.identify(choice.sharePlateId ?? "", choice.sharePlateProvince);
     const shared = await tx.motorcycle.findUnique({
-      where: { plateIdNormalized: plate.normalized },
+      where: {
+        plateProvince_plateIdNormalized: {
+          plateProvince: plate.province,
+          plateIdNormalized: plate.normalized,
+        },
+      },
       select: { id: true },
     });
     if (!shared) {

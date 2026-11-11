@@ -7,8 +7,10 @@ import { useState, useTransition } from "react";
 import { changeSmartPassAction } from "@/lib/rider/actions";
 import { riderErrorKey, SIGNED_OUT } from "@/lib/rider/codes";
 
+import { LicencePlate } from "../licence-plate";
 import { RiderIcon } from "./icon";
 import { QrCode } from "./qr-code";
+import { SaveQrButton } from "./save-qr-button";
 import { Badge, Button, InfoCard, Logo, NoticeCard } from "./ui";
 
 /**
@@ -52,8 +54,12 @@ export function SmartPassView({ passes, name }: { passes: SmartPass[]; name: str
   return (
     <div className="content qr-screen nav-content">
       <div className="status-heading">
-        <Badge tone="green">{t("verified")}</Badge>
-        <p>{t("sameUntilChange")}</p>
+        {pass.approved ? (
+          <Badge tone="green">{t("verified")}</Badge>
+        ) : (
+          <Badge tone="amber">{t("waitingGuard")}</Badge>
+        )}
+        <p>{pass.approved ? t("sameUntilChange") : t("waitingGuardNote")}</p>
       </div>
       {list.length > 1 && (
         <div className="lookup-tabs" role="tablist">
@@ -84,16 +90,31 @@ export function SmartPassView({ passes, name }: { passes: SmartPass[]; name: str
         <div className="qr-person">
           {name}
           <span>
-            {pass.motorcycle.plateIdOriginal} · {pass.motorcycle.brand} {pass.motorcycle.model}
+            {pass.motorcycle.brand} {pass.motorcycle.model}
           </span>
+          <LicencePlate
+            number={pass.motorcycle.plateIdOriginal}
+            province={pass.motorcycle.plateProvince}
+            size="sm"
+          />
         </div>
       </div>
+      <SaveQrButton
+        value={pass.qrPayload}
+        title={pass.motorcycle.plateIdOriginal}
+        subtitle={`SmartPass · ${name}`}
+        fileName={`chlatpark-smartpass-${pass.motorcycle.plateIdOriginal}`}
+      />
       {message && (
         <NoticeCard tone={message.tone} icon={message.tone ? "info" : "checkCircle"}>
           {message.text}
         </NoticeCard>
       )}
-      <InfoCard icon="scan" title={t("entryOnly")} body={t("entryOnlyBody")} />
+      {pass.approved ? (
+        <InfoCard icon="scan" title={t("entryOnly")} body={t("entryOnlyBody")} />
+      ) : (
+        <InfoCard icon="shield" title={t("firstScanTitle")} body={t("firstScanBody")} />
+      )}
       {confirming ? (
         <div className="confirm-box" role="alertdialog" aria-labelledby="change-title">
           <strong id="change-title">{t("changeTitle")}</strong>

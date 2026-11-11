@@ -482,6 +482,8 @@ model ParkingSession {
   id                   String             @id @default(uuid()) @db.Uuid
   siteId               String             @db.Uuid
   plateIdOriginal      String
+  /// The plate's province code (`PP` = Phnom Penh).
+  plateProvince        String             @default("PP") @db.VarChar(4)
   plateIdNormalized    String
   plateDigest          String?
   guestUserId          String?            @db.Uuid
@@ -724,7 +726,9 @@ model RiderProfile {
 model Motorcycle {
   id                String   @id @default(uuid()) @db.Uuid
   plateIdOriginal   String
-  plateIdNormalized String   @unique
+  /// The plate's province code (`PP` = Phnom Penh). With the number, it is the plate.
+  plateProvince     String   @default("PP") @db.VarChar(4)
+  plateIdNormalized String
   plateDigest       String
   brand             String   @db.VarChar(60)
   model             String   @db.VarChar(60)
@@ -739,6 +743,7 @@ model Motorcycle {
   riders   MotorcycleRider[]
   sessions ParkingSession[]
 
+  @@unique([plateProvince, plateIdNormalized])
   @@index([plateDigest])
   @@map("motorcycles")
 }

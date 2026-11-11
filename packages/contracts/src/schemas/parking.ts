@@ -12,6 +12,7 @@ import {
   TimeZoneSchema,
   UuidSchema,
 } from "./common.js";
+import { OptionalProvinceSchema } from "../province.js";
 
 /**
  * Parking sites, parking sessions and plates.
@@ -126,6 +127,8 @@ export const ParkingSessionSchema = z.object({
   id: UuidSchema,
   siteId: UuidSchema,
   plateIdOriginal: PlateIdSchema,
+  /** The plate's province code, e.g. `PP` (Phnom Penh). */
+  plateProvince: z.string(),
   plateIdNormalized: PlateIdSchema,
   entryMethod: SessionEntryMethodSchema,
   status: SessionStatusSchema,
@@ -146,6 +149,8 @@ export type ParkingSession = z.infer<typeof ParkingSessionSchema>;
 export const CreateSessionRequestSchema = z.object({
   siteId: UuidSchema,
   plateId: PlateIdSchema,
+  /** The plate's province; Phnom Penh when left out. */
+  plateProvince: OptionalProvinceSchema,
   /** Optional note recorded alongside the session. */
   note: z.string().trim().max(500).optional(),
 });

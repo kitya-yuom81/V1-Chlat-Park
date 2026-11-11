@@ -11,7 +11,9 @@ import {
 } from "@/lib/rider/actions";
 import { riderErrorKey, tidyPlate } from "@/lib/rider/codes";
 
+import { LicencePlate } from "../licence-plate";
 import { RiderIcon } from "./icon";
+import { ProvinceSelect } from "./province-select";
 import { Badge, Button, NoticeCard } from "./ui";
 
 /**
@@ -23,6 +25,7 @@ export function GuestStartForm({ locale, siteCode }: { locale: string; siteCode:
   const t = useTranslations("rider.guestStart");
   const te = useTranslations("rider.errors");
   const [plate, setPlate] = useState("");
+  const [province, setProvince] = useState("PP");
   const [error, setError] = useState("");
   const [pending, startTransition] = useTransition();
   const ok = tidyPlate(plate).length >= 2;
@@ -35,7 +38,7 @@ export function GuestStartForm({ locale, siteCode }: { locale: string; siteCode:
         if (!ok) return;
         setError("");
         startTransition(async () => {
-          const result = await guestEntryAction(siteCode, plate);
+          const result = await guestEntryAction(siteCode, plate, province);
           if (result.ok) window.location.assign(`/${locale}/guest`);
           else setError(te(riderErrorKey(result.code)));
         });
@@ -68,10 +71,9 @@ export function GuestStartForm({ locale, siteCode }: { locale: string; siteCode:
           />
         </span>
       </label>
-      <div className="plate-preview" aria-hidden="true">
-        <span>KHM</span>
-        <strong>{tidyPlate(plate) || "1AB-2345"}</strong>
-        <small>ភ្នំពេញ</small>
+      <ProvinceSelect value={province} onChange={setProvince} locale={locale} />
+      <div className="plate-center" aria-hidden="true">
+        <LicencePlate number={tidyPlate(plate) || "1AB2345"} province={province} />
       </div>
       {error && <NoticeCard tone="red">{error}</NoticeCard>}
       <div className="grow" />
@@ -129,6 +131,7 @@ export function GuestRecoverForm({ locale, siteCode }: { locale: string; siteCod
   const t = useTranslations("rider.recover");
   const te = useTranslations("rider.errors");
   const [plate, setPlate] = useState("");
+  const [province, setProvince] = useState("PP");
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
   const [pending, startTransition] = useTransition();
@@ -142,7 +145,7 @@ export function GuestRecoverForm({ locale, siteCode }: { locale: string; siteCod
         if (!ok) return;
         setError("");
         startTransition(async () => {
-          const result = await guestRecoverAction(siteCode, plate, code);
+          const result = await guestRecoverAction(siteCode, plate, code, province);
           if (result.ok) window.location.assign(`/${locale}/guest`);
           else setError(te(riderErrorKey(result.code)));
         });
@@ -168,6 +171,7 @@ export function GuestRecoverForm({ locale, siteCode }: { locale: string; siteCod
           />
         </span>
       </label>
+      <ProvinceSelect value={province} onChange={setProvince} locale={locale} />
       <label className="field">
         <span className="field-label">{t("code")}</span>
         <span className="input-wrap">

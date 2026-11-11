@@ -22,6 +22,9 @@ import { formatMoney, formatTime, splitMinutes } from "@/lib/guard/format";
 import { SCAN_MODES, type ScanMode } from "@/lib/guard/paths";
 import { errorKey, needsSupervisor, SIGNED_OUT } from "@/lib/guard/scan-codes";
 
+import { ENTER_AFTER_APPROVE } from "@/lib/guard/enter-after-approve";
+
+import { LicencePlate } from "../licence-plate";
 import { CameraScanner, type CameraState } from "./camera-scanner";
 import { Icon } from "./icon";
 import { AppHeader, Button, StatusPill } from "./ui";
@@ -117,6 +120,24 @@ export function ScanFlow({
     startTransition(async () => {
       if (mode === "entry") {
         const result = await scanEntryAction(site.id, text);
+        if (!result.ok && result.code === "SCAN_MOTORCYCLE_NOT_VERIFIED") {
+          // One QR from the first day: a member's SmartPass before approval
+          // opens the motorcycle's check. Once approved there, the same QR
+          // checks the motorcycle in.
+          const review = await scanRegistrationAction(site.id, text);
+          if (review.ok) {
+            try {
+              window.sessionStorage.setItem(
+                ENTER_AFTER_APPROVE,
+                JSON.stringify({ registrationId: review.data.id, qr: text }),
+              );
+            } catch {
+              // Private mode: the guard scans again after approving.
+            }
+            window.location.assign(registrationHref.replace("__ID__", review.data.id));
+            return;
+          }
+        }
         if (!result.ok) return failed(result);
         setStep(
           result.data.kind === "SMARTPASS"
@@ -528,7 +549,11 @@ function EntryDone({
             </div>
             <div className="entry-plate-block">
               <small>{t("plate")}</small>
-              <strong>{session.plateIdOriginal}</strong>
+              <LicencePlate
+                number={session.plateIdOriginal}
+                province={session.plateProvince}
+                size="sm"
+              />
             </div>
           </div>
           <div className="entry-session-details">
@@ -581,6 +606,7 @@ function GuestEntry({
   const tc = useTranslations("guard.common");
   const [plateOk, setPlateOk] = useState(false);
   const plate = step.result.session.plateIdOriginal;
+  const province = step.result.session.plateProvince;
 
   if (step.name === "guestDone") {
     return (
@@ -604,7 +630,7 @@ function GuestEntry({
               </div>
               <div className="entry-plate-block">
                 <small>{t("plate")}</small>
-                <strong>{plate}</strong>
+                <LicencePlate number={plate} province={province} size="sm" />
               </div>
             </div>
             <div className="entry-session-details">
@@ -647,7 +673,7 @@ function GuestEntry({
         </div>
         <section className="guest-plate-card">
           <small>{t("guestPlate")}</small>
-          <strong className="large-registration-plate">{plate}</strong>
+          <LicencePlate number={plate} province={province} size="lg" />
         </section>
         <section className="exit-guard-confirmation">
           <div className="exit-confirmation-options exit-confirmation-single">
@@ -734,7 +760,11 @@ function ExitCheck({
               </div>
               <div className="receipt-plate">
                 <small>{t("plate")}</small>
-                <b>{session.plateIdOriginal}</b>
+                <LicencePlate
+                  number={session.plateIdOriginal}
+                  province={session.plateProvince}
+                  size="sm"
+                />
               </div>
             </div>
             <div className="receipt-details">
@@ -820,9 +850,8 @@ function ExitCheck({
             <div className="plate-row">
               <div>
                 <small>{t("plate")}</small>
-                <strong>{session.plateIdOriginal}</strong>
+                <LicencePlate number={session.plateIdOriginal} province={session.plateProvince} />
               </div>
-              <span className="plate-badge">CAMBODIA</span>
             </div>
             {motorcycle ? (
               <div className="vehicle-meta">

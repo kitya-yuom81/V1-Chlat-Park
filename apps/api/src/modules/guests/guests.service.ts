@@ -32,6 +32,7 @@ const GUEST_SESSION_SELECT = {
   status: true,
   entryAt: true,
   plateIdOriginal: true,
+  plateProvince: true,
   feeAmountMinor: true,
   feeCurrency: true,
   site: { select: { name: true } },
@@ -86,7 +87,7 @@ export class GuestsService {
    *         plate is already parked here).
    */
   async createEntry(input: CreateGuestEntryRequest): Promise<CreateGuestEntryResponse> {
-    const plate = this.plates.identify(input.plateId);
+    const plate = this.plates.identify(input.plateId, input.plateProvince);
     const entryQr = newEntryQr();
     const credential = newOpaqueToken();
 
@@ -100,7 +101,7 @@ export class GuestsService {
         throw new ApiException("PARK_SITE_NOT_FOUND");
       }
 
-      await this.clearOpenSession(tx, site.id, plate.normalized);
+      await this.clearOpenSession(tx, site.id, plate.normalized, plate.province);
 
       const policy = await tx.pricingPolicy.findFirst({
         where: { siteId: site.id, isActive: true, effectiveFrom: { lte: new Date() } },
@@ -119,6 +120,7 @@ export class GuestsService {
         data: {
           siteId: site.id,
           plateIdOriginal: plate.original,
+          plateProvince: plate.province,
           plateIdNormalized: plate.normalized,
           plateDigest: plate.digest,
           entryMethod: "GUEST_QR",
@@ -243,7 +245,7 @@ export class GuestsService {
    * ended — is the same `GUEST_CREDENTIAL_INVALID`.
    */
   async recover(input: RecoverGuestRequest): Promise<RecoverGuestResponse> {
-    const plate = this.plates.identify(input.plateId);
+    const plate = this.plates.identify(input.plateId, input.plateProvince);
     const credential = newOpaqueToken();
 
     const ticket = await this.prisma.ticket.findUnique({
@@ -257,6 +259,7 @@ export class GuestsService {
             status: true,
             siteId: true,
             entryMethod: true,
+            plateProvince: true,
             plateIdNormalized: true,
             site: { select: { code: true } },
           },
@@ -271,6 +274,7 @@ export class GuestsService {
       session !== undefined &&
       session.entryMethod === "GUEST_QR" &&
       session.site.code === input.siteCode &&
+      session.plateProvince === plate.province &&
       session.plateIdNormalized === plate.normalized &&
       OPEN_SESSION_STATUSES.includes(session.status);
 
@@ -341,12 +345,18 @@ export class GuestsService {
    * The advisory lock is the one every entry path takes for this site +
    * plate, so a guest entry and a guard's typed entry cannot both win.
    */
-  private async clearOpenSession(tx: Tx, siteId: string, plateNormalized: string): Promise<void> {
-    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`${siteId}:${plateNormalized}`}, 0))`;
+  private async clearOpenSession(
+    tx: Tx,
+    siteId: string,
+    plateNormalized: string,
+    plateProvince: string,
+  ): Promise<void> {
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`${siteId}:${plateProvince}:${plateNormalized}`}, 0))`;
 
     const open = await tx.parkingSession.findFirst({
       where: {
         siteId,
+        plateProvince,
         plateIdNormalized: plateNormalized,
         status: { in: [...OPEN_SESSION_STATUSES] },
       },
@@ -452,6 +462,7 @@ function toGuestSession(row: GuestSessionRow, now: Date): GuestSession {
     sessionId: row.id,
     siteName: row.site.name,
     plateIdOriginal: row.plateIdOriginal,
+    plateProvince: row.plateProvince,
     status: row.status,
     entryAt: row.entryAt,
     feeSoFar,

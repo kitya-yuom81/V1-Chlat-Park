@@ -1,12 +1,14 @@
+import type { SmartPass } from "@chlat/contracts";
 import type { Route } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound, redirect } from "next/navigation";
 
-import { PhotoUpload } from "@/components/rider/photo-upload";
+import { PhotosStep } from "@/components/rider/photos-step";
 import { RegistrationQrView } from "@/components/rider/registration-qr-view";
 import { RiderProblem, RiderShell } from "@/components/rider/shell";
+import { SmartPassView } from "@/components/rider/smartpass-view";
 import { Badge, ButtonLink, NoticeCard, SuccessIcon } from "@/components/rider/ui";
-import { requireMember } from "@/lib/rider/server";
+import { memberGet, requireMember } from "@/lib/rider/server";
 import { isUuid } from "@/lib/validation/uuid";
 
 /**
@@ -33,6 +35,15 @@ export default async function RegistrationPage({
   if (registration.status !== "PENDING") redirect(`/${locale}/me` as Route);
   const t = await getTranslations({ locale, namespace: "rider.registration" });
   const tj = await getTranslations({ locale, namespace: "rider.join" });
+  const passes = await memberGet<{ data: SmartPass[] }>(
+    access.token,
+    locale,
+    path,
+    "/members/me/smartpass",
+  );
+  const pass = passes.ok
+    ? (passes.data.data.find((p) => p.registrationId === registration.id) ?? null)
+    : null;
   const photosMissing =
     !access.me.member.hasPhoto ||
     (registration.role === "PRIMARY" && !registration.motorcycle.hasPhoto);
@@ -53,24 +64,17 @@ export default async function RegistrationPage({
           // guard compares them with the rider and the motorcycle.
           <>
             <NoticeCard tone="amber">{tj("photosRequired")}</NoticeCard>
-            <PhotoUpload
-              kind="me"
-              title={tj("yourPhoto")}
-              hint={tj("yourPhotoHint")}
-              initiallyDone={access.me.member.hasPhoto}
-              refreshOnDone
+            <PhotosStep
+              registrationId={registration.id}
+              needsMotorcycle={registration.role === "PRIMARY"}
+              meDone={access.me.member.hasPhoto}
+              motorcycleDone={registration.motorcycle.hasPhoto}
             />
-            {registration.role === "PRIMARY" && (
-              <PhotoUpload
-                kind="motorcycle"
-                registrationId={registration.id}
-                title={tj("motorcyclePhoto")}
-                hint={tj("motorcyclePhotoHint")}
-                initiallyDone={registration.motorcycle.hasPhoto}
-                refreshOnDone
-              />
-            )}
           </>
+        ) : pass ? (
+          // One QR from the first day (ADR-014 update): the SmartPass. Its
+          // first scan at the gate takes the guard to this motorcycle's check.
+          <SmartPassView passes={[pass]} name={access.me.member.fullName} />
         ) : (
           <RegistrationQrView
             registrationId={registration.id}

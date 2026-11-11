@@ -1,7 +1,7 @@
 import { createHmac } from "node:crypto";
 
 import { Injectable } from "@nestjs/common";
-import { normalizePlateOrNull } from "@chlat/contracts";
+import { DEFAULT_PROVINCE, normalizePlateOrNull } from "@chlat/contracts";
 
 import { ApiException } from "../../common/errors/api-exception.js";
 import { getEnv } from "../../config/env.js";
@@ -10,6 +10,8 @@ import { getEnv } from "../../config/env.js";
 export interface PlateIdentity {
   /** Exactly what the guard typed (trimmed). Kept for reference. */
   original: string;
+  /** The province code (`PP` = Phnom Penh). The plate is the province and the number. */
+  province: string;
   /** The form the system compares: `1ab 2345` → `1AB2345` (ADR-007). */
   normalized: string;
   /** `HMAC-SHA256(PLATE_PEPPER, normalized)`, hex. Counts guests without keeping plates. */
@@ -38,7 +40,7 @@ export class PlateService {
    * @throws {ApiException} `PARK_PLATE_INVALID` when nothing meaningful is
    *         left after removing spaces and hyphens (`"---"`).
    */
-  identify(raw: string): PlateIdentity {
+  identify(raw: string, province: string = DEFAULT_PROVINCE): PlateIdentity {
     const original = raw.trim();
     const normalized = normalizePlateOrNull(original);
 
@@ -48,11 +50,15 @@ export class PlateService {
       });
     }
 
-    return { original, normalized, digest: this.digest(normalized) };
+    return { original, province, normalized, digest: this.digest(normalized, province) };
   }
 
-  /** The keyed digest of an already-normalized plate. */
-  digest(normalized: string): string {
-    return createHmac("sha256", getEnv().PLATE_PEPPER).update(normalized, "utf8").digest("hex");
+  /**
+   * The keyed digest of an already-normalized plate. A Phnom Penh plate keeps
+   * the digest it had before provinces existed, so older counts still match.
+   */
+  digest(normalized: string, province: string = DEFAULT_PROVINCE): string {
+    const value = province === DEFAULT_PROVINCE ? normalized : `${province}:${normalized}`;
+    return createHmac("sha256", getEnv().PLATE_PEPPER).update(value, "utf8").digest("hex");
   }
 }

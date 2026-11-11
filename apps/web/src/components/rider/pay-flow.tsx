@@ -43,6 +43,7 @@ export function PayFlow({
   siteCode = null,
   locale,
   plate,
+  plateProvince = "PP",
   siteName,
   exitHref,
   backHref,
@@ -53,6 +54,8 @@ export function PayFlow({
   siteCode?: string | null;
   locale: string;
   plate: string;
+  /** `plate` mode: the province the rider chose on the wall page. */
+  plateProvince?: string;
   siteName: string | null;
   exitHref: string;
   backHref: string;
@@ -88,14 +91,14 @@ export function PayFlow({
       mode === "member"
         ? await memberPayAction(sessionId ?? "")
         : mode === "plate"
-          ? await platePayAction(siteCode ?? "", plate)
+          ? await platePayAction(siteCode ?? "", plate, plateProvince)
           : await guestPayAction();
     const intent = handle(result);
     if (intent && result.ok) {
       const expiresAt = onPhoneClock(String(intent.expiresAt), result.serverTime);
       setPhase({ name: "waiting", intent: { ...intent, expiresAt: new Date(expiresAt) } });
     }
-  }, [mode, sessionId, siteCode, plate, handle]);
+  }, [mode, sessionId, siteCode, plate, plateProvince, handle]);
 
   useEffect(() => {
     if (started.current) return;
@@ -111,7 +114,7 @@ export function PayFlow({
         mode === "member"
           ? await memberPaymentStatusAction(intent.paymentId)
           : mode === "plate"
-            ? await platePaymentStatusAction(siteCode ?? "", plate, intent.paymentId)
+            ? await platePaymentStatusAction(siteCode ?? "", plate, intent.paymentId, plateProvince)
             : await guestPaymentStatusAction(intent.paymentId);
       if (!result.ok) return;
       if (result.data.status === "PAID" || result.data.status === "EXEMPT") {
@@ -123,7 +126,7 @@ export function PayFlow({
       }
     }, 2500);
     return () => window.clearInterval(timer);
-  }, [phase, mode, siteCode, plate, t]);
+  }, [phase, mode, siteCode, plate, plateProvince, t]);
 
   async function playBank(result: "PAID" | "FAILED") {
     if (phase.name !== "waiting") return;

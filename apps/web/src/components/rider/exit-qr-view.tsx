@@ -12,7 +12,9 @@ import {
 import { riderErrorKey } from "@/lib/rider/codes";
 
 import { RiderIcon } from "./icon";
+import { LicencePlate } from "../licence-plate";
 import { QrCode } from "./qr-code";
+import { SaveQrButton } from "./save-qr-button";
 import { Badge, Button, InfoCard, NoticeCard, SuccessIcon } from "./ui";
 
 /**
@@ -31,6 +33,7 @@ export function ExitQrView({
   paid,
   name,
   plate,
+  plateProvince,
   payHref,
   doneHref,
   recoverHref,
@@ -43,6 +46,7 @@ export function ExitQrView({
   paid: boolean | null;
   name: string;
   plate: string;
+  plateProvince?: string | null;
   payHref: string;
   doneHref: string;
   recoverHref?: string;
@@ -123,9 +127,17 @@ export function ExitQrView({
         <div className="qr-id">EXIT · {plate}</div>
         <div className="qr-person">
           {name}
-          <span>{plate}</span>
+          <LicencePlate number={plate} province={plateProvince} size="sm" />
         </div>
       </div>
+      {qr && (
+        <SaveQrButton
+          value={qr}
+          title={plate}
+          subtitle={name}
+          fileName={`chlatpark-${mode}-${plate}`}
+        />
+      )}
       {!qr && <NoticeCard tone="amber">{t("missingQr")}</NoticeCard>}
       {error && <NoticeCard tone="red">{error}</NoticeCard>}
       <InfoCard icon="shield" title={t("singleUse")} body={t("singleUseBody")} />

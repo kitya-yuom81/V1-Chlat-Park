@@ -81,13 +81,18 @@ export class SmartPassService {
     return { registrationId: registrationId.toLowerCase(), version: Number(versionText) };
   }
 
-  /** `GET /members/me/smartpass` — one SmartPass per approved motorcycle. */
+  /**
+   * `GET /members/me/smartpass` — one SmartPass per motorcycle the member
+   * rides or is waiting to ride. A pending one is the same QR: its first scan
+   * at the gate takes the guard to the approval screen.
+   */
   async list(actor: ActorContext): Promise<{ data: SmartPass[] }> {
     const rows = await this.prisma.motorcycleRider.findMany({
-      where: { riderUserId: actor.userId, status: "APPROVED" },
+      where: { riderUserId: actor.userId, status: { in: ["PENDING", "APPROVED"] } },
       orderBy: { createdAt: "asc" },
       select: {
         id: true,
+        status: true,
         smartPassVersion: true,
         smartPassIssuedAt: true,
         reviewedAt: true,
@@ -102,6 +107,7 @@ export class SmartPassService {
         motorcycle: toMotorcycle(row.motorcycle),
         qrPayload: this.payload(row.id, row.smartPassVersion),
         issuedAt: row.smartPassIssuedAt ?? row.reviewedAt ?? row.createdAt,
+        approved: row.status === "APPROVED",
       })),
     };
   }
@@ -116,7 +122,11 @@ export class SmartPassService {
   async change(actor: ActorContext, registrationId: string): Promise<SmartPass> {
     const now = new Date();
     const changed = await this.prisma.motorcycleRider.updateMany({
-      where: { id: registrationId, riderUserId: actor.userId, status: "APPROVED" },
+      where: {
+        id: registrationId,
+        riderUserId: actor.userId,
+        status: { in: ["PENDING", "APPROVED"] },
+      },
       data: { smartPassVersion: { increment: 1 }, smartPassIssuedAt: now },
     });
 
@@ -130,7 +140,12 @@ export class SmartPassService {
 
     const row = await this.prisma.motorcycleRider.findUniqueOrThrow({
       where: { id: registrationId },
-      select: { id: true, smartPassVersion: true, motorcycle: { select: MOTORCYCLE_SELECT } },
+      select: {
+        id: true,
+        status: true,
+        smartPassVersion: true,
+        motorcycle: { select: MOTORCYCLE_SELECT },
+      },
     });
 
     // The version is not a secret, but the payload is a credential: it never
@@ -148,6 +163,7 @@ export class SmartPassService {
       motorcycle: toMotorcycle(row.motorcycle),
       qrPayload: this.payload(row.id, row.smartPassVersion),
       issuedAt: now,
+      approved: row.status === "APPROVED",
     };
   }
 }

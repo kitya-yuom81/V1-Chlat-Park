@@ -49,7 +49,9 @@ export default async function ActiveParkingPage({
     `/members/me/sessions/${session.id}/fee`,
   );
   const registration = access.me.registrations.find(
-    (r) => r.motorcycle.plateIdOriginal === session.plateIdOriginal,
+    (r) =>
+      r.motorcycle.plateIdOriginal === session.plateIdOriginal &&
+      r.motorcycle.plateProvince === session.plateProvince,
   );
   const money = fee.ok ? formatMoney(fee.data.amountMinor, fee.data.currency, locale) : "—";
   const free = fee.ok && fee.data.amountMinor === 0;
@@ -75,6 +77,7 @@ export default async function ActiveParkingPage({
           <MotorcycleCard
             compact
             plate={registration.motorcycle.plateIdOriginal}
+            plateProvince={registration.motorcycle.plateProvince}
             model={`${registration.motorcycle.brand} ${registration.motorcycle.model}`}
             colour={registration.motorcycle.colour}
             status={{ label: t("parked"), tone: "green" }}
