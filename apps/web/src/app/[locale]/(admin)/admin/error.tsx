@@ -52,7 +52,7 @@ export default function AdminError({
         <button
           type="button"
           onClick={tryAgain}
-          className="rounded-md bg-ink-950 px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+          className="admin-btn-primary rounded-md px-4 py-2 text-sm font-medium"
         >
           {t("retry")}
         </button>

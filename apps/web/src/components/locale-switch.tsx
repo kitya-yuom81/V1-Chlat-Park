@@ -17,6 +17,18 @@ const LOCALE_LABEL_KEYS = {
 } as const satisfies Record<Locale, "english" | "khmer">;
 
 /**
+ * The labels used on a phone.
+ *
+ * "English" and "ភាសាខ្មែរ" do not fit beside the theme and menu buttons on a
+ * 320px screen. The short forms keep the meaning — the endonym is still
+ * there, just abbreviated — and the full label returns from 640px up.
+ */
+const LOCALE_SHORT_KEYS = {
+  en: "englishShort",
+  km: "khmerShort",
+} as const satisfies Record<Locale, "englishShort" | "khmerShort">;
+
+/**
  * The locale switch.
  *
  * A visitor who lands on `/en` has to be able to reach the Khmer page, so
@@ -25,14 +37,9 @@ const LOCALE_LABEL_KEYS = {
  * keep it, so `/en/me/pass` links to `/km/me/pass` and not to the
  * locale root.
  *
- * `usePathname` is next-intl's, not Next's: it returns the path **without**
- * the locale prefix, and `Link` puts the prefix of the target locale back
- * on. The path therefore survives the switch, and a link can never produce
- * a URL without a locale.
- *
- * It is deliberately **not** a `navigation` landmark. The site's own
- * navigation is the `nav` element in the header, and this is a control of
- * the chrome rather than a link into the site map.
+ * It is drawn as a segmented control: a globe, then the two languages in one
+ * pill, with the current one raised. It stays compact enough for a 360px
+ * phone, where an explicit "Language" label would not fit.
  */
 export function LocaleSwitch() {
   const t = useTranslations("common");
@@ -40,9 +47,27 @@ export function LocaleSwitch() {
   const pathname = usePathname();
 
   return (
-    <div className="ml-auto flex items-center gap-2 text-sm">
-      <span className="text-ink-500">{t("language")}</span>
-      <ul className="flex items-center gap-1" aria-label={t("language")}>
+    <div className="flex shrink-0 items-center gap-2">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        className="hidden text-ink-400 lg:block"
+      >
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+      </svg>
+
+      <ul
+        aria-label={t("language")}
+        className="flex items-center gap-0.5 rounded-full border border-ink-200 bg-ink-50/70 p-0.5 backdrop-blur-md"
+      >
         {locales.map((locale) => {
           const isCurrent = locale === currentLocale;
 
@@ -55,11 +80,12 @@ export function LocaleSwitch() {
                 aria-current={isCurrent ? "page" : undefined}
                 className={
                   isCurrent
-                    ? "rounded px-2 py-1 font-semibold text-ink-900 underline decoration-accent-600 decoration-2 underline-offset-4"
-                    : "rounded px-2 py-1 text-ink-600 hover:bg-ink-100 hover:text-ink-950"
+                    ? "block rounded-full bg-surface px-1.5 py-1 text-[12px] font-semibold whitespace-nowrap text-ink-950 shadow-sm sm:px-2 sm:text-[13px]"
+                    : "block rounded-full px-1.5 py-1 text-[12px] font-medium whitespace-nowrap text-ink-600 transition-colors hover:bg-surface hover:text-ink-950 sm:px-2 sm:text-[13px]"
                 }
               >
-                {t(LOCALE_LABEL_KEYS[locale])}
+                <span className="sm:hidden">{t(LOCALE_SHORT_KEYS[locale])}</span>
+                <span className="hidden sm:inline">{t(LOCALE_LABEL_KEYS[locale])}</span>
               </Link>
             </li>
           );

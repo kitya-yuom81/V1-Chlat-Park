@@ -6,11 +6,11 @@ import {
   AdminUnavailable,
   ErrorNotice,
   PageHeader,
+  SectionHeading,
   StatCard,
 } from "@/components/admin/ui";
 import { formatCount, formatMoney, formatPercent } from "@/lib/admin/format";
 import { adminGet, requireAdmin } from "@/lib/admin/server";
-import { Link } from "@/lib/i18n/navigation";
 
 /**
  * The super-admin dashboard: the last 30 days at a glance — money from
@@ -20,6 +20,7 @@ import { Link } from "@/lib/i18n/navigation";
  * Two rules: exempt and voided money are never netted into "collected", and
  * no plate is ever shown (the API returns aggregates only).
  */
+
 export default async function AdminDashboardPage({
   params,
 }: {
@@ -35,28 +36,23 @@ export default async function AdminDashboardPage({
   if (access.kind === "unavailable") return <AdminUnavailable retryHref={path} />;
 
   const [revenue, adoption] = await Promise.all([
-    adminGet<AdminRevenue>(access.token, locale, `/${locale}/admin`, "/admin/revenue"),
-    adminGet<AdminAdoption>(access.token, locale, `/${locale}/admin`, "/admin/adoption"),
+    adminGet<AdminRevenue>(access.token, locale, path, "/admin/revenue"),
+    adminGet<AdminAdoption>(access.token, locale, path, "/admin/adoption"),
   ]);
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10">
-      <PageHeader title={t("title")} subtitle={t("subtitle")} />
+    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+      <PageHeader eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
 
       <section className="mt-8">
-        <div className="flex items-baseline justify-between">
-          <h2 className="text-lg font-semibold text-ink-900">{t("revenue")}</h2>
-          <Link href="/admin/revenue" className="text-sm text-ink-600 underline">
-            {t("details")}
-          </Link>
-        </div>
+        <SectionHeading title={t("revenue")} href="/admin/revenue" linkLabel={t("details")} />
         {!revenue.ok ? (
           <ErrorNotice error={revenue.error} title={t("loadFailed")} retryHref={path} />
         ) : revenue.data.totals.length === 0 ? (
-          <p className="surface mt-3 rounded-lg p-5 text-sm text-ink-600">{t("noPayments")}</p>
+          <p className="surface mt-4 rounded-xl p-5 text-sm text-ink-600">{t("noPayments")}</p>
         ) : (
           revenue.data.totals.map((total) => (
-            <div key={total.currency} className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <div key={total.currency} className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
               <StatCard
                 label={t("collected")}
                 value={formatMoney(total.collectedMinor, total.currency, locale)}
@@ -81,20 +77,15 @@ export default async function AdminDashboardPage({
       </section>
 
       <section className="mt-10">
-        <div className="flex items-baseline justify-between">
-          <h2 className="text-lg font-semibold text-ink-900">{t("adoption")}</h2>
-          <Link href="/admin/adoption" className="text-sm text-ink-600 underline">
-            {t("details")}
-          </Link>
-        </div>
+        <SectionHeading title={t("adoption")} href="/admin/adoption" linkLabel={t("details")} />
         {!adoption.ok ? (
           <ErrorNotice error={adoption.error} title={t("loadFailed")} retryHref={path} />
         ) : (
           <>
             {adoption.data.funnel.sessionsCreated === 0 && (
-              <p className="surface mt-3 rounded-lg p-5 text-sm text-ink-600">{t("noSessions")}</p>
+              <p className="surface mt-4 rounded-xl p-5 text-sm text-ink-600">{t("noSessions")}</p>
             )}
-            <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <StatCard
                 label={t("registeredUsers")}
                 value={formatCount(adoption.data.registeredUserCount, locale)}
@@ -132,7 +123,7 @@ export default async function AdminDashboardPage({
         )}
       </section>
 
-      <p className="mt-10 text-xs text-ink-500">{t("periodNote")}</p>
+      <p className="mt-10 border-t border-ink-200 pt-5 text-xs text-ink-500">{t("periodNote")}</p>
     </main>
   );
 }

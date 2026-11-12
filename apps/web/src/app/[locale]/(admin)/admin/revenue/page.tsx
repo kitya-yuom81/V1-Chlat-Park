@@ -12,6 +12,7 @@ import {
   Notice,
   PageHeader,
   Panel,
+  SectionHeading,
   StatCard,
 } from "@/components/admin/ui";
 import {
@@ -41,6 +42,7 @@ export default async function AdminRevenuePage({
   const { locale } = await params;
   setRequestLocale(locale);
   const te = await getTranslations({ locale, namespace: "admin.empty" });
+  const t = await getTranslations({ locale, namespace: "admin.eyebrows" });
   const { from, to } = await searchParams;
   const base = `/${locale}/admin/revenue`;
   const path = `${base}${queryString({ from, to })}`;
@@ -63,8 +65,12 @@ export default async function AdminRevenuePage({
       );
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10">
-      <PageHeader title="Revenue" subtitle="Platform-wide revenue and payment exceptions." />
+    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+      <PageHeader
+        eyebrow={t("revenue")}
+        title="Revenue"
+        subtitle="Platform-wide revenue and payment exceptions."
+      />
 
       <PeriodFilter action={base} from={from ?? ""} to={to ?? ""} />
 
@@ -76,7 +82,11 @@ export default async function AdminRevenuePage({
         <RevenueBody
           data={result.data}
           locale={locale}
-          empty={{ title: te("revenueTitle"), body: te("revenueBody") }}
+          empty={{
+            title: te("revenueTitle"),
+            body: te("revenueBody"),
+            action: from || to ? { href: base, label: te("widenPeriod") } : undefined,
+          }}
         />
       )}
     </main>
@@ -90,7 +100,7 @@ function RevenueBody({
 }: {
   data: AdminRevenue;
   locale: string;
-  empty: { title: string; body: string };
+  empty: { title: string; body: string; action?: { href: string; label: string } };
 }) {
   const money = (minor: number, currency: string) => formatMoney(minor, currency, locale);
 
@@ -102,12 +112,14 @@ function RevenueBody({
       </p>
 
       {/* A period with no money at all is one message, not three empty tables. */}
-      {data.totals.length === 0 && <EmptyState title={empty.title} body={empty.body} />}
+      {data.totals.length === 0 && (
+        <EmptyState title={empty.title} body={empty.body} action={empty.action} />
+      )}
       {data.totals.length > 0 && (
         <>
           {data.totals.map((total) => (
             <section key={total.currency} className="mt-8">
-              <h2 className="text-lg font-semibold text-ink-900">Summary · {total.currency}</h2>
+              <SectionHeading title={`Summary · ${total.currency}`} />
 
               {total.uncapturedPaymentCount > 0 && (
                 <Notice>

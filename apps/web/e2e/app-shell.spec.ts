@@ -42,7 +42,9 @@ async function navigationHrefs(page: Page): Promise<string[]> {
  * "ភាសា" in Khmer — and the suite must not depend on the copy.
  */
 function localeLink(page: Page, locale: string): Locator {
-  return page.getByRole("banner").locator(`a[lang="${locale}"]`);
+  // `:visible` because the mobile menu renders a second switch that is
+  // hidden on a desktop viewport; only one is on screen at a time.
+  return page.getByRole("banner").locator(`a[lang="${locale}"]:visible`);
 }
 
 test.describe("the landing page", () => {
@@ -76,6 +78,63 @@ test.describe("the landing page", () => {
 });
 
 test.describe("the navigation", () => {
+  /**
+   * The four destinations must be reachable at every width.
+   *
+   * They were briefly hidden behind a width breakpoint, which left a visitor
+   * on a phone with no way to reach the owner or admin surfaces except by
+   * typing the URL. This test is the guard against that coming back.
+   */
+  for (const width of [320, 390, 768, 1440] as const) {
+    test(`shows every destination at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/en");
+
+      const header = page.getByRole("banner");
+      const menu = header.getByRole("button", { name: "Open menu" });
+
+      // Narrow screens keep the destinations behind the three-line button;
+      // wide ones show them on the bar. Either way they must be reachable.
+      if (await menu.isVisible()) {
+        await menu.click();
+        await expect(menu).toHaveAttribute("aria-expanded", "true");
+      } else {
+        await expect(menu).toBeHidden();
+      }
+
+      for (const name of ["Park here", "Guard dashboard", "Owner dashboard", "Admin dashboard"]) {
+        await expect(
+          header.getByRole("link", { name, exact: true }),
+          `"${name}" must be visible at ${width}px`,
+        ).toBeVisible();
+      }
+    });
+  }
+
+  test("the menu button opens and closes the destinations", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/en");
+
+    const header = page.getByRole("banner");
+    const menu = header.getByRole("button", { name: "Open menu" });
+    const panel = page.locator("#site-nav-menu");
+
+    await expect(panel).toBeHidden();
+    await menu.click();
+    await expect(panel).toBeVisible();
+
+    // Escape closes it and puts focus back on the button that opened it.
+    await page.keyboard.press("Escape");
+    await expect(panel).toBeHidden();
+    await expect(menu).toBeFocused();
+
+    // Following a destination closes the panel.
+    await menu.click();
+    await panel.getByRole("link", { name: "Owner dashboard", exact: true }).click();
+    await expect(page).toHaveURL(/\/en\/owner\/sites$/);
+    await expect(panel).toBeHidden();
+  });
+
   for (const locale of LOCALES) {
     test(`the header links keep the ${locale} prefix`, async ({ page }) => {
       await page.goto(`/${locale}`);
@@ -107,6 +166,44 @@ test.describe("the navigation", () => {
 
     for (const href of await navigationHrefs(page)) {
       expect(href).toContain("/km/");
+    }
+  });
+
+  test("the chosen theme survives a language switch", async ({ page }) => {
+    // Regression: React re-rendered `<html>` without its class on a language
+    // change, so a dark page turned light. The theme is now rendered by the
+    // server from a cookie, so the class is part of the HTML itself.
+    await page.goto("/en");
+    await page.evaluate(() => {
+      document.cookie = "chlat-theme=dark; path=/; SameSite=Lax";
+    });
+    await page.reload();
+
+    await expect(page.locator("html")).toHaveClass(/dark/);
+
+    await localeLink(page, "km").click();
+
+    await expect(page).toHaveURL(/\/km(\/|$)/);
+    await expect(page.locator("html")).toHaveClass(/dark/);
+  });
+
+  test("the theme and language controls are on screen at every width", async ({ page }) => {
+    for (const width of [320, 390, 1440] as const) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/en");
+
+      const header = page.getByRole("banner");
+
+      // Both controls stay in the bar on a phone: neither is tucked into the
+      // mobile menu, so changing either is a single tap.
+      await expect(
+        header.getByRole("button", { name: /switch to (light|dark) mode/i }),
+        `the theme switch must be visible at ${width}px`,
+      ).toBeVisible();
+      await expect(
+        header.locator('a[lang="km"]:visible'),
+        `the language switch must be visible at ${width}px`,
+      ).toHaveCount(1);
     }
   });
 
@@ -147,8 +244,11 @@ test.describe("the placeholder pages", () => {
       expect(response?.status()).toBe(200);
 
       // Every page of the app opens with a heading, and so does every
-      // placeholder page.
-      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      // placeholder page. The rider surfaces carry a top-bar title and a
+      // content title, both level 1, so the first one is the one asserted;
+      // the point of this test is that the page mounted, not the heading
+      // count.
+      await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
 
       // A page that failed to mount is replaced by the Next.js error
       // overlay; the app's own chrome is gone with it.

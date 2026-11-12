@@ -21,7 +21,11 @@
     "comingSoon": "Coming soon",
     "comingSoonDescription": "This surface is part of the platform build-out. It is not implemented yet.",
     "signIn": "Sign in",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode",
+    "englishShort": "EN",
+    "khmerShort": "ខ្មែរ"
   },
   "nav": {
     "home": "Home",
@@ -29,7 +33,8 @@
     "guard": "Guard dashboard",
     "owner": "Owner dashboard",
     "admin": "Admin dashboard",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "menu": "Open menu"
   },
   "home": {
     "title": "Parking, without the paper ticket",
@@ -53,7 +58,52 @@
         "title": "Exit",
         "body": "The guard scans the e-ticket. The system confirms the payment and the release."
       }
-    }
+    },
+    "eyebrow": "Smart motorcycle parking",
+    "heroTitle": "Parking, without the paper ticket.",
+    "lead": "Chlat Park replaces the paper ticket with a digital QR pass and verifies every motorcycle by its plate — faster entry, safer exits.",
+    "parkCta": "Park here",
+    "guardShort": "Guard dashboard",
+    "heroMeta": "No app to install — it works from your phone camera.",
+    "ticketActive": "Active",
+    "ticketPlate": "Plate",
+    "ticketSite": "Site",
+    "ticketEntry": "Entry",
+    "ticketVerified": "Verified at exit by plate",
+    "whyTitle": "Why Chlat Park",
+    "whySubtitle": "One digital pass, checked against the plate on record.",
+    "why1Title": "Digital QR pass",
+    "why1Body": "The entry QR becomes an e-ticket on the rider's phone. Nothing to print, nothing to lose.",
+    "why2Title": "Plate verification",
+    "why2Body": "Every exit is matched to the motorcycle's plate, so the right bike leaves.",
+    "why3Title": "Faster at the gate",
+    "why3Body": "A guard scans once and the system confirms the payment and the release.",
+    "stepsSubtitle": "Three steps, from the gate to the exit.",
+    "staffTitle": "For parking teams",
+    "staffBody": "Running a site or the whole platform? Use the same system the guards use.",
+    "staffOwner": "Owner dashboard",
+    "staffAdmin": "Admin dashboard",
+    "facebookTitle": "Follow Chlat Park",
+    "facebookBody": "Product updates, new sites, and parking tips.",
+    "facebookCta": "Facebook",
+    "sections": {
+      "label": "On this page",
+      "overview": "Overview",
+      "why": "Why Chlat Park",
+      "how": "How it works",
+      "teams": "For parking teams",
+      "follow": "Stay in touch"
+    },
+    "whyEyebrow": "The difference",
+    "howEyebrow": "The flow",
+    "teamsEyebrow": "For staff",
+    "followEyebrow": "Stay in touch",
+    "teamGuardTitle": "Guard dashboard",
+    "teamGuardBody": "Open the gate tablet: registrations, entry, exit and device pairing.",
+    "teamOwnerTitle": "Owner dashboard",
+    "teamOwnerBody": "See your sites, sessions and revenue in one place.",
+    "teamAdminTitle": "Admin dashboard",
+    "teamAdminBody": "Platform revenue, adoption, sites, owners and the audit log."
   },
   "guard": {
     "common": {
@@ -492,7 +542,8 @@
       "pendingRegistrations": "Registrations waiting",
       "noRawPlates": "Only aggregates are shown. The API never returns a plate.",
       "periodNote": "Figures cover the last 30 days, in Phnom Penh time. Money is never added across currencies.",
-      "noSessions": "No parking in the last 30 days yet."
+      "noSessions": "No parking in the last 30 days yet.",
+      "eyebrow": "Platform overview"
     },
     "nav": {
       "title": "Admin console",
@@ -503,12 +554,14 @@
       "sites": "Sites",
       "audit": "Audit log",
       "signedInAs": "Signed in as",
-      "signOut": "Sign out"
+      "signOut": "Sign out",
+      "viewSite": "View site"
     },
     "forbidden": {
       "title": "No access",
       "body": "Only a platform administrator can open the admin console.",
-      "home": "Go to the home page"
+      "home": "Go to the home page",
+      "switchAccount": "Sign in with another account"
     },
     "period": {
       "from": "From",
@@ -536,7 +589,10 @@
       "filterTitle": "Check the dates",
       "errorTitle": "Something went wrong",
       "errorBody": "This page stopped while loading. Your data is safe. Try again, or go back to the dashboard.",
-      "backToDashboard": "Back to the dashboard"
+      "backToDashboard": "Back to the dashboard",
+      "offlineTitle": "You are offline.",
+      "offlineBody": "The last numbers shown may be out of date. This page updates itself when the connection returns.",
+      "slowHint": "Still loading — the server is taking longer than usual."
     },
     "empty": {
       "revenueTitle": "No payments in this period",
@@ -548,11 +604,36 @@
       "ownersNone": "No owners yet.",
       "ownersFiltered": "No owners match these filters.",
       "auditNone": "Nothing was recorded in this period.",
-      "auditFiltered": "No entries match these filters."
+      "auditFiltered": "No entries match these filters.",
+      "clearFilters": "Clear filters",
+      "widenPeriod": "Widen the period"
+    },
+    "eyebrows": {
+      "revenue": "Money",
+      "adoption": "Usage",
+      "owners": "Businesses",
+      "sites": "Locations",
+      "audit": "Accountability"
     }
   },
   "footer": {
-    "built": "Chlat-Park — E-Ticket Parking"
+    "built": "Chlat-Park — E-Ticket Parking",
+    "tagline": "Smart motorcycle parking — a digital QR pass and plate verification instead of a paper ticket.",
+    "product": "Product",
+    "explore": "Explore",
+    "follow": "Follow",
+    "parkHere": "Park here",
+    "guard": "Guard dashboard",
+    "owner": "Owner dashboard",
+    "admin": "Admin dashboard",
+    "overview": "Overview",
+    "why": "Why Chlat Park",
+    "how": "How it works",
+    "teams": "Parking teams",
+    "followCta": "Chlat Park on Facebook",
+    "followNote": "Product updates and new parking sites.",
+    "rights": "© {year} Chlat Park. All rights reserved.",
+    "backToTop": "Back to top"
   },
   "login": {
     "title": "Staff sign in",

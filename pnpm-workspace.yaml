@@ -36,6 +36,10 @@ supportedArchitectures:
   os:
     - linux
     - darwin
+    # win32 is required for local development: without it the native
+    # bindings (@parcel/watcher, @next/swc, @tailwindcss/oxide) are absent
+    # and `next dev` exits 1 while loading next.config.ts.
+    - win32
   cpu:
     - x64
     - arm64

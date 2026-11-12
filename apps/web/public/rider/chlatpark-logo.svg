@@ -1,0 +1,31 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 172 39"
+  width="172"
+  height="39"
+  role="img"
+  aria-label="ChlatPark"
+>
+  <title>ChlatPark</title>
+  <rect x="1" y="4" width="31" height="31" rx="9" fill="#2563eb" />
+  <g
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="1.9"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M9.5 26V16.5a7 7 0 0 1 14 0V26" />
+    <path d="M7 26h18M11.5 21.5h9M12.5 30h7" />
+  </g>
+  <text
+    x="41"
+    y="27"
+    font-family="Inter, 'Segoe UI', system-ui, sans-serif"
+    font-size="20"
+    font-weight="700"
+    letter-spacing="-0.6"
+  >
+    <tspan fill="#ffffff">Chlat</tspan><tspan fill="#93c5fd">Park</tspan>
+  </text>
+</svg>

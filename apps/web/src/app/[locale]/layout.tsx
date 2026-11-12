@@ -1,11 +1,14 @@
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteChrome } from "@/components/site-chrome";
 import { SiteHeader } from "@/components/site-header";
+import { ThemeSync } from "@/components/theme-sync";
 import { isLocale } from "@/lib/i18n/config";
+import { isTheme, THEME_KEY } from "@/lib/theme";
 
 /**
  * The locale layout.
@@ -41,9 +44,23 @@ export default async function LocaleLayout({
 
   const messages = await getMessages();
 
+  // The theme is rendered by the server from the cookie the switch writes.
+  // That is what keeps dark mode on across a navigation — including a
+  // language change, where React re-renders `<html>` and would otherwise
+  // drop a class it did not render itself.
+  const cookieTheme = (await cookies()).get(THEME_KEY)?.value;
+  const theme = isTheme(cookieTheme) ? cookieTheme : undefined;
+
   return (
-    <html lang={locale}>
+    <html
+      lang={locale}
+      data-scroll-behavior="smooth"
+      className={theme === "dark" ? "dark" : undefined}
+      style={theme ? { colorScheme: theme } : undefined}
+      suppressHydrationWarning
+    >
       <body className="flex min-h-screen flex-col">
+        <ThemeSync />
         <NextIntlClientProvider messages={messages}>
           <SiteChrome>
             <SiteHeader locale={locale} />
